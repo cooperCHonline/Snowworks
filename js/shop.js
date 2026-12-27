@@ -25,7 +25,7 @@
     { c: 'Du', g: 'Zu Fuss', id: 'schuhe', n: 'Winterstiefel', p: 90, d: 'Gute Sohle. Du gehst 15 % schneller.', s: [['Tempo', '+15 %', .4]] },
     { c: 'Du', g: 'Zu Fuss', id: 'schuhe2', n: 'Schneeschuhe', p: 280, d: 'Du sinkst im Tiefschnee kaum mehr ein.', s: [['Tiefschnee', 'fast ohne Bremsen', .9]] },
     { c: 'Du', g: 'Zu Fuss', id: 'fit', n: 'Lauftraining', p: 240, d: 'Du rennst 25 % schneller.', s: [['Rennen', '+25 %', .6]] },
-    { c: 'Du', g: 'Arbeit', id: 'handsch', n: 'Arbeitshandschuhe', p: 160, d: 'Weniger Hammerschläge und schneller geschaufelt.', s: [['Arbeit', 'ein Drittel schneller', .7]] },
+    { c: 'Du', g: 'Arbeit', id: 'handsch', n: 'Arbeitshandschuhe', p: 160, d: 'Weniger Schläge bei Motor und Eis.', s: [['Arbeit', 'ein Drittel schneller', .7]] },
     { c: 'Du', g: 'Arbeit', id: 'lampe', n: 'Stirnlampe', p: 70, d: 'Dreimal heller, wenn es dunkel ist.', s: [['Licht', 'x 3', .8]] },
     { c: 'Du', g: 'Ski', id: 'ski1', n: 'Rennski', p: 350, d: 'Hart und schnell. Bis über 100 km/h.', s: [['Tempo', '+25 %', .9]] },
     { c: 'Du', g: 'Ski', id: 'ski2', n: 'Tiefschneeski', p: 420, d: 'Breit und weich. Schwebt auf dem Pulverschnee.', s: [['Tiefschnee', 'x 3', .95]] },

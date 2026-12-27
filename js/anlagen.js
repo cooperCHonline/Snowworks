@@ -4,11 +4,11 @@
   // t: 0 Seil am Boden, 1 Schlepplift, 2 in der Luft. mast = Abstand der Masten in Metern
   G.KIND = {
     seil: { n: 'Seillift', t: 0, o: .7, h: 1.15, hEnd: 1.15, gap: 7, v: 2.5, cap: 1, sag: .12, load: 2.5, mast: 19 },
-    teller: { n: 'Tellerlift', t: 1, o: 1.3, h: 5.8, hEnd: 4.0, gap: 8.5, v: 3.1, cap: 1, sag: .4, load: 3.4, mast: 37, c: 0x2a5f8f },
+    teller: { n: 'Tellerlift', t: 1, o: 1.3, h: 5.8, hEnd: 4.0, gap: 7.2, v: 3.1, cap: 1, sag: .4, load: 3.4, mast: 37, c: 0x2a5f8f },
     buegel: { n: 'Bügellift', t: 1, o: 1.7, h: 6.6, hEnd: 4.2, gap: 15, v: 3.0, cap: 2, sag: .5, load: 4, mast: 40, c: 0x3f7a63 },
     sessel2: { n: 'Zweiersesselbahn', f: 1, t: 2, o: 2.5, h: 9.5, hEnd: 4.0, gap: 15, v: 4.0, cap: 2, sag: 1.0, load: 4, mast: 50, c: 0x6f7a84 },
     sessel4: { n: 'Vierersesselbahn', f: 1, t: 2, o: 3.1, h: 10.5, hEnd: 4.3, gap: 18, v: 5.0, cap: 4, sag: 1.1, load: 4.5, mast: 52, c: 0x47525c },
-    gondel: { n: 'Gondelbahn', f: 1, t: 2, o: 3.1, h: 12, hEnd: 4.9, gap: 34, v: 5.6, cap: 8, sag: 1.3, load: 5, mast: 56, c: 0x8d9499 }
+    gondel: { n: 'Gondelbahn', f: 1, t: 2, o: 3.1, h: 12, hEnd: 4.9, gap: 30, v: 5.6, cap: 8, sag: 1.3, load: 5, mast: 56, c: 0x8d9499 }
   };
   // Personen pro Stunde
   G.perHour = k => Math.round(G.KIND[k].v / G.KIND[k].gap * G.KIND[k].cap * 3600 / 50) * 50;
