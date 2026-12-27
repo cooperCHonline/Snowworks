@@ -1,6 +1,6 @@
 // Menschen: Körper, Kleider und Gesicht aus figur.js (18 Gelenke, Falten und Nähte in img/figur_n.jpg und figur_m.jpg), Zubehör hier gebaut, Bewegungen pro Person berechnet
 {
-  const L = G.geo, BN = 18, TW = 64, ROWS = 340;
+  const L = G.geo, BN = 18, TW = 64, ROWS = 400;
   // Farben: 0 Jacke 1 Akzent 2 Hose 3 Helm 4 Haut 5 Haare 6 Brillenglas 7 Schuhe | fest: 8 schwarz 9 grau 10 weiss 11 Lippen 12 Augen 13 rot 14 Kragen 15 Kapuze 16 Ski 17 Brett 18 Belag
   const HIP = [0, .93, 0], CH = [0, 1.06, 0], HD = [0, 1.50, 0], SX = .192, SY = 1.395, EX = .232, EY = 1.135, WX = .25, WY = .875, LX = .10, LY = .90, KY = .51, AY = .10, L1 = LY - KY, L2 = KY - AY;
   const ss = G.ss, build = hi => {
@@ -141,7 +141,7 @@
   // Einzelner Ski oder Brett mit Grafik, stehend, für Bilder im Büro und den Skiständer
   G.makeSki = (nr, w = .052, brett = 0) => { const S = brett ? [[0, .02, .10, .008], [.03, .07, .07, .009], [.10, .112, .03, .009], [.18, .132, .008, .010], [.8, .121, 0, .011], [1.42, .132, .008, .010], [1.50, .112, .03, .009], [1.57, .07, .07, .009], [1.60, .02, .10, .008]] : [[0, w * .55, .012, .007], [.03, w, .010, .009], [.45, w * .86, 0, .012], [.85, w * .78, 0, .015], [1.25, w * .90, 0, .012], [1.50, w * 1.08, .006, .010], [1.60, w * 1.02, .030, .009], [1.68, w * .74, .070, .008], [1.72, w * .22, .100, .006]], g = L.loft(S.map(([y, a, z, d]) => [y, 0, z, a, d, 4]), { axis: 'y', seg: 18, sub: 3 }), P = g.attributes.position, U = new Float32Array(P.count * 2), H = brett ? 1.6 : 1.72, W = brett ? .28 : w * 2.16; for (let i = 0; i < P.count; i++) { U[i * 2] = brett ? .5 + (nr + .5 + P.getX(i) / W) * .125 : (nr + .5 + P.getX(i) / W) * .0625; U[i * 2 + 1] = P.getY(i) / H * .995 + .002; } g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); G.initLook(); return new THREE.Mesh(g, G.skiMat ||= G.share(new THREE.MeshStandardMaterial({ map: G.skiTex ||= grafik(), roughness: .25 }))); };
   G.makeHandschuh = (s, c) => { const F = G.FIGUR.hs, b = t => Uint8Array.from(atob(t), k => k.charCodeAt(0)).buffer, d = new DataView(b(F.v)), st = d.byteLength / F.n, P = [], N = [], C = [], k1 = new THREE.Color(c), k2 = new THREE.Color(0x2c3850); for (let i = 0; i < F.n; i++) { const o = i * st, y = d.getInt16(o + 2, true) / 16000; P.push(s * (d.getInt16(o, true) / 16000 - .24), y - .80, d.getInt16(o + 4, true) / 16000); N.push(s * d.getInt8(o + 6) / 127, d.getInt8(o + 7) / 127, d.getInt8(o + 8) / 127); const k = y > .895 ? k2 : k1; C.push(k.r, k.g, k.b); } const I = [...new Uint16Array(b(F.i))]; if (s < 0) for (let i = 0; i < I.length; i += 3) [I[i], I[i + 1]] = [I[i + 1], I[i]]; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); return new THREE.Mesh(g, G.share(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72 }))); };
-  G.MAXP = 160;
+  G.MAXP = 340;
   G.initPeople = scene => {
     G.initLook(); D = new Float32Array(TW * ROWS * 4); tex = new THREE.DataTexture(D, TW, ROWS, THREE.RGBAFormat, THREE.FloatType); tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.needsUpdate = true;
     const head = `attribute vec4 sk; attribute float mk, iR; uniform highp sampler2D uB;

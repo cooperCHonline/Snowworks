@@ -112,6 +112,9 @@
   // Neuschnee über Nacht (0..1). Festgetretene Plätze bleiben begehbar
   S.fall = (f, max = 255) => { for (let k = 0, m = 0; m < N; k += 4, m++) { D[k] *= 1 - f * .85; const t = D[k + 3] + f * 235; D[k + 3] = PAD[m] && !MASK[m] && !LT[m * 2] ? Math.min(t, S.base[m] + 45) : Math.min(MASK[m] || LT[m * 2] ? Math.max(max, D[k + 3]) : 255, t); } G.natur.offen(); S.all(); S.nav = true; };
   // Spuren eines Skitags: Schwünge kratzen Streifen frei und schieben kleine Haufen zusammen. st = wie stark (0..1)
+  // Vor dem ersten Schnee: nur dünn bedeckt. winter() füllt alles auf
+  S.duenn = () => { for (let m = 0; m < N; m++) D[m * 4 + 3] = Math.min(D[m * 4 + 3] * .38, 78); S.all(); };
+  S.winter = () => { for (let m = 0; m < N; m++) if (!MASK[m] && !LT[m * 2]) D[m * 4 + 3] = Math.max(D[m * 4 + 3], S.base[m]); S.all(); };
   S.zerfahren = st => { const c = Math.random() * 90; for (let j = 0, m = 0; j < H; j++) for (let i = 0; i < W; i++, m++) { if (!MASK[m] || LT[m * 2]) continue; const k = m * 4, a = DIR[m] / 128 * Math.PI, x = i * C, z = j * C, u = x * Math.sin(a) + z * Math.cos(a), v = x * Math.cos(a) - z * Math.sin(a), n = G.noise(v * .85 + c, u * .16 + Math.sin(u * .11 + v * .3) * 1.2), h = G.noise(x * .42 + c, z * .42), q = 255 * (.03 + .55 * n * n + .12 * h); D[k] = Math.min(D[k], G.lerp(D[k], q, st)); const w = (h * .6 + (1 - n) * .55 - .50) * 190 * st; if (w > 4 && D[k + 3] < w) D[k + 3] = Math.min(62, w); } S.all(); S.nav = true; };
   // Nach jeder Nacht verfällt, was lange niemand präpariert hat
   S.night = sepp => { for (let m = 0; m < N; m++) if (LT[m * 2]) { if (sepp) D[m * 4 + 3] = 0; } else if (MASK[m]) { if (sepp) { D[m * 4] = 255; D[m * 4 + 3] = 0; MASK[m] = 4; } else if (!--MASK[m]) D[m * 4] = 0; } if (sepp) S.all(); S.nav = true; };

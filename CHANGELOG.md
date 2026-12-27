@@ -2,6 +2,16 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.3 – 27.12.2026
+
+- Neuer Karrierestart: Am ersten Tag liegt nur wenig Schnee und 15 Leute kommen. In der ersten Nacht schneit es, danach ist immer alles weiss
+- Tag 2 bringt 30 Leute, Tag 3 schon 42, dann 40 bis 50 am Tag. Mehr schafft der erste Lift nicht, dann muss ausgebaut werden
+- Jeder Ausbau bringt deutlich mehr Leute, im Vollausbau 200 bis 420 am Tag, die meisten auf Vierersessel und Gondel
+- Warteschlangen: bis 5 Leute normal, ab 10 wird gemeckert und das Spiel warnt dich
+- Wer noch zum Lift läuft, blockiert die Schlange nicht mehr
+- Schaufeln von Hand ist weg. Dafür liegt an manchen Tagen Schnee im Weg, jeden Tag an anderen Orten, den du mit der Schneefräse wegräumst
+- Tellerlift und Gondel befördern mehr Leute
+
 ## 3.2 – 27.12.2026
 
 - Neue Zentrale: kleine Holzhütte auf dem Platz zum Hineingehen, mit Schaltschrank und Pistenplan nebeneinander

@@ -12,7 +12,7 @@
   G.normal = (x, z, out, e = 1.2) => out.set(G.height(x - e, z) - G.height(x + e, z), 2 * e, G.height(x, z - e) - G.height(x, z + e)).normalize();
 
   // --- gemeinsame Werte für alle Materialien (Nebel, Sonne, Zeit)
-  const U = G.U = {
+  const U = G.U = { uApern: { value: 0 },
     uSunDir: { value: null }, uFogSun: { value: null }, uTime: { value: 0 }, uNight: { value: 0 }, uFogH: { value: 0 },
     uZen: { value: null }, uHor: { value: null }, uCloud: { value: 0 }, uSunVis: { value: 1 }, uSunCol: { value: null }, uPanoW: { value: null }, uPanoK: { value: null }
   };
@@ -74,13 +74,13 @@
       float snD(vec2 p){ float f = snF(p); vec2 e = 1. - smoothstep(vec2(370.), vec2(396.), abs(p - vec2(${CX}., ${CZ}.))); return f * (${DP} + ((texture2D(uN, p * .021).b - .44) * .55 + (texture2D(uN, p * .083).b - .44) * .16) * f * smoothstep(8., -14., p.y)) * e.x * e.y; }`;
     // Nahbereich in 8 x 8 Kacheln, um die Kamera herum ein feines Netz mit 0,5 m
     const step = G.low ? 2 : 1, per = 50, mk = fine => G.share(new THREE.MeshLambertMaterial({ color: 0xffffff }), s => {
-      s.uniforms.uN = { value: nt }; s.uniforms.uState = { value: st.tex }; s.uniforms.uLT = { value: st.ltTex }; s.uniforms.uSt = { value: new THREE.Vector4(st.x0, st.z0, st.w, st.h) }; s.uniforms.uSunCol = U.uSunCol; s.uniforms.uTime = U.uTime; s.uniforms.uPc = PC; s.uniforms.uHT = { value: hT };
+      s.uniforms.uN = { value: nt }; s.uniforms.uState = { value: st.tex }; s.uniforms.uLT = { value: st.ltTex }; s.uniforms.uSt = { value: new THREE.Vector4(st.x0, st.z0, st.w, st.h) }; s.uniforms.uSunCol = U.uSunCol; s.uniforms.uTime = U.uTime; s.uniforms.uApern = U.uApern; s.uniforms.uPc = PC; s.uniforms.uHT = { value: hT };
       s.vertexShader = 'varying vec3 vWP; uniform sampler2D uN, uState; uniform vec4 uSt; uniform vec2 uPc; uniform highp sampler2D uHT;' + snowFn + `
         vec4 hAt(vec2 p){ vec2 g = clamp((p - vec2(${CX}., ${CZ}.)) * .5 + 200., vec2(0.), vec2(399.99)), f = fract(g); ivec2 i = ivec2(g); return mix(mix(texelFetch(uHT, i, 0), texelFetch(uHT, i + ivec2(1, 0), 0), f.x), mix(texelFetch(uHT, i + ivec2(0, 1), 0), texelFetch(uHT, i + ivec2(1, 1), 0), f.x), f.y); }\n` + s.vertexShader
         .replace('#include <beginnormal_vertex>', fine ? 'vec4 hN = hAt(position.xz + uPc); vec3 objectNormal = normalize(hN.yzw);' : '#include <beginnormal_vertex>')
         .replace('#include <begin_vertex>', fine ? 'vec3 transformed = vec3(position.x + uPc.x, hN.x, position.z + uPc.y); transformed.y += snD(transformed.xz) + snB(transformed.xz); vWP = transformed;'
           : `vec3 transformed = position; { float o = ${step * 1.1}; vec2 q = position.xz; transformed.y += min(min(snD(q), snD(q + vec2(o, 0.))), min(snD(q - vec2(o, 0.)), min(snD(q + vec2(0., o)), snD(q - vec2(0., o))))) + snB(q); } vWP = transformed;`);
-      s.fragmentShader = 'varying vec3 vWP; uniform sampler2D uN, uState, uLT; uniform vec4 uSt; uniform vec3 uSunCol; uniform vec2 uPc;' + snowFn + '\nvec3 snDn; float snSp;\n' + s.fragmentShader
+      s.fragmentShader = 'varying vec3 vWP; uniform float uApern; uniform sampler2D uN, uState, uLT; uniform vec4 uSt; uniform vec3 uSunCol; uniform vec2 uPc;' + snowFn + '\nvec3 snDn; float snSp;\n' + s.fragmentShader
         .replace('#include <map_fragment>', `${fine ? '' : `if (all(lessThan(abs(vWP.xz - uPc), vec2(${PH - 2}.)))) discard;`}
           vec2 sp = vWP.xz, suv = (sp - uSt.xy) / uSt.zw;
           vec2 sb = smoothstep(vec2(0.), vec2(.01), suv) * smoothstep(vec2(0.), vec2(.01), 1. - suv); float sin_ = sb.x * sb.y;
@@ -106,6 +106,9 @@
           { vec2 lt = texture2D(uLT, suv).rg; float lp = smoothstep(.55, .85, lt.r) * sin_ * (1. - smoothstep(.2, .5, S.a)); if (lp > .01) { float b = (lt.g - .5) * 2.833, e1 = abs(abs(b) - .24), rl = smoothstep(.10, .05, e1); // Liftspur: türkiser Schimmer, zwei Rillen, helle Ränder
               alb = mix(alb, vec3(.50, .86, .84), lp * .72); alb = mix(alb, vec3(.20, .55, .56), lp * rl * .8); alb = mix(alb, vec3(.97, 1., .99), lp * smoothstep(.72, .92, abs(b)) * .5); snDn.xz += pd * 0.; } }
           alb *= 1. - pit * .55; alb = mix(alb, alb * vec3(.60, .70, .88), wsh * .85);
+          if (uApern > 0.) { // erster Tag: dünner Schnee, dazwischen schaut die Wiese heraus
+            float ap = smoothstep(.47, .60, n2.b * .32 + n1.b * .26 + n3.b * .12 + texture2D(uN, sp * .0067 + .2).b * .30) * (1. - Q * .92) * (1. - smoothstep(60., 190., vWP.y)) * uApern; ap *= 1. - smoothstep(.55, .85, texture2D(uLT, suv).r) * sin_;
+            alb = mix(alb, mix(vec3(.33, .29, .17), vec3(.25, .28, .13), n1.b) * (.62 + .55 * n3.b) * (1. - wsh * .3), ap * .92); }
           diffuseColor.rgb = alb;
           float g1 = texture2D(uN, sp * 1.7).a, g2 = texture2D(uN, sp * 1.31 + toC.xy * .09).a;
           snSp = step(.965, g1) * step(.8, g2) * (1. - smoothstep(14., 40., cd));`)

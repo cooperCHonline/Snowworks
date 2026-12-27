@@ -40,7 +40,7 @@
     G.zentraleFrei = () => { const [u, v] = welt(-.75, D / 2 + .7); G.platzBau.frei([{ x, z, hw: W / 2 + .3, hd: D / 2 + .3, ry }, { x: u, z: v, hw: .9, hd: .7, ry }]); };
   };
   // ---------- Pistenplan zum Schalten: das Bild vom Berg, darauf jede Piste und jeder Lift zum Antippen
-  let url = '', stufe = -1, box = [0, 0, 1600, 1000];
+  let url = '', stufe = null, box = [0, 0, 1600, 1000];
   const grund = l => { const P = G.pistes[l.i]; if (!P.ok) return 'keine Piste'; if (!l.spurOk) return 'Liftspur fehlt'; if (G.phase === 'morgen' && l.checks.some(c => !c.done)) return 'Motor prüfen'; if (G.liftDefs[l.i].mitte && G.zu.l[0]) return 'Lift unten ist zu'; if (!G.zu.l[l.i] && !G.wege(P).length) return 'alle Pisten zu'; return ''; };
   // Stelle der Absperrung: dort, wo die Piste sich von den offenen Pisten trennt
   const anfang = s => { let k = Math.min(3, s.L.length - 2); const an = G.segs.filter(q => q !== s && !G.zu.p[q.nr]); while (k < s.L.length * .45 && an.some(q => q.L.some(p => Math.hypot(p[0] - s.L[k][0], p[1] - s.L[k][1]) < p[2] + 2.5))) k++; return k; };
@@ -56,7 +56,7 @@
     return h; };
   const liste = () => { const los = G.phase === 'morgen'; return G.lifts.filter(l => l.owned).map(l => { const g = grund(l), an = !G.zu.l[l.i]; return `<button data-l="${l.i}" role="switch" aria-checked="${an && !g}" class="${an ? g ? 'warn' : 'an' : ''}"><i></i><b>${l.name}</b><small>${an ? g || (los ? 'öffnet um 9 Uhr' : 'offen') : 'geschlossen'}</small></button>`; }).join('') + G.segs.map(s => { const an = !G.zu.p[s.nr]; return `<button data-p="${s.nr}" role="switch" aria-checked="${an}" class="pn ${an ? 'an' : ''}" style="--c:${G.poleCss(s.c)}"><i></i><b>Piste ${s.nr}</b><small>${an ? 'offen' : 'geschlossen'}</small></button>`; }).join(''); };
   ui.plan = ui.freigabe = () => {
-    G.freeze = G.phase === 'morgen'; const los = G.phase === 'morgen', K = G.planKarte(); if (stufe !== K.foto.stage || !url) { url = K.foto.toDataURL('image/jpeg', .86); stufe = K.foto.stage; }
+    G.freeze = G.phase === 'morgen'; const los = G.phase === 'morgen', K = G.planKarte(); if (stufe !== K.foto || !url) { url = K.foto.toDataURL('image/jpeg', .86); stufe = K.foto; }
     const mal = () => { const s = svg(), e = $('planS'); e.innerHTML = s; e.setAttribute('viewBox', box.map(v => v.toFixed(0)).join(' ')); $('planL').innerHTML = liste(); };
     ui.panel('plan', `<header><nav><button aria-pressed="true">Pistenplan</button><button data-strom>Liftsteuerung</button></nav><p>${G.segs.length ? 'Tippe auf einen Lift oder eine Piste: offen oder abgesperrt.' : 'Noch keine Piste. Spure einen Weg von einem Lift bis ins Tal, dann erscheint er hier.'}</p></header><svg id="planS" preserveAspectRatio="xMidYMid meet"></svg><div id="planL"></div><footer><button data-alle="1">Alles öffnen</button><button data-alle="0">Alles schliessen</button><span></span><button data-x>${los ? 'Noch nicht' : 'Fertig'}</button>${los ? '<button data-los class="main">Tag starten</button>' : ''}</footer>`); mal();
     const schalt = (art, k) => { if (art === 'l') { const l = G.lifts[k], g = grund(l); if (!G.zu.l[k] && g && g !== 'alle Pisten zu' && g !== 'Lift unten ist zu') { /* darf trotzdem geschlossen werden */ } G.zu.l[k] = !G.zu.l[k]; } else G.zu.p[k] = !G.zu.p[k]; G.audio.knock(); G.freigabeSetzen(); mal(); };
