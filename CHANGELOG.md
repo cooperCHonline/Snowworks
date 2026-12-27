@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 2.6 – 27.12.2026
+
+- Alle Schneetöffs neu: Arbeitstöff, Berg 600, Alpin Turbo
+- Gondeln und Sessel sind auch im Stand schön
+- Im Freispiel laufen die Bahnen schon am Morgen
+
 ## 2.5 – 27.12.2026
 
 - Neue Landschaft: breite, ruhige Hänge für mehr Pisten
