@@ -29,7 +29,7 @@
     // Seitlich: Dieseltank mit Zapfsäule, Reservereifen
     B.use('lack').cyl(0x2f6b52, .75, .75, 2.4, hw + 1.5, 1.35, 1.4, PI / 2, 0, 0, 28); for (const q of [-.7, .7]) B.use('metall').rbox(0x3a4047, 1.3, .7, .12, hw + 1.5, .45, 1.4 + q, .01); S.use('schnee').add(L.ball(.72, .22, 1.2, 16, 8), 0xf5f8fd, hw + 1.5, 2.05, 1.4); B.use('lack').rbox(0xb23a2e, .55, 1.35, .42, hw + 1.35, .72, -1.4, .04); B.use('matt').rbox(0xe9ebec, .40, .28, .02, hw + 1.35, 1.15, -1.62, .01); B.use('gummi').tube(DK, [[hw + 1.08, 1.1, -1.4], [hw + .90, .5, -1.5], [hw + .85, .35, -1.35], [hw + .92, .85, -1.25], [hw + 1.06, 1.0, -1.3]], .022, 24, 8);
     for (let i = 0; i < I.c.length; i++) I.c[i] *= .60; // innen ruhiger, sonst blendet es am frühen Morgen
-    const g = new THREE.Group(); fertig(o, g); g.add(...tore, ...PL.map(p => p.schild), Lg.mesh(G.mat.glow, false)); const s = G.lightSign('WERKSTATT', 3.4, .55, '#a8372a'); s.position.set(0, 4.95, v - 1.15); s.rotation.y = PI; g.add(s); return g; };
+    const g = new THREE.Group(); fertig(o, g); g.add(...tore, ...PL.map(p => p.schild), Lg.mesh(G.mat.glow, false)); const s = G.holzschild('Werkstatt', 3.0, .62, { art: 'pfosten', hang: .3 }); s.position.set(0, 4.95, v - 1.15); s.rotation.y = PI; g.add(s); return g; };
 
   const drin = (x, z, r = 0) => Math.abs(x - CX) < W / 2 - .1 + r && Math.abs(z - CZ) < D / 2 + r;
   G.hallenBoden = (x, z) => grp && drin(x, z) ? F + .02 : null; // fragt zentrale.js ab

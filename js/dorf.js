@@ -46,7 +46,7 @@
     // Kamine, Lichterkette am Giebel
     for (const [x, z] of [[-5, -2.5], [6, 1.5]]) { const y0 = by(x); B.use('stein').box(0xe2dccd, 1.2, 3.4, 1.2, x, y0 + .9, z); B.box(0x77736f, 1.45, .16, 1.45, x, y0 + 2.6, z); S.add(snowRoof(.7, .7, () => y0 + 2.66, .3, 3, 8, 8), SN, x, 0, z); G.addSmoke(g, x, y0 + 2.8, z); }
     for (const s of [-1, 1]) for (let i = 0; i < 24; i++) { const x = s * (i + .5) / 24 * (sx - .2); Wn.add(G.geo.ball(.07, .08, .07, 5, 4), [0xffd48a, 0xffb35c, 0xffe3b0][i % 3], x, by(x) - .32, D / 2 + .12); }
-    g.add(G.hausT.zimmer({ Zi }), B.mesh(G.mat.hut), Wn.mesh(G.mat.pane, false), S.mesh(G.mat.hut)); const sg = G.woodSign('HOTEL ALPENROSE', 8.4, .95, '#5a1d18'); sg.position.set(0, f0 + .02, d / 2 + 1.62); g.add(sg); return g;
+    g.add(G.hausT.zimmer({ Zi }), B.mesh(G.mat.hut), Wn.mesh(G.mat.pane, false), S.mesh(G.mat.hut)); const sg = G.holzschild('Hotel Alpenrose', 6.6, .95); sg.position.set(0, f0 + .02, d / 2 + 1.62); g.add(sg); return g;
   };
   // Kleinbus für die Skigäste
 
