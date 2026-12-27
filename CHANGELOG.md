@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.3 – 27.12.2026
+
+- Mehrere Schalter an der Kasse: Jeder hat seine eigene Schlange und eigenes Personal. Holzhaus 2, Kassenhalle 3, Talstation 3 und ein Automat
+- Neues Logo mit dem Bully für Browser und Home-Bildschirm
+- Das ständige Summen und Zischen bei den Liften ist weg, Rollen und Stimmen sind viel leiser
+
 ## 4.2 – 27.12.2026
 
 - Beschriftungen scheinen nicht mehr durch Häuser, Bäume und Hügel. Man liest sie nur, wenn man die Stelle wirklich sieht
