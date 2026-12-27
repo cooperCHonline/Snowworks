@@ -1,5 +1,5 @@
 'use strict';
-// Konto: Anmeldung mit Discord und Spielstand online (Supabase).
+// Konto: Anmeldung mit E-Mail und Passwort, Spielstand online (Supabase).
 // URL und Schlüssel hier sind öffentlich. Geschützt sind die Daten durch die Regeln in der Datenbank:
 // Jeder kommt nur an seinen eigenen Spielstand. Nie einen «secret»- oder «service_role»-Schlüssel eintragen.
 {
@@ -13,7 +13,7 @@
   const css = document.createElement('style');
   css.textContent = `#konto{font-size:19px!important;opacity:.95}#kontoF{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:14px;background:#0c1522b3}
 #kontoF>div{width:min(440px,100%);max-height:100%;overflow:auto;display:grid;gap:12px;padding:22px 24px;background:#101c2c;color:#eef3f8;border-top:3px solid #ffc933;border-radius:6px;touch-action:pan-y}
-#kontoF h2{font-size:30px;text-transform:uppercase}#kontoF p{margin:0}#kontoF a{color:#ffc933}#kontoF button{background:#ffffff1c;color:#eef3f8;border:1px solid #ffffff40;border-radius:3px}#kontoF button.main{background:#ffc933;border-color:#ffc933;color:#0c1522}`;
+#kontoF h2{font-size:30px;text-transform:uppercase}#kontoF p{margin:0}#kontoF a{color:#ffc933}#kontoF button{background:#ffffff1c;color:#eef3f8;border:1px solid #ffffff40;border-radius:3px}#kontoF form{display:grid;gap:12px}#kontoF label{display:grid;gap:4px;font-weight:600}#kontoF input{width:100%;font:500 18px Barlow,Arial,sans-serif;padding:10px 12px;border:1px solid #ffffff66;border-radius:3px;background:#0c1522;color:#fff;-webkit-user-select:text;user-select:text}#kontoF input:focus-visible{outline:3px solid #ffc933;outline-offset:1px}#kontoF small{font-size:14px;font-weight:400;color:#c8d5e3}#kontoF .fehler{color:#ffb39f;font-weight:600}#kontoF .fehler:empty{display:none}#kontoF button:disabled{opacity:.5}#kontoF button.main{background:#ffc933;border-color:#ffc933;color:#0c1522}`;
   document.head.append(css);
   const nav = document.querySelector('#title nav'), knopf = document.createElement('button');
   knopf.id = 'konto'; knopf.hidden = true; nav?.append(knopf);
@@ -27,8 +27,8 @@
     for (const n of ['keydown', 'keyup']) f.addEventListener(n, e => e.stopPropagation());
     f.append(d); document.body.append(f); d.querySelector('button').focus();
   });
-  const name = () => { const m = user?.user_metadata || {}; return m.custom_claims?.global_name || m.full_name || m.name || 'Spieler'; };
-  const zeig = () => { knopf.textContent = user ? `Konto: ${name()}` : 'Mit Discord anmelden'; knopf.hidden = false; };
+  const name = () => { return user?.user_metadata?.name || user?.email?.split('@')[0] || 'Spieler'; };
+  const zeig = () => { knopf.textContent = user ? `Konto: ${name()}` : 'Anmelden'; knopf.hidden = false; };
   const kurz = o => o ? `Tag ${o.day}, ${G.chf ? G.chf(o.cash) : o.cash}` : 'leer';
   const titelNeu = () => { if (G.ready && G.title !== false) G.ui.start(G.loadSave()); };
 
@@ -82,10 +82,34 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden && user && G.title === false && G.ready) { G.save(); speichern(); } });
 
   // ---------- Anmelden, abmelden, löschen
-  const anmelden = async () => {
-    const { error } = await sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.origin + location.pathname } });
-    if (error) await frage('Anmelden', 'Das hat nicht geklappt. Versuch es später nochmals. Spielen geht auch ohne Konto.', [['Gut', 0, 'main']]);
+  const FEHLER = { invalid_credentials: 'E-Mail oder Passwort stimmt nicht.', user_already_exists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', email_exists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', weak_password: 'Das Passwort ist zu einfach. Nimm ein längeres.', email_address_invalid: 'Diese E-Mail-Adresse geht nicht.', validation_failed: 'Prüf die E-Mail-Adresse.', over_request_rate_limit: 'Zu viele Versuche. Warte ein paar Minuten.', signup_disabled: 'Registrieren ist gerade ausgeschaltet.' };
+  const anmelden = (neu = false, mail = '') => {
+    document.getElementById('kontoF')?.remove();
+    const f = document.createElement('div'); f.id = 'kontoF';
+    f.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="kontoH"><h2 id="kontoH">${neu ? 'Registrieren' : 'Anmelden'}</h2>
+<p>${neu ? 'Mit einem Konto spielst du auf jedem Gerät am gleichen Ort weiter.' : 'Melde dich an, um deinen Online-Spielstand zu laden.'}</p>
+<form>${neu ? '<label>Spielername<input name="name" maxlength="24" autocomplete="nickname" required><small>Nimm nicht deinen vollen Namen.</small></label>' : ''}
+<label>E-Mail<input name="mail" type="email" autocomplete="username" required></label>
+<label>Passwort<input name="pw" type="password" ${neu ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"'} maxlength="72" required>${neu ? '<small>Mindestens 8 Zeichen. Nimm ein Passwort, das du sonst nirgends brauchst, und schreib es dir auf: Zurücksetzen geht im Moment nicht.</small>' : ''}</label>
+<p class="fehler" role="alert"></p><button class="main">${neu ? 'Konto erstellen' : 'Anmelden'}</button></form>
+<button data-w>${neu ? 'Ich habe schon ein Konto' : 'Neues Konto erstellen'}</button><button data-z>Ohne Konto spielen</button><p><a href="datenschutz.html" target="_blank">Datenschutz</a></p></div>`;
+    for (const n of ['keydown', 'keyup']) f.addEventListener(n, e => { if (n === 'keydown' && e.key === 'Escape') f.remove(); e.stopPropagation(); });
+    const form = f.querySelector('form'), el = form.elements, meldung = f.querySelector('.fehler'), los = form.querySelector('button');
+    el.mail.value = mail;
+    f.querySelector('[data-w]').onclick = () => anmelden(!neu, el.mail.value); f.querySelector('[data-z]').onclick = () => f.remove();
+    form.onsubmit = async e => {
+      e.preventDefault(); if (los.disabled) return; los.disabled = true; meldung.textContent = '';
+      const zugang = { email: el.mail.value.trim(), password: el.pw.value };
+      try {
+        const { data, error } = neu ? await sb.auth.signUp({ ...zugang, options: { data: { name: el.name.value.trim() || 'Spieler' } } }) : await sb.auth.signInWithPassword(zugang);
+        if (error) { meldung.textContent = FEHLER[error.code] || 'Das hat nicht geklappt. Prüf die Verbindung und versuch es nochmals.'; return; }
+        if (!data.session) { meldung.textContent = 'Das Konto ist noch nicht freigeschaltet. Versuch es später nochmals.'; return; }
+        user = data.session.user; f.remove(); zeig(); await starten();
+      } catch (x) { console.warn('Anmelden', x); meldung.textContent = 'Keine Verbindung. Versuch es nochmals.'; } finally { los.disabled = false; }
+    };
+    document.body.append(f); el[0].focus();
   };
+  const starten = () => abgleich().catch(e => { console.warn('Abgleich', e); stand = 'Gerade keine Verbindung. Der Spielstand wird nur auf diesem Gerät gespeichert.'; });
   const weg = () => { user = null; bereit = false; stand = ''; clearTimeout(uhr); uhr = 0; schreib(MARKE, null); };
   const konto = async () => {
     const w = await frage(name(), stand || 'Verbindung wird geprüft.', [['Zurück', 0, 'main'], ['Abmelden', 'ab'], ['Konto löschen', 'weg']]);
@@ -93,25 +117,23 @@
       await speichern(); const m = marke();
       if (!m || m.offen || gestoppt) { if (await frage('Trotzdem abmelden?', 'Der neuste Spielstand ist noch nicht online. Er bleibt auf diesem Gerät.', [['Zurück', 0, 'main'], ['Abmelden', 1]]) !== 1) return; }
       else schreib(KEY, null);
-      weg(); await sb.auth.signOut({ scope: 'local' }); zeig(); titelNeu();
+      weg(); zeig(); titelNeu(); await sb.auth.signOut({ scope: 'local' }).catch(() => { });
     }
     if (w === 'weg' && await frage('Konto wirklich löschen?', 'Dein Konto und dein Online-Spielstand werden für immer gelöscht. Der Spielstand auf diesem Gerät bleibt.', [['Zurück', 0, 'main'], ['Endgültig löschen', 1]]) === 1) {
       const { error } = await sb.rpc('konto_loeschen');
       if (error) { await frage('Konto löschen', 'Das hat nicht geklappt. Versuch es später nochmals.', [['Gut', 0, 'main']]); return; }
-      weg(); await sb.auth.signOut({ scope: 'local' }); zeig(); titelNeu();
+      weg(); zeig(); titelNeu(); await sb.auth.signOut({ scope: 'local' }).catch(() => { });
     }
   };
   knopf.onclick = () => user ? konto() : anmelden();
 
   (async () => {
     if (!window.supabase || !nav) return;
-    const fehler = new URLSearchParams(location.search).get('error') || new URLSearchParams(location.hash.slice(1)).get('error');
-    sb = window.supabase.createClient(URL_, SCHLUESSEL, { auth: { flowType: 'pkce' } });
+    sb = window.supabase.createClient(URL_, SCHLUESSEL, { auth: { detectSessionInUrl: false } });
     const { data } = await sb.auth.getSession(); user = data.session?.user || null;
-    if (user) { zeig(); await abgleich().catch(e => { console.warn('Abgleich', e); stand = 'Gerade keine Verbindung. Der Spielstand wird nur auf diesem Gerät gespeichert.'; }); return; }
-    // Knopf erst zeigen, wenn Discord bei Supabase eingeschaltet ist
+    if (user) { zeig(); await starten(); return; }
+    // Knopf erst zeigen, wenn die Registrierung ohne Bestätigungsmail eingeschaltet ist (Supabase: «Confirm email» aus)
     const r = await fetch(URL_ + '/auth/v1/settings', { headers: { apikey: SCHLUESSEL } }), s = await r.json();
-    if (s.external?.discord) zeig();
-    if (fehler) { history.replaceState(null, '', location.pathname); await frage('Anmelden', 'Die Anmeldung wurde abgebrochen oder hat nicht geklappt. Spielen geht auch ohne Konto.', [['Gut', 0, 'main']]); }
+    if (s.external?.email && s.mailer_autoconfirm) zeig();
   })().catch(e => console.warn('Konto', e));
 }

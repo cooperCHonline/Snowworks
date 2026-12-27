@@ -4,7 +4,7 @@
 
 **Spielen:** https://cooperchonline.github.io/Snowworks/
 
-Das Spiel braucht einen aktuellen Browser mit 3D-Grafik (WebGL). Der Spielstand wird im Browser gespeichert, mit Anmeldung über Discord auch online.
+Das Spiel braucht einen aktuellen Browser mit 3D-Grafik (WebGL). Der Spielstand wird im Browser gespeichert, mit einem Konto auch online.
 
 [Datenschutz](https://cooperchonline.github.io/Snowworks/datenschutz.html)
 
