@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.8 – 27.12.2026
+
+- Neuer Text unter dem Titel: Baue deinen eigenen Berg mit Liften, Gebäuden und Funpark. Wirst du die Winterdestination der Alpen?
+
 ## 4.7 – 27.12.2026
 
 - Handy im Stromsparmodus (30 Bilder pro Sekunde): Schatten und Schärfe bleiben jetzt an
