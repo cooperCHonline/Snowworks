@@ -25,7 +25,7 @@
   };
 
   // Zusammengesetztes Netz mit Rauheit und Metallanteil pro Bauteil
-  const M = { lack: [.24, .0], matt: [.62, 0], gummi: [.88, 0], metall: [.34, .85], chrom: [.14, 1], alu: [.45, .7], glas: [.05, .2], holz: [.8, 0], holzv: [.82, 0], stein: [.9, 0], schnee: [.95, 0], altholz: [.85, 0], altquer: [.865, 0], putz: [.975, 0] };
+  const M = { lack: [.24, .0], matt: [.62, 0], gummi: [.88, 0], metall: [.34, .85], chrom: [.14, 1], alu: [.45, .7], glas: [.05, .2], holz: [.8, 0], holzv: [.82, 0], stein: [.9, 0], schnee: [.95, 0], altholz: [.85, 0], altquer: [.865, 0], altz: [.843, 0], putz: [.975, 0] };
   G.MBuilder = class extends G.Builder {
     constructor() { super(); this.rm = []; this.cur = M.matt; }
     use(m) { this.cur = M[m]; return this; }

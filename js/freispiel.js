@@ -4,7 +4,7 @@
   // Arbeiten: Name, Bild, was man tut, wer es sonst macht, Start
   const zuFuss = (x, z, yaw) => { const P = G.player; if (P.mode === 'ride') { P.lift = null; } if (P.mode === 'wait') G.unwait(); if (P.veh[P.mode]) G.exit(); if (G.rett.tow && !G.rett.tow.g) G.rett.tow = null; P.mode = 'walk'; P.v = 0; P.pos.set(x, G.surf(x, z), z); P.yaw = yaw; P.pitch = -.04; P.camYaw = P.camPitch = 0; P.was3 = false; ui.tools(); }, faehrt = k => { const P = G.player, v = P.veh[k]; zuFuss(v.x + 2, v.z, v.yaw); G.enter(k); };
   const JOBS = [
-    { id: 'piste', n: 'Pisten präparieren', pic: 'cat3', wer: 'Sepp', d: 'Mit dem Pistenfahrzeug den ganzen Pistenplan pflegen.', los() { const v = G.player.veh.cat; v.x = -58; v.z = 14; v.yaw = PI * .8; v.blade = true; G.rest(v); faehrt('cat'); } },
+    { id: 'piste', n: 'Pisten präparieren', pic: 'cat3', wer: 'Sepp', d: 'Mit dem Pistenfahrzeug den ganzen Pistenplan pflegen.', los() { const v = G.player.veh.cat; v.x = -70; v.z = 11; v.yaw = PI * .8; v.blade = true; G.rest(v); faehrt('cat'); } },
     { id: 'lift', n: 'Am Lift arbeiten', pic: 'pult', wer: 'Reto', d: 'Lift bedienen, Störungen beheben, Leuten beim Einsteigen helfen.', los() { zuFuss(G.ZENTRALE.tuer[0] - 1.6, G.ZENTRALE.tuer[1], PI / 2); } },
     { id: 'kiosk', n: 'Im Kiosk bedienen', pic: 'e_schoggi', wer: 'Luca', d: 'Bestellungen aufnehmen und herausgeben.', los() { zuFuss(G.spots.kiosk[0] - 2.2, G.spots.kiosk[1] + 2.6, PI - .5); } },
     { id: 'schnee', n: 'Schnee räumen', pic: 'fraese', wer: 'Kevin', d: 'Mit der Schneefräse den Platz freihalten.', los() { faehrt('fraese'); } },

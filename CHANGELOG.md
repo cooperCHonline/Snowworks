@@ -2,6 +2,17 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.6 – 27.12.2026
+
+- Neue Anzeigen im Spiel: Holzschilder für Geld und Zeit, Aufgaben als Zettel, Menü und Fenster hell in Weiss und Grau. Die Startseite bleibt wie bisher
+- Tablet und Handy: Geld, Zeit, Aufgaben, Karte und Menü liegen zugeklappt als kleine Knöpfe in den Ecken und öffnen sich erst beim Antippen. Die Zahl am Zettel zeigt, wie viel noch zu tun ist
+- Handy: beim Start automatisch Vollbild und Querformat. Hochkant bittet das Spiel ums Drehen
+- iPhone: eigenes Symbol für den Home-Bildschirm, damit läuft das Spiel ohne Leisten
+- Die Anhänger stehen links und rechts vor der Garage, die Fahrzeuge sind wie bisher hinter ihren Toren
+- Die Liftspur ist nicht mehr türkis, sondern sauber gepresster Schnee mit zwei Rillen und kleinem Rand
+- Die Berge im Hintergrund passen am Morgen und am Abend zusammen, ohne orange Felsen und ohne Farbkante
+- Zentrale: Die Maserung läuft jetzt den Balken entlang
+
 ## 3.5 – 27.12.2026
 
 - Sprünge tiefer und natürlicher, für dich und die Gäste

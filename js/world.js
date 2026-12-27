@@ -103,8 +103,9 @@
           alb *= 1. - chop * (.17 - .22 * n1.b) - chop * .05;
           alb *= 1. + gr * wv * .06 + Q * .03 - (1. - okp) * Q * .05;
           alb = mix(alb, vec3(.95, .965, 1.), fresh * .6);
-          { vec2 lt = texture2D(uLT, suv).rg; float lp = smoothstep(.55, .85, lt.r) * sin_ * (1. - smoothstep(.2, .5, S.a)); if (lp > .01) { float b = (lt.g - .5) * 2.833, e1 = abs(abs(b) - .24), rl = smoothstep(.10, .05, e1); // Liftspur: türkiser Schimmer, zwei Rillen, helle Ränder
-              alb = mix(alb, vec3(.50, .86, .84), lp * .72); alb = mix(alb, vec3(.20, .55, .56), lp * rl * .8); alb = mix(alb, vec3(.97, 1., .99), lp * smoothstep(.72, .92, abs(b)) * .5); snDn.xz += pd * 0.; } }
+          { vec2 lt = texture2D(uLT, suv).rg; float lp = smoothstep(.55, .85, lt.r) * sin_ * (1. - smoothstep(.2, .5, S.a)); if (lp > .01) { // Liftspur: sauber gepresster Schnee ohne Farbe, zwei Skirillen und ein kleiner Schneerand
+              float b = (lt.g - .5) * 2.833, ab = abs(b), rl = smoothstep(.115, .05, abs(ab - .24)), rd = smoothstep(.66, .80, ab) * (1. - smoothstep(.90, 1.02, ab)), sch = smoothstep(.60, .70, ab) * (1. - smoothstep(.70, .80, ab));
+              alb = mix(alb, vec3(.93, .95, .985), lp * .8); alb *= 1. - lp * (rl * .30 + sch * .30); alb = mix(alb, vec3(1.02), lp * rd * .9); } }
           alb *= 1. - pit * .55; alb = mix(alb, alb * vec3(.60, .70, .88), wsh * .85);
           if (uApern > 0.) { // erster Tag: dünner Schnee, dazwischen schaut die Wiese heraus
             float ap = smoothstep(.47, .60, n2.b * .32 + n1.b * .26 + n3.b * .12 + texture2D(uN, sp * .0067 + .2).b * .30) * (1. - Q * .92) * (1. - smoothstep(60., 190., vWP.y)) * uApern; ap *= 1. - smoothstep(.55, .85, texture2D(uLT, suv).r) * sin_;
