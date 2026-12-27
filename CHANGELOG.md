@@ -2,6 +2,21 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.9 – 27.12.2026
+
+- Weiterspielen geht genau dort weiter, wo man aufgehört hat: gleicher Tag, gleiche Uhrzeit, gleicher Platz. Gäste, die schon bezahlt haben, zahlen nicht nochmals
+- Das Spiel sichert sich jede Minute und beim Verlassen von selbst
+- Datum neben der Uhrzeit: Tag 1 ist der 1. November
+
+## 3.8 – 27.12.2026
+
+- Häuser: alte Holzbretter mit eingebrannter Schrift statt farbiger Tafeln, an Ketten, Nägeln oder Pfosten und mit etwas Schnee
+- Grosse Kasse mit Holzbalken statt blauem Rahmen, Pistenschilder als Brett mit farbigem Punkt
+- Anzeigen, Menü und Knöpfe weiss und schlicht statt Holz, Schnee und Rahmen
+- Freispiel ohne Sterne
+- Kioske: Wände und Boden flackern nicht mehr, der Bergkiosk steht auf einem Sockel über dem Schnee
+- Alle Talstationen stehen auf ebenem Boden, der erste Lift schwebt nicht mehr
+
 ## 3.7 – 27.12.2026
 
 - Garage: Werkstatt an der Rückwand mit Werkbank, Werkzeugwand, Tafellager, Skiservice, Ersatzteilen und Rettungsschlitten
