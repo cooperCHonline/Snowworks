@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.1 – 27.12.2026
+
+- Neu: Schirmbar im Tal mit Rundtheke, DJ, Partymusik und tanzenden Leuten, offen von 14 bis 19 Uhr (im Büro unter Bauten)
+- Neue Ambulanz: Kastenwagen mit blau-gelben Leuchtfeldern, Blaulicht und Warnstreifen am Heck (im Büro unter Bauten)
+- Um 16 Uhr ist Liftschluss: Alle fahren noch hinunter und gehen heim, die Lifte stellen von selbst ab, dann ist Feierabend
+- Leute laufen nicht mehr im Kreis um die Zentrale
+- Menü am PC: Karte oben, darunter die Bereiche gross über die ganze Breite
+
 ## 4.0 – 27.12.2026
 
 - Pistenmachen neu: Der Schnee wird vorne aufgewühlt, stäubt links und rechts weg und fliegt in Brocken, dahinter liegt die frische, glatte Spur mit Rillen
