@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 2.9 – 27.12.2026
+
+- Alle Leute ganz neu: richtiges 3D-Modell mit Gesicht, Stoff, Falten, Nähten und Schnee auf der Jacke
+- Neue Helme, Brillen, Strickmützen, Skischuhe und Handschuhe
+- Ski mit eigenen Mustern und Snowboarder auf der Piste
+- Neue Bilder für Ski, Handschuhe und Personal im Büro
+
 ## 2.8 – 27.12.2026
 
 - Einfache Grafik schöner: Schatten, dichterer Wald, kräftigere Farben, schärfere Berge, Häuser und Leute
