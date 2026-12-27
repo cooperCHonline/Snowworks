@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.9 – 27.12.2026
+
+- Weiterspielen geht genau dort weiter, wo man aufgehört hat: gleicher Tag, gleiche Uhrzeit, gleicher Platz. Gäste, die schon bezahlt haben, zahlen nicht nochmals
+- Das Spiel sichert sich jede Minute und beim Verlassen von selbst
+- Datum neben der Uhrzeit: Tag 1 ist der 1. November
+
 ## 3.8 – 27.12.2026
 
 - Häuser: alte Holzbretter mit eingebrannter Schrift statt farbiger Tafeln, an Ketten, Nägeln oder Pfosten und mit etwas Schnee
