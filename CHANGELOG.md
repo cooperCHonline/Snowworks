@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.2 – 27.12.2026
+
+- Beschriftungen scheinen nicht mehr durch Häuser, Bäume und Hügel. Man liest sie nur, wenn man die Stelle wirklich sieht
+- Sonst zeigt ein kleiner, unauffälliger Pfeil, wo etwas zu tun ist
+- Alle Aufgaben sind auf der Karte markiert, auf der grossen Karte mit Namen
+
 ## 4.1 – 27.12.2026
 
 - Neu: Schirmbar im Tal mit Rundtheke, DJ, Partymusik und tanzenden Leuten, offen von 14 bis 19 Uhr (im Büro unter Bauten)
