@@ -2,7 +2,7 @@
 {
   const names = ['Meier', 'Müller', 'Keller', 'Huber', 'Widmer', 'Frei', 'Baumann', 'Brunner', 'Gerber', 'Wyss', 'Zimmermann', 'Suter', 'Bachmann', 'Hofer', 'Lüthi', 'Ammann', 'Favre', 'Rossi', 'Caduff', 'Zgraggen'];
   // Fussweg vom Parkplatz zur Kasse, höchstens so viele Gäste pro Liftschlange
-  const WEG = [[33, 57.5], [24, 46.5], [12, 39.5], [-2, 35], [-14, 33.4]], QMAX = [17, 15, 26, 40], ST4 = a => a[Math.min(a.length, G.stage) - 1];
+  const WEG = [[33, 57.5], [24, 46.5], [12, 39.5], [-4.2, 33.1], [-10.6, 30.1], [-18, 28.4]], /* zwischen Terrasse und Zentrale hindurch. Kein Punkt darf in einem Haus liegen, sonst laufen alle im Kreis darum herum */ frei = L => L.filter(p => !G.colliders.some(b => { if (b.nur) return false; const u = p[0] - b.x, v = p[1] - b.z; return Math.abs(u * b.c - v * b.s) < b.hw + .6 && Math.abs(u * b.s + v * b.c) < b.hd + .6; })), QMAX = [17, 15, 26, 40], ST4 = a => a[Math.min(a.length, G.stage) - 1];
   G.guests = []; G.kasse = []; G.kioskQ = []; let gid = 0;
   const KASSE = [-25, 21.6], KIOSK = [-10, 21.3];
   G.spots = { kasse: KASSE, kiosk: KIOSK };
@@ -26,20 +26,20 @@
       const open = G.lifts.filter(l => G.liftOpen && G.liftOffen(l) && !G.liftDefs[l.i].mitte); /* nur Lifte mit fertiger Piste */ this.wait = 0;
       if (this.runs <= 0 || !open.length || G.phase !== 'betrieb') return this.leave();
       if (G.up.kiosk && !this.fed && Math.random() < .36 + .06 * G.kioskStufe() && G.kioskQ.length < 5 + G.kioskStufe()) { this.fed = true; this.state = 'kiosk'; G.kioskQ.push(this); this.t = 0; return; }
-      const frei = open.filter(l => l.queue.length + (l.weg || 0) < QMAX[l.i]); if (!frei.length) { if (this.state !== 'stau') { this.state = 'stau'; this.t = 0; this.sx = -33 + Math.random() * 24; this.sz = 30 + Math.random() * 8; } return; } open.length = 0; open.push(...frei);
+      const frei = open.filter(l => l.queue.length + (l.weg || 0) < QMAX[l.i]); if (!frei.length) { if (this.state !== 'stau') { this.state = 'stau'; this.t = 0; this.sx = -35 + Math.random() * 17; /* Platz vor der Zentrale */ this.sz = 30 + Math.random() * 8; } return; } open.length = 0; open.push(...frei);
       const wgt = open.map(l => { const P = G.pistes[l.i], fit = 1.25 - Math.abs(this.skill - [.25, .4, .5, .7][l.i]) * 1.2; return Math.max(.12, fit) * [1, 1, 2.2, 3.4][l.i] * (.4 + P.q) * Math.min(1, .5 + P.width * .06) / (1 + (l.queue.length + (l.weg || 0)) / l.cap * .3); }); let r = Math.random() * wgt.reduce((a, b) => a + b, 0), k = 0; while ((r -= wgt[k]) > 0 && k < open.length - 1) k++;
       this.lift = open[k]; this.state = 'toLift'; this.t = 0;
     }
     // Von der Mittelstation: nochmals mit dem oberen Lift hinauf oder die untere Piste hinunter
     weiter(p = .6) { const l = G.lifts[1]; this.wait = 0; if (l.owned && G.liftOpen && G.phase === 'betrieb' && G.liftOffen(l) && l.queue.length + (l.weg || 0) < QMAX[1] && Math.random() < p) { this.lift = l; this.state = 'toLift'; this.t = 0; return; } this.abfahrt(G.pistes[0]); }
     abfahrt(P) { this.lift = null; this.P = P; this.skis = true; let R = G.wege(P); if (!R.length) R = P.routes; if (!R.length) return this.leave(); let q = Math.random() * R.reduce((a, r) => a + r.w, 0), k = 0; while ((q -= R[k].w) > 0 && k < R.length - 1) k++; this.R = R[k]; this.s = 0; this.lane = .2 + Math.random() * .6; this.state = 'toPiste'; }
-    leave() { this.state = 'leave'; this.exit = CAR(); { let b = 0, m = 1e9; WEG.forEach((p, i) => { const d = Math.hypot(p[0] - this.pos.x, p[1] - this.pos.z); if (d < m) { m = d; b = i; } }); const o = (Math.random() - .5) * 2; this.way = [...WEG.slice(0, b + 1).reverse().map(p => [p[0], p[1] + o]), [this.exit[0], 58.6]]; } const k = G.kioskQ.indexOf(this); if (k >= 0) G.kioskQ.splice(k, 1); if (this.lift) { const q = this.lift.queue.indexOf(this); if (q >= 0) this.lift.queue.splice(q, 1); } }
+    leave() { this.state = 'leave'; this.exit = CAR(); { let b = 0, m = 1e9; WEG.forEach((p, i) => { const d = Math.hypot(p[0] - this.pos.x, p[1] - this.pos.z); if (d < m) { m = d; b = i; } }); const o = (Math.random() - .5) * 2; this.way = [...frei(WEG.slice(0, b + 1).reverse().map(p => [p[0], p[1] + o * (p[0] < 5 ? .4 : 1)])), [this.exit[0], 58.6]]; } const k = G.kioskQ.indexOf(this); if (k >= 0) G.kioskQ.splice(k, 1); if (this.lift) { const q = this.lift.queue.indexOf(this); if (q >= 0) this.lift.queue.splice(q, 1); } }
     board(l, k, s) { this.state = 'ride'; this.car = k; this.seat = s; this.ready = false; this.say(this.wait < 25 ? .06 : -Math.min(.5, (this.wait - 25) / 90), 'warten'); }
     unload(l) { this.runs--; this.skis = true; if (l.i === 0 && G.lifts[1].owned) return this.weiter(.62); this.abfahrt(G.pistes[l.i]); if (l.i === 3 && this.state === 'toPiste') G.gipfelGast(this); }
     update(dt) {
       const p = this.pos; this.hidden = false; this.sturz = this.state === 'fall'; this.traegt = !this.skis && this.state !== 'kiosk' && this.state !== 'gipfel'; if (this.wave > 0) this.wave -= dt; this.greift = this.state === 'kasse' && this.lead && this.g.there;
       switch (this.state) {
-        case 'park': if ((this.t -= dt) < 0) { this.state = 'weg'; const o = (Math.random() - .5) * 2, e = (Math.random() - .5) * 1.4; this.way = [[this.pos.x, 58.6], ...WEG.map(p => [p[0] + e, p[1] + o])]; } break;
+        case 'park': if ((this.t -= dt) < 0) { this.state = 'weg'; const o = (Math.random() - .5) * 2, e = (Math.random() - .5) * 1.4; this.way = [[this.pos.x, 58.6], ...frei(WEG.map(p => [p[0] + e, p[1] + o * (p[0] < 5 ? .4 : 1)]))]; } break;
         case 'weg': { const w = this.way[0]; if (!w) { if (this.lead) G.kasse.push(this.g); this.state = 'kasse'; } else if (this.walk(w[0], w[1], dt, ST4([2.2, 2.2, 2.6, 3])) || Math.hypot(w[0] - p.x, w[1] - p.z) < .8) this.way.shift(); break; }
         case 'stau': { if (this.walk(this.sx, this.sz, dt)) this.face(-20, 0, dt); this.wait += dt; if ((this.t += dt) > 3) { this.t = 0; const w = this.wait; this.say(-.035, 'warten'); if (w > 75) this.leave(); else { this.choose(); this.wait = w; } } break; }
         case 'kasse': { const i = G.kasse.indexOf(this.g), n = this.g.m.indexOf(this), row = i < 0 ? 0 : i, x = KASSE[0] + (n % 2) * .62 - .1, z = KASSE[1] + 1.75 + row * 1.75 + (n >> 1) * .72; const ok = this.walk(x, z, dt); if (ok) { this.face(KASSE[0], KASSE[1] - 2, dt); if (n === 0) this.g.there = i === 0; } this.g.wait += this.lead && i >= 0 && ok ? dt : 0;
@@ -66,7 +66,7 @@
         case 'fall': this.t += dt; this.pose = 2; this.roll = G.damp(this.roll, .9, 7, dt); this.pitch = 0; if (this.hurt) { if (false && this.t > 260 && !G.rett.pat && !(G.rett.tow && Math.hypot(G.rett.tow.x - p.x, G.rett.tow.z - p.z) < 60)) G.rett.zuspaet(this); } else if (this.t > 3.2) { this.state = 'ski'; this.roll = 0; this.v = 1; this.say(-.08, 'sicher'); } break;
         case 'transport': break; // liegt im Rettungsschlitten, rettung.js bewegt die Person
         case 'gipfel': G.gipfelSchritt(this, dt); break;
-        case 'kiosk': { const i = G.kioskQ.indexOf(this), x = KIOSK[0] + Math.sin(i * 2.1) * .22, z = KIOSK[1] + 1.75 + i * 1.15; this.skis = false; if (this.walk(x, z, dt)) { this.face(KIOSK[0], KIOSK[1] - 3, dt); this.wait += dt; if (i > 0 && this.wait > 1.5 && G.kioskQ[i - 1].wait === 0) { G.kioskQ[i] = G.kioskQ[i - 1]; G.kioskQ[i - 1] = this; } if (this.wait > 60) { this.say(-.35, 'kiosk'); G.kioskQ.splice(i, 1); this.wait = 0; this.choose(); } } break; }
+        case 'kiosk': { const i = G.kioskQ.indexOf(this), x = KIOSK[0] + Math.sin(i * 2.1) * .22, z = KIOSK[1] + 1.75 + i * 1.05; this.skis = false; if (this.walk(x, z, dt)) { this.face(KIOSK[0], KIOSK[1] - 3, dt); this.wait += dt; if (i > 0 && this.wait > 1.5 && G.kioskQ[i - 1].wait === 0) { G.kioskQ[i] = G.kioskQ[i - 1]; G.kioskQ[i - 1] = this; } if (this.wait > 60) { this.say(-.35, 'kiosk'); G.kioskQ.splice(i, 1); this.wait = 0; this.choose(); } } break; }
         case 'leave': this.skis = false; if (this.way?.length) { const w = this.way[0]; if (this.walk(w[0], w[1], dt, ST4([2.1, 2.1, 2.6, 3])) || Math.hypot(w[0] - p.x, w[1] - p.z) < .8) this.way.shift(); break; } if (this.walk(this.exit[0], this.exit[1], dt, 2)) { this.gone = true; if (++this.g.left === this.g.n) G.groupDone(this.g); } break;
       }
     }

@@ -113,6 +113,14 @@
     if (g.tisch) { const w = Math.max(0, Math.sin(t * .31 + id)) ** 8; q.ski = 'keine'; q.gog = 1; q.c = [.16 + br, lookY * .3, 0]; q.hd = [-.08, lookY * 1.3, 0]; q.hand = [[-.17, .80, .40], [.17, .80 + w * .42, .40 - w * .14]]; for (let i = 0; i < 2; i++) q.f[i] = [(i ? 1 : -1) * .12, .12, .30, 0, 0, 0]; } // am Festtisch, trinkt ab und zu
     if (k === 5) { q.c = [.16 + br, 0, 0]; q.hd = [.02, lookY * .7, 0]; q.ski = 'keine'; const m = Math.max(0, Math.sin(t * .9)) ** 3; q.hand = [[-.20, 1.07, .24], [.18 + m * .05, 1.07 + m * .16, .24 + m * .14]]; }
     if (k === 6) { q.ski = 'keine'; q.h = [0, .92, 0]; q.c = [.05 + br * 1.4, 0, 0]; q.hd = [.14, lookY * .7, 0]; q.f = [[-.09, .10, 0, -.18, .25, 0], [.09, .10, 0, .18, .25, 0]]; q.hand = [[-.05, 1.10, .17], [.07, 1.06, .185]]; } // liegt im Rettungsschlitten
+    if (g.tanz) { // Après-Ski: im Takt der Musik. 1 Arme hoch, 2 klatschen, 3 schunkeln und stampfen, 4 mit Glas an der Bar, 5 DJ
+      const PI = Math.PI, b = T * (G.apres?.BPM || 128) / 60 + (g.takt || 0), v = g.tanz, s = Math.sin(b * PI), s2 = Math.sin(b * PI / 2 + id), h = Math.abs(s), st = v > 3 ? .45 : 1; q.ski = 'keine'; q.gog = 1; q.hand = null; q.b = 0; const lo = q.h[1]; q.h = [s2 * .05 * st, lo - .055 * st + h * .05 * st, 0]; q.hr = [.03, s2 * .22 * st, s2 * .07 * st]; q.c = [.05 + .05 * (1 - h) * st, -s2 * .18 * st, -s2 * .10 * st]; q.hd = [-.05 + .10 * (1 - h), lookY * .7, s2 * .06];
+      for (let i = 0; i < 2; i++) { const e = i ? 1 : -1, hoch = v === 3 || v === 1 ? Math.max(0, (i ? s2 : -s2) - .25) * .16 : 0; q.f[i] = [e * .15, .10 + hoch, .02 + hoch * .8, e * .22, hoch * 1.2, 0]; }
+      if (v === 1) { const k = (id * 7 | 0) % 3; q.a = [0, 1].map(i => { const e = i ? 1 : -1; return k === 2 && !i ? [-.5, 0, -.25, -1.3] : [-2.62 + .22 * s * (k === 1 ? e : 1), 0, e * (.30 + .10 * h), -.35 - .35 * (1 - h)]; }); }
+      else if (v === 2) { const d = .035 + .15 * h; q.hand = [[-d, 1.34 + .05 * s2, .36], [d, 1.34 + .05 * s2, .36]]; }
+      else if (v === 3) { q.a = [0, 1].map(i => { const e = i ? 1 : -1; return [-.75 + e * s2 * .55, 0, e * .35, -1.15]; }); }
+      else if (v === 4) { const m = Math.max(0, Math.sin(t * .8)) ** 5; q.hand = [[-.30, 1.02, .16], [.17 - m * .05, 1.10 + m * .32, .32 - m * .14]]; }
+      else { q.c[0] += .16; q.hand = [[-.24, 1.12, .40], [.22 + s2 * .05, 1.13 + h * .03, .40]]; if (Math.sin(T * .35) > .5) { q.hand[1] = null; q.a[1] = [-2.7 + .25 * s, 0, .30, -.3]; } } }
     if (g.schiebt) { q.c[0] += .16; q.hd = [-.02, lookY * .5, 0]; q.hand = [[-.255, 1.00, .36], [.255, 1.00, .36]]; } // hinter der Schneefräse
     if (g.zieht && (k === 1 || k === 2)) { const y = k === 2 ? .80 : .86, z = k === 2 ? .02 : .0; q.hand = [[-.315, y, z], [.315, y, z]]; q.p = [[1.42, 0, -.02], [1.42, 0, .02]]; }
     if (wave) { q.hand = null; q.a[1] = [G.lerp(q.a[1][0], -2.7, wave), 0, G.lerp(q.a[1][2], .55 + Math.sin(T * 11) * .28, wave), G.lerp(q.a[1][3], -.35, wave)]; q.hd[1] *= 1 - wave; }
