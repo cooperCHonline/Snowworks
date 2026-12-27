@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.0 – 27.12.2026
+
+- Pistenmachen neu: Der Schnee wird vorne aufgewühlt, stäubt links und rechts weg und fliegt in Brocken, dahinter liegt die frische, glatte Spur mit Rillen
+- Anhänger und Pistenwalze blinken nicht mehr und stecken nicht mehr im alten Schnee
+- Kamera beim Fahren weiter hinten und höher: Anhänger und neue Spur sind immer im Bild. Mit dem Mausrad näher oder weiter weg
+- Am Rand der Spur liegt aufgeschobener Schnee, auch im Tiefschnee sieht man die Maschine ganz
+- Schneestaub überall schöner, auch beim Skifahren, Fräsen und Laufen
+
 ## 3.9 – 27.12.2026
 
 - Weiterspielen geht genau dort weiter, wo man aufgehört hat: gleicher Tag, gleiche Uhrzeit, gleicher Platz. Gäste, die schon bezahlt haben, zahlen nicht nochmals
