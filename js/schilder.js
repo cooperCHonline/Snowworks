@@ -61,7 +61,9 @@
   const FIX = () => { const o = [{ x: G.wegOrt[0], z: G.wegOrt[1], a: G.wegOrt[2] }]; for (const l of G.lifts) if (l.owned) o.push(G.oben(l, -1, 3)); return o; };
   // Platz neben dem Ausstieg oben: s = Seite, v = Meter in Fahrtrichtung
   G.oben = (l, s, v) => { const q = [5.4, 7.4, 9.4][l.i], x = l.b.x + l.dir.x * v + l.side.x * q * s, z = l.b.z + l.dir.z * v + l.side.z * q * s; return { x, z, a: l.yaw + PI + s * .35 }; };
-  G.wegOrt = [-15.0, 25.4, .12];
+  G.wegOrt = [-15.0, 25.4, .12]; G.wegBau = w => G.makeWegweiser(ziele(w), `${G.meter(w.x, w.z)} m ü. M.`, w.x);
+  // Ein einzelner Pfosten zum Tragen und für die Vorschau
+  G.pfostenBau = c => { const B = new G.MBuilder().use('lack').cyl(G.POLE[c].c, .0195, .0215, 2.1, 0, .50, 0, 0, 0, 0, 12).cyl(0xf26a1b, .0205, .0205, .46, 0, 1.40, 0, 0, 0, 0, 12).cyl(0xffffff, .0212, .0212, .035, 0, 1.17, 0, 0, 0, 0, 12).use('gummi').cyl(0x15181c, .0235, .0235, .05, 0, 1.64, 0, 0, 0, 0, 12), g = new THREE.Group(); g.add(B.mesh()); return g; };
   const T = G.signal = {
     init(scene) { G.pistes.forEach(G.benenne); grp = new THREE.Group(); warnG = new THREE.Group(); scene.add(grp, warnG); M = new THREE.Matrix4(); C = new THREE.Color(); const E = new THREE.Euler(); T.q = new THREE.Quaternion(); T.e = E;
       const inst = (B, n) => { const m = new THREE.InstancedMesh(B.geo(), G.mat.shiny, n); m.castShadow = true; m.frustumCulled = false; m.count = 0; m.setColorAt(0, C.set(0xffffff)); scene.add(m); return m; }, K = 0x15181c, o = [600, 600, 600];
