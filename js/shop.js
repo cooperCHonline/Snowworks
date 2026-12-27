@@ -108,11 +108,11 @@ automat: () => { const g = G.bauten.automat(); G.automatBild(g, 12); G.platz.pre
   });
   for (const k of ['Tee', 'Suppe', 'Wurst', 'Schoggi', 'Kaffee', 'Punsch']) if (!PICS['e_' + k.toLowerCase()]) PICS['e_' + k.toLowerCase()] = PICS['e_' + k];
   for (const k in G.KIND) PICS['lift_' + k] = () => liftPic(k); for (const k in staff) PICS[k] = () => ({ man: { pos: new THREE.Vector3(PX, G.height(PX, PZ) + .08, PZ), yaw: .62, look: staff[k](), size: 1, pose: k === 'patrouille' ? 1 : 0, phase: 0, amp: 0, id: 2, traegt: false, wave: 0 }, cam: [PX + 1.25, 1.62, PZ + 1.95], at: [PX + .05, 1.33, PZ], fov: 40 });
-  const done = G.pics = {}; let rt; const W = 480, H = 270;
+  const done = G.pics = {}; let rt; const W0 = 480, H0 = 270;
   G.photo = id => {
     if (done[id] !== undefined || !PICS[id]) return done[id]; done[id] = ''; let o; try { o = PICS[id](); } catch (e) { console.error(e); return ''; } return done[id] = G.aufnahme(o); };
-  G.fotoArt = PICS; G.aufnahme = o => { const ren = G.ren, sc = G.scene, cam = G.photoCam ||= new THREE.PerspectiveCamera(45, W / H, .1, 9000);
-    if (!rt) { rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; rt.texture.internalFormat = 'RGBA8'; } const wx = { ...G.weather }; Object.assign(G.weather, { cloud: .12, fog: .06, snow: 0 }); const y0 = G.height(PX, PZ) + .07, hide = []; let grp = null, hr = 10.4, at, pos;
+  G.fotoArt = PICS; G.aufnahme = (o, W = W0, H = H0) => { const ren = G.ren, sc = G.scene, cam = G.photoCam ||= new THREE.PerspectiveCamera(45, W / H, .1, 9000);
+    cam.aspect = W / H; if (rt && (rt.width !== W || rt.height !== H)) { rt.dispose(); rt = null; } if (!rt) { rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; rt.texture.internalFormat = 'RGBA8'; } const wx = { ...G.weather }; Object.assign(G.weather, { cloud: .12, fog: .06, snow: 0 }); const y0 = G.height(PX, PZ) + .07, hide = []; let grp = null, hr = 10.4, at, pos;
     if (Array.isArray(o)) { grp = new THREE.Group(); grp.add(o[0]); grp.position.set(PX, y0, PZ); grp.rotation.y = .15; sc.add(grp); grp.updateMatrixWorld(true); pos = new THREE.Vector3(...o[1]).add(grp.position); at = new THREE.Vector3(...o[2]).add(grp.position); cam.fov = o[3]; }
     else { pos = new THREE.Vector3(o.cam[0], G.height(o.cam[0], o.cam[2]) + o.cam[1], o.cam[2]); at = new THREE.Vector3(o.at[0], G.height(o.at[0], o.at[2]) + o.at[1], o.at[2]); cam.fov = o.fov; hr = o.h || hr; if (o.show) hide.push(...G.showFor(o.show)); }
     cam.position.copy(pos); cam.lookAt(at); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); const oc = G.cam; G.cam = cam; G.setTime(hr, at, ren); G.patch(pos.x, pos.z); G.lod(pos); G.hutLod(pos); G.drawPeople(o.man ? [o.man] : []); if (o.h) G.showFor.light?.(1);

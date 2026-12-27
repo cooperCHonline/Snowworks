@@ -2,6 +2,27 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.9 – 27.12.2026
+
+- Neues Baumenü im Stil der Startseite: grosse Bilder, jedes Objekt mit eigener Seite und allen Stufen
+- Neues Kartenmenü (Esc): Karte bis an den Rand, Bauen zuoberst, Aufgaben, Zeit und Geld
+- Taste B: direkt aus dem Spiel bauen
+
+## 4.8 – 27.12.2026
+
+- Neuer Text unter dem Titel: Baue deinen eigenen Berg mit Liften, Gebäuden und Funpark. Wirst du die Winterdestination der Alpen?
+
+## 4.7 – 27.12.2026
+
+- Handy im Stromsparmodus (30 Bilder pro Sekunde): Schatten und Schärfe bleiben jetzt an
+
+## 4.6 – 27.12.2026
+
+- Neu: Mini-Grafik. Auf iPhone, iPad und Android ist sie immer automatisch an. Sie braucht nur noch einen Bruchteil des Speichers, sieht aber fast gleich aus wie die einfache Grafik.
+- Stürzt die Grafik auf dem Handy trotzdem einmal ab, startet das Spiel von selbst neu, mit weniger Details. Der Spielstand ist vorher gesichert.
+- Am PC gibt es unter «Grafik» jetzt drei Stufen: hoch, einfach und mini. Hoch und einfach sehen aus wie vorher.
+- Neuer Text unter dem Titel.
+
 ## 4.5 – 27.12.2026
 
 - Schneefräse: schneidet saubere Schneisen mit senkrechten Wänden, neuer Schneestrahl
