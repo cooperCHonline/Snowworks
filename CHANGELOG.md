@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.5 – 27.12.2026
+
+- Sprünge tiefer und natürlicher, für dich und die Gäste
+- Alle Töne leiser und echter: Schritte im Schnee, Türe, Garagentor, Motoren, Lifte
+
 ## 3.4 – 27.12.2026
 
 - Karriere beginnt wieder mit dem alten Seillift, der Tellerlift ist die zweite Stufe
