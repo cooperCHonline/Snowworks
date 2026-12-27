@@ -2,6 +2,17 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.1 – 27.12.2026
+
+- Pisten sind ganz frei: keine Vorgaben, keine Namen, keine Prozentzahlen. Du fährst, wo du willst
+- Sobald ein Weg vom Lift oben bis ins Tal gespurt ist, entsteht von selbst eine Piste mit Nummer (1, 2, 3 …)
+- Verbindungen und Teilstücke bekommen eine Nummer mit Punkt, zum Beispiel 1.1
+- Eine Piste behält ihre Nummer, auch nach dem Speichern und bei kleinen Änderungen
+- Farbe nach Steilheit: blau, rot oder schwarz
+- Nummern auf Karte, Pistenplan, Wegweisern, Schildern und oben rechts im Spiel
+- Pfosten und Schilder übernehmen Nummer und Farbe von der Piste daneben
+- Die Karte zeigt nur noch kleine Lücken in einer fast fertigen Piste
+
 ## 3.0 – 27.12.2026
 
 - Neuer Berg mit vier Liftplätzen: Schlepplift, seine Verlängerung ab der Mittelstation, Sesselbahn direkt daneben und ganz rechts die Gondel bis zum Gipfel

@@ -1,12 +1,31 @@
-// Eigene Pistennamen und Farben, Namensschilder und Fangnetze. Welche Piste ein Weg ist, sagen die Pfosten an seinem Rand
+// Pisten: Wo gespurt ist, entsteht von selbst eine Piste. Sie bekommt eine Nummer, Verbindungen und Teilstücke eine mit Punkt (2.1). Dazu Schilder und Fangnetze
 {
-  const PI = Math.PI, NEU = () => [{ n: 'Piste 1', c: 0 }, { n: 'Piste 2', c: 0 }, { n: 'Piste 3', c: 1 }, { n: 'Piste 4', c: 1 }], css = c => '#' + G.POLE[c].c.toString(16).padStart(6, '0'); G.poleCss = css;
-  G.namen = NEU(); G.pisteNr = 0;
-  // Nummer der Piste für einen Weg: die meisten Pfosten und Schilder in der Nähe gewinnen
-  const nummer = r => { const z = {}, nah = p => r.L.some((q, k) => k % 3 === 0 && Math.hypot(q[0] - p.x, q[1] - p.z) < 9); for (const p of G.tafeln.poles) if (p.n !== undefined && G.namen[p.n] && nah(p)) z[p.n] = (z[p.n] || 0) + 1; for (const s of G.tafeln.schilder) if (s.n >= 0 && nah(s)) z[s.n] = (z[s.n] || 0) + 8; let b = -1, m = 0; for (const k in z) if (z[k] > m) { m = z[k]; b = +k; } return b; };
-  G.benenne = (P, i) => { const N = P.routes?.length ? [...new Set(P.routes.map(r => r.nr = nummer(r)))].filter(k => k >= 0) : []; P.nr = N.length ? N : [Math.min(i, G.namen.length - 1)]; P.name = P.nr.map(k => G.namen[k].n).join(', '); P.farbe = css(G.namen[P.nr[0]].c); };
-  G.namenNeu = () => { G.pistes.forEach(G.benenne); G.signal.neu(); G.planNeu(); G.tafeln.draw(); G.tafeln.drawSchilder(); if (G.ui) { G.ui._p = ''; G.ui.pist(); G.ui.tasks(true); G.ui.tools(); } };
-  G.namenLaden = a => { G.namen = a?.length ? a.map(q => ({ n: q[0], c: G.clamp(q[1] | 0, 0, G.POLE.length - 1) })) : NEU(); G.pisteNr = 0; };
+  const PI = Math.PI, css = c => '#' + G.POLE[c].c.toString(16).padStart(6, '0'); G.poleCss = css;
+  G.namen = [{ n: 'Nächste Piste', c: 0 }]; // für Pfosten und Schilder: 0 = Nummer und Farbe von der Piste daneben
+  G.segs = []; let alt = [], key = '';
+  const nah = (L, x, z) => { let m = 1e9, b = 0; for (let i = 0; i < L.length; i++) { const d = (L[i][0] - x) ** 2 + (L[i][1] - z) ** 2; if (d < m) { m = d; b = i; } } return [Math.sqrt(m), b]; };
+  // Die Piste an einem Ort, höchstens so weit neben dem Rand
+  G.segAt = (x, z, rand = 9) => { let b = null, m = 1e9; for (const s of G.segs) { const [d, i] = nah(s.L, x, z), e = d - s.L[i][2]; if (e < m && e < rand) { m = e; b = s; } } return b; };
+  G.pfahlC = p => p.n >= 0 ? G.segAt(p.x, p.z)?.c ?? 0 : p.c ?? 0;
+  const STEP = 3, mitte = r => { const L = []; for (let s = 0; s <= r.len; s += STEP) { const [a, b] = r.lim(s), p = r.at(s, (a + b) / 2); L.push([p[0], p[1], Math.max(1, (b - a) / 2)]); } return L; };
+  // Farbe nach Gefälle: blau, rot, schwarz. Kurze Stufen zählen nicht
+  const farbe = L => { const h = L.map(p => G.height(p[0], p[1])), n = Math.min(15, L.length - 1), A = []; for (let i = 0; i + n < L.length; i++) A.push((h[i] - h[i + n]) / (n * STEP)); A.sort((a, b) => a - b); const m = A[Math.floor(.7 * (A.length - 1))] || 0; return m < .36 ? 0 : m < .465 ? 1 : 2; };
+  G.nummern = () => {
+    const neu = [], R = []; G.pistes.forEach((P, i) => { if (G.lifts[i].owned) for (const r of P.routes) R.push([r, i]); });
+    for (const [r, lift] of R) { const L = mitte(r), n = L.length, C = L.map(p => { let b = null, m = 0; for (const s of neu) { const [d, i] = nah(s.L, p[0], p[1]), e = d - G.clamp(s.L[i][2] + 2.5, 6, 15); if (e < m) { m = e; b = s; } } return b; });
+      // zu kurze eigene Stücke gehören zur Piste daneben
+      const lauf = f => { for (let a = 0; a < n;) { let b = a; while (b < n && !C[b] === !C[a]) b++; if (!C[a]) f(a, b); a = b; } }; lauf((a, b) => { if (b - a < 7 && (a || b < n)) for (let k = a; k < b; k++) C[k] = C[a - 1] || C[b] || null; });
+      const frei = C.filter(q => !q).length; if (frei > n * .55 || !neu.length && frei) { const s = { haupt: true, L, lift }; neu.push(s); C.fill(s); } else lauf((a, b) => { const s = { haupt: false, L: L.slice(Math.max(0, a - 1), b + 1), lift, von: C[a - 1] || C[b] }; neu.push(s); for (let k = a; k < b; k++) C[k] = s; }); r.C = C; }
+    for (const s of neu) { while (s.von && !s.von.haupt && s.von.von) s.von = s.von.von; s.len = (s.L.length - 1) * STEP; s.c = farbe(s.L); }
+    // Gleiche Piste, gleiche Nummer: alte Nummern bleiben, solange die Piste ungefähr am selben Ort liegt
+    const abst = (o, s) => o.m.reduce((a, p) => a + Math.max(0, nah(s.L, p[0], p[1])[0]), 0) / o.m.length + Math.abs(o.len - s.len) * .04, vergib = haupt => { const A = alt.filter(o => o.haupt === haupt), P = []; for (const s of neu) if (s.haupt === haupt) for (const o of A) { const d = abst(o, s); if (d < 14 && (haupt || o.nr.split('.')[0] === s.von?.nr)) P.push([d, s, o]); } P.sort((a, b) => a[0] - b[0]); for (const [, s, o] of P) if (!s.nr && !o.weg) { s.nr = o.nr; o.weg = 1; } const belegt = new Set(A.map(o => o.nr)); for (const s of neu) if (s.haupt === haupt && !s.nr) { let k = 1; const f = haupt ? k => String(k) : k => `${s.von?.nr || 1}.${k}`; while (belegt.has(f(k))) k++; s.nr = f(k); belegt.add(s.nr); s.neu = true; } }; vergib(true); vergib(false);
+    alt = alt.filter(o => !o.weg && G.day - o.tag < 3); for (const s of neu) alt.push({ nr: s.nr, haupt: s.haupt, len: s.len, tag: G.day, m: [.1, .3, .5, .7, .9].map(t => s.L[Math.round(t * (s.L.length - 1))].slice(0, 2).map(v => Math.round(v))) });
+    for (const [r] of R) { const Z = new Map(); for (const s of r.C) if (s) Z.set(s, (Z.get(s) || 0) + 1); r.C = null; const a = [...Z].sort((a, b) => b[1] - a[1]); r.nrs = a.filter(([, q], i) => !i || q >= 5).map(q => q[0].nr); r.nr = r.nrs[0]; }
+    neu.sort((a, b) => a.nr.split('.')[0] - b.nr.split('.')[0] || (a.nr.split('.')[1] || 0) - (b.nr.split('.')[1] || 0)); G.segs = neu; G.pistes.forEach(P => { P.nrs = [...new Set(P.routes.flatMap(r => r.nrs || []))]; P.name = P.nrs.length ? (P.nrs.length > 1 ? 'Pisten ' : 'Piste ') + P.nrs.join(', ') : 'Noch keine Piste'; });
+    const k = JSON.stringify(neu.map(s => [s.nr, s.c, Math.round(s.len / 12), Math.round(s.L[s.L.length >> 1][0] / 8)])); if (k === key || G.title) return; key = k; const N = neu.filter(s => s.neu).map(s => s.nr); if (N.length && G.netzBereit && !G.fast) { G.toast(N.length > 1 ? `Neue Pisten: ${N.join(', ')}` : `Neue Piste: Nummer ${N[0]}`, 'good'); G.audio.done(); } G.pistenNeu();
+  };
+  G.pistenNeu = () => { G.signal.neu(); G.planNeu(); G.tafeln.draw(); G.tafeln.drawSchilder(); G.led?.neu(); if (G.ui) { G.ui._p = ''; G.ui.pist(); G.ui.tasks(true); } };
+  G.netzPack = () => alt.map(o => [o.nr, o.haupt ? 1 : 0, o.len, o.tag, o.m]); G.netzLaden = a => { alt = (a || []).map(([nr, h, len, tag, m]) => ({ nr, haupt: !!h, len, tag, m })); key = ''; G.netzBereit = false; };
 
   // Fangnetz aus Abschnitten, folgt dem Schnee
   let tex, net, grp; const netTex = () => { if (tex) return tex; const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.clearRect(0, 0, 128, 128); x.strokeStyle = '#f2641c'; x.lineWidth = 9; for (let i = -128; i <= 256; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 128, 128); x.moveTo(i + 128, 0); x.lineTo(i, 128); x.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return tex = t; };
@@ -19,14 +38,5 @@
   // Namensschild am Pistenrand, beidseitig lesbar
   G.schildBauen = (scene, L) => { if (!grp) { grp = new THREE.Group(); scene.add(grp); } grp.clear(); for (const s of L) { const g = G.schildBau(s); if (!g) continue; g.position.set(s.x, G.height(s.x, s.z), s.z); g.rotation.y = s.a; grp.add(g); } };
   // n = Piste, sonst eigener Text s und Farbe c
-  G.schildBau = s => { { const p = s.s ? { n: s.s, c: s.c || 0 } : G.namen[s.n]; if (!p) return null; const g = new THREE.Group(), w = G.clamp(.55 + p.n.length * .105, 1.0, 2.1); for (const r of [0, PI]) { const b = G.lightSign(p.n, w, .40, css(p.c)); b.position.set(0, 2.02, r ? -.05 : .05); b.rotation.y = r; g.add(b); } const B = new G.MBuilder(); for (const q of [-1, 1]) B.use('holz').cyl(0x6b4326, .045, .055, 2.9, q * (w / 2 - .12), .85, 0, 0, 0, 0, 12).use('schnee').add(G.geo.ball(.07, .05, .07, 10, 7), 0xf5f8fd, q * (w / 2 - .12), 2.31, 0); g.add(B.mesh()); return g; } };
-
-  // Fenster zum Benennen
-  G.pistenFenster = () => {
-    const ui = G.ui, zeile = (p, i) => `<li><label class="wahl"><input type="radio" name="pnr" value="${i}" ${i === G.pisteNr ? 'checked' : ''}><span>setzen</span></label><input type="text" maxlength="20" value="${p.n}" data-n="${i}" aria-label="Name der Piste ${i + 1}"><span class="farben">${G.POLE.map((c, k) => `<button data-c="${i},${k}" style="--c:${css(k)}" aria-pressed="${p.c === k}" aria-label="${c.n}" title="${c.n}"></button>`).join('')}</span></li>`;
-    const mal = () => { const y = document.getElementById('panel').scrollTop; G.freeze = true; ui.panel('pisten', `<h2>Deine Pisten</h2><p>Gib den Pisten Namen und Farben. Wähle bei «setzen», zu welcher Piste deine nächsten Pfosten gehören. Der Weg heisst dann so wie die Pfosten an seinem Rand.</p><ul class="pn">${G.namen.map(zeile).join('')}</ul>${G.namen.length < 8 ? '<button data-neu>Neue Piste</button>' : ''}<button class="main" data-x>Fertig</button>`); document.getElementById('panel').scrollTop = y; };
-    mal(); const el = document.getElementById('panel'); const lesen = () => { el.querySelectorAll('[data-n]').forEach(e => { const p = G.namen[+e.dataset.n]; p.n = e.value.replace(/[<>&"']/g, '').trim() || 'Piste ' + (+e.dataset.n + 1); }); const r = el.querySelector('[name=pnr]:checked'); if (r) G.pisteNr = +r.value; };
-    el.onclick = e => { const b = e.target.closest('button'); if (!b) return; lesen(); if (b.dataset.c) { const [i, k] = b.dataset.c.split(',').map(Number); G.namen[i].c = k; mal(); } else if ('neu' in b.dataset) { G.namen.push({ n: 'Piste ' + (G.namen.length + 1), c: G.namen.length % 4 }); G.pisteNr = G.namen.length - 1; mal(); } else if ('x' in b.dataset) { ui.close(); G.namenNeu(); G.save(); } };
-    el.oninput = lesen; G.pistenZu = () => { lesen(); ui.close(); G.namenNeu(); G.save(); };
-  };
+  G.schildBau = s => { { const q = s.s || s.x === undefined ? null : G.segAt(s.x, s.z), p = s.s ? { n: s.s, c: s.c || 0 } : q ? { n: 'Piste ' + q.nr, c: q.c } : { n: 'Piste', c: 0 }; const g = new THREE.Group(), w = G.clamp(.55 + p.n.length * .105, 1.0, 2.1); for (const r of [0, PI]) { const b = G.lightSign(p.n, w, .40, css(p.c)); b.position.set(0, 2.02, r ? -.05 : .05); b.rotation.y = r; g.add(b); } const B = new G.MBuilder(); for (const q of [-1, 1]) B.use('holz').cyl(0x6b4326, .045, .055, 2.9, q * (w / 2 - .12), .85, 0, 0, 0, 0, 12).use('schnee').add(G.geo.ball(.07, .05, .07, 10, 7), 0xf5f8fd, q * (w / 2 - .12), 2.31, 0); g.add(B.mesh()); return g; } };
 }
