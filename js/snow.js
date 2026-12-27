@@ -61,6 +61,8 @@
       let dh = 99; for (const b of H) { const u = x - b.x, v = z - b.z; if (Math.abs(u) > 18 || Math.abs(v) > 18) continue; const lx = Math.abs(u * b.c - v * b.s) - b.hw, lz = Math.abs(u * b.s + v * b.c) - b.hd; dh = Math.min(dh, Math.hypot(Math.max(lx, 0), Math.max(lz, 0)) + Math.min(0, Math.max(lx, lz))); }
       const n1 = G.fbm(x / 5.5 + 3, z / 5.5, 3), n2 = G.fbm(x / 1.7 + 11, z / 1.7 + 5, 2), offen = G.ss(-.1, 1.3, dw) * f; let d = .07 + offen * (.10 + .30 * n1) + offen * .22 * G.ss(.58, .75, n1);
       d += f * .34 * Math.exp(-(((dw - .75) / .5) ** 2)) * (.25 + 1.1 * n2) + (dw > .2 ? f * Math.exp(-((Math.max(0, dh) / 1.25) ** 2)) * (.30 + .75 * n2) : 0); S.base[k] = Math.max(S.base[k], Math.min(250, d * 255)); if (!MASK[k]) D[k * 4 + 3] = S.base[k]; } S.all(); S.nav = true; };
+  // Unter Hallendächern liegt nie Schnee
+  S.leer = () => { let n = 0; for (const [a, b, c, d] of G.hallen || []) for (let j = Math.floor((c - z0) / C); j < (d - z0) / C; j++) for (let i = Math.floor((a - x0) / C); i < (b - x0) / C; i++) { const k = j * W + i; if (D[k * 4 + 3] > 0) { D[k * 4 + 3] = 0; S.base[k] = 0; n = 1; } } if (n) S.all(); };
   S.reset = () => { MASK.fill(0); LT.fill(0); S.ltDirty = true; for (let k = 0; k < N; k++) { D[k * 4] = 0; D[k * 4 + 2] = 0; D[k * 4 + 3] = S.base[k]; } S.park = false; S.all(); S.nav = true; };
   // Bereiche ohne Bäume
   G.keepOut = (x, z, m = 0) => {
