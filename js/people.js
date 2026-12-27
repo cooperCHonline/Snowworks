@@ -89,8 +89,9 @@
       for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, inn = Math.max(0, tr * -s), aus_ = Math.max(0, tr * s), sw = be > .05 ? be : 0, pl = un > .55 && kn > .3 && Math.sin(t * .001 + (g.ph ?? t * 2)) * s > 0 ? (un - .55) * 2.2 : 0;
         q.f[i] = [s * (.125 + sw * .16 + at * .02) - tr * .02, .10 + inn * .13 + Math.max(0, -hu), .02 + inn * .12 - aus_ * .05 - sw * .02, -s * sw * .55, -inn * .05, 0];
         q.a[i] = ho > .3 ? [-1.55, s * -.25, s * .10, -1.25] : [-.98 + inn * .22 - aus_ * .12 - pl * .35 + Math.sin(t * 2.9 + i * 2) * .05, s * .30, s * (.44 + be * .25 + inn * .16), -.78 + be * .25 + pl * .45 + un * .12]; q.p[i] = ho > .3 ? [1.75, 0, s * .06] : [1.20 - pl * 1.35 - be * .3 + v * .12, 0, s * .24]; }
+      if (g.land > 0) { const w = g.land * g.land; q.h[1] -= .17 * w; q.c[0] += .22 * w; for (const a of q.a) a[2] *= 1 + .4 * w; } // Landung mit den Knien abfedern
       if (g.halt > .3) { const k = Math.min(1, g.halt); q.c[1] += (id % 2 < 1 ? .5 : -.5) * k; q.h[1] -= .05 * k; }
-      if (g.inAir) { q.h[1] = .70; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; q.f[i][1] = .24; q.a[i] = [-.6, 0, s * 1.05, -.35]; q.p[i] = [.7, 0, s * .5]; } }
+      if (g.inAir) { q.h[1] = .74; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; q.f[i][1] = .19; q.a[i] = [-.75, 0, s * .62, -.55]; q.p[i] = [.95, 0, s * .28]; } }
       if (g.sturz) { q.gog = 0; q.h = [0, .62, 0]; q.hr = [.5, .4, 0]; q.c = [.5, .5, .2]; q.f = [[-.28, .22, .30, .7, .4, 0], [.24, .12, -.22, -.6, 0, .2]]; q.a = [[-2.1, 0, -.8, -.7], [-.8, 0, 1.3, -.4]]; q.p = [[1.4, .8, -.7], [.5, 0, 1.2]]; q.hd = [-.2, .3, 0]; }
     } else if (k === 3) { // sitzen: Sessellift oder Schneetöff
       const dr = g.faehrt, sw = Math.sin(t * 1.3) * .05; q.gog = dr ? 0 : 1; q.h = [0, .55, 0]; q.hr = [-.05, 0, 0]; q.c = [dr ? .30 : -.02 + br, 0, dr ? -(g.lenk || 0) * .12 : 0]; q.hd = [dr ? -.2 : -.02, dr ? -(g.lenk || 0) * .3 : lookY, 0];

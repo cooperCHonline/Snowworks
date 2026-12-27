@@ -101,6 +101,7 @@
   S.at = (x, z) => { const i = Math.floor((x - x0) / C), j = Math.floor((z - z0) / C); if (i < 0 || j < 0 || i >= W || j >= H) return [0, 1]; const k = (j * W + i) * 4; return [D[k] / 255, D[k + 3] / 255]; };
   // Höhe des lockeren Schnees über dem festen Boden, weich zwischen den Feldern
   S.depth = (x, z) => { const u = (x - x0) / C - .5, w = (z - z0) / C - .5; if (u < 0 || w < 0 || u >= W - 1 || w >= H - 1) return DEEP; const i = u | 0, j = w | 0, f = u - i, g = w - j, k = (j * W + i) * 4 + 3, n = W * 4; return ((D[k] * (1 - f) + D[k + 4] * f) * (1 - g) + (D[k + n] * (1 - f) + D[k + n + 4] * f) * g) / 255 * DEEP; };
+  S.gebaut = (x, z) => { const i = Math.floor((x - x0) / C), j = Math.floor((z - z0) / C); return i < 0 || j < 0 || i >= W || j >= H ? 0 : D[(j * W + i) * 4 + 2] / 255 * PARK; };
   S.park = false; // erst wenn etwas gebaut ist, wird gerechnet
   S.built = (x, z) => { const u = (x - x0) / C - .5, w = (z - z0) / C - .5; if (u < 0 || w < 0 || u >= W - 1 || w >= H - 1) return 0; const i = u | 0, j = w | 0, f = u - i, g = w - j, k = (j * W + i) * 4 + 2, n = W * 4; return ((D[k] * (1 - f) + D[k + 4] * f) * (1 - g) + (D[k + n] * (1 - f) + D[k + n + 4] * f) * g) / 255 * PARK; };
   // Bauform auftragen: fn(vorwärts, seitwärts) = Höhe in Metern, amt = wie weit gebaut (0..1)
