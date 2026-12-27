@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 2.4 – 27.12.2026
+
+- Neue Gondel mit rotem Rahmen und Falttüren
+- Vierersessel mit oranger Haube, neuer Zweiersessel
+- Stationen, Masten und Umlenkscheiben neu gebaut
+
 ## 2.3 – 27.12.2026
 
 - Rettungsschlitten: auf Ski hinunterziehen, mit dem Töff wieder hinauf, Verletzte müssen immer ins Tal
