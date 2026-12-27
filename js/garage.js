@@ -40,6 +40,8 @@
     // Fahrzeug auf seinen Platz stellen
     stell(k) { const v = P.veh[k], p = platz(k); v.drin = true; v.v = 0; v.x = p.x; v.z = p[2]; v.yaw = PI; G.rest(v); v.rise = 0; v.m.position.set(p.x, F + .02 + (v.hoch || 0), p[2]); v.m.rotation.set(0, PI, 0); v.m.updateMatrixWorld(); },
     ordnen() { if (!grp) return; for (const [k] of PL) if (P.veh[k].drin && P.mode !== k) ga.stell(k); G.snow.leer?.(); },
+    // Karriere: jeden Morgen steht alles wieder am Platz, auch abgekuppelte Anhänger und der Rettungsschlitten
+    morgens() { for (const [k] of PL) ga.stell(k); G.los.heim(); ga.ordnen(); },
     draussen: () => PL.map(p => p[0]).find(k => hat(k) && !P.veh[k].drin) || null,
     nah: () => { const p = P.pos; return Math.abs(p.x - CX) < W / 2 + 4 && p.z > Z0 - 13 && p.z < CZ + D / 2; },
     raus(k) { const v = P.veh[k], p = platz(k); if (P.mode === 'ski') G.toggleSki(); if (P.mode !== 'walk') return; v.x = p.x; v.z = k === 'cat' ? 13.6 : HOF + (k === 'fraese' ? 2 : 0); v.yaw = PI; v.drin = false; if (v.hitch) v.dy = PI; G.rest(v); G.enter(k); if (k === 'fraese' && !G.fraese.neu) { G.fraese.neu = 1; G.toast('Fahr in den Tiefschnee. Mit «Auswurf» wählst du, wohin der Schnee fliegt.'); } if (!ga.neu) { ga.neu = 1; G.toast('Es darf nur ein Fahrzeug draussen sein. Zum Versorgen vor die Garage fahren und E drücken.', 'good'); } },
