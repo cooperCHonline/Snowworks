@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.7 – 27.12.2026
+
+- Garage: Werkstatt an der Rückwand mit Werkbank, Werkzeugwand, Tafellager, Skiservice, Ersatzteilen und Rettungsschlitten
+- Neuer Unterstand neben der Garage: Dort stehen die Anhänger, an- und abkuppeln geht direkt dort
+- Sanität ist jetzt ein Bett mit Verbandsschrank in der Zentrale, das separate Haus ist weg
+- Neu im Büro: Ambulanz vor Ort, steht neben der Zentrale
+- Gondeln und Sessel von weitem in ruhigen, passenden Farben
+
 ## 3.6 – 27.12.2026
 
 - Neue Anzeigen im Spiel: Holzschilder für Geld und Zeit, Aufgaben als Zettel, Menü und Fenster hell in Weiss und Grau. Die Startseite bleibt wie bisher
