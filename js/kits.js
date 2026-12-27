@@ -39,12 +39,15 @@
   const tafeln = () => { const g = new THREE.Group(), B = new G.MBuilder(), w = .80; g.half = w; g.kit = 3; const z0 = sled(B, w, 0xb07a00); B.use('metall'); for (const s of [-1, 1]) B.tube(GR, [[s * w * .9, .42, z0 - .3], [s * w * .9, 1.0, z0 - .5], [s * w * .9, 1.0, z0 - 1.5], [s * w * .9, .42, z0 - 1.7]], .022, 30, 8); for (let i = 0; i < 6; i++) { const p = board(i, .92); p.position.set((i % 2 ? .06 : -.06), .88, z0 - .45 - i * .20); p.rotation.set(-.12, PI, 0); g.add(p); } B.use('metall'); for (let i = 0; i < 5; i++) B.cyl(AL, .02, .02, 1.7, w * .55 + i * .045, .46, z0 - 1.0, PI / 2, 0, 0, 8); g.add(B.mesh()); return g; };
   G.makeKit = (k, tier, old) => k === 1 ? spur() : k === 2 ? pfosten() : k === 3 ? tafeln() : G.makeDrag([1.2, 1.7, 2.2][tier], old && !tier ? 0x8a3a24 : tier > 1 ? 0xc62f28 : YEL, old && !tier);
 
+  // ---------- Unterstand für die Anhänger: Mitte und Grösse
+  G.unterstandOrt = { x: -84.5, z: 33.2, w: 11.0, d: 5.6 };
+
   // ---------- Gesetzte Pfosten und Tafeln
   const PN = 600; let grp, dep;
   const T = G.tafeln = { MAX: PN, poles: [], signs: [], schilder: [], netze: [], weg: [],
     init(scene) { G.signal.init(scene); grp = new THREE.Group(); scene.add(grp);
-      // Abstellplatz neben der Hauptstrasse
-      dep = [0, 1, 2, 3].map(k => { const h = new THREE.Group(); h.position.set(-36 + k * 4.4, G.ground(-36 + k * 4.4, 46) + .12, 47.6); h.rotation.y = 0; scene.add(h); return h; }); this.depot(); },
+      // Abstellplätze im Unterstand neben der Garage, Deichsel nach vorne
+      dep = [2.48, 6.2, 8.25, 9.9].map(k => { const U = G.unterstandOrt, h = new THREE.Group(); h.position.set(U.x - U.w / 2 + k, .16, U.z - 1.55); h.rotation.y = PI; scene.add(h); return h; }); this.depot(); },
     depot() { if (!dep) return; const P = G.player, used = new Set(['alt', 'toeff', 'raupe'].filter(k => P.veh[k].m.visible).map(k => P.veh[k].kit).concat(G.los.L.map(e => e.kit))); dep.forEach((h, k) => { const own = !G.KITS[k].up || G.up[G.KITS[k].up], tier = G.up.walze2 ? 2 : G.up.walze ? 1 : 0; if (own && (!h.children.length || h.tier !== tier)) { h.clear(); h.add(G.makeKit(k, tier, true)); h.tier = tier; } h.visible = own && !used.has(k); }); },
     draw() { G.signal.pfosten(this.poles); },
     drawSigns() { grp.clear(); for (const s of this.signs) { const g = G.tafelBau(s); g.position.set(s.x, G.height(s.x, s.z), s.z); g.rotation.y = s.a; grp.add(g); } },
@@ -62,9 +65,11 @@
   const stufe = () => G.up.walze2 ? 2 : G.up.walze ? 1 : 0, stell = e => { const dx = Math.sin(e.yaw), dz = Math.cos(e.yaw), a = G.height(e.x, e.z), b = G.height(e.x - dx * 1.5, e.z - dz * 1.5), l = G.height(e.x - dx + dz * .7, e.z - dz - dx * .7), r = G.height(e.x - dx - dz * .7, e.z - dz + dx * .7); e.m.position.set(e.x, a, e.z); e.m.rotation.set(Math.asin(G.clamp((b - a) / 1.5, -.6, .6)), e.yaw, Math.asin(G.clamp((l - r) / 1.4, -.5, .5)), 'YXZ'); };
   const bau = e => { if (e.m) G.scene.remove(e.m); e.tier = stufe(); e.m = G.makeKit(e.kit, e.tier, true); const B = new G.MBuilder(); B.use('metall').cyl(AL, .022, .022, .40, 0, .20, -.06, 0, 0, 0, 12).cyl(GR, .09, .10, .025, 0, .015, -.06, 0, 0, 0, 18).tube(GR, [[.02, .40, -.06], [.09, .43, -.06], [.09, .49, -.06]], .010, 8, 7); e.m.add(B.mesh()); G.scene.add(e.m); stell(e); };
   G.los = { L: [],
-    ab(v) { const e = { kit: v.kit, x: v.x + Math.sin(v.yaw) * v.hitch, z: v.z + Math.cos(v.yaw) * v.hitch, yaw: v.dy }; v.m.remove(v.drag); v.drag = null; v.kit = -1; G.los.L.push(e); bau(e); G.puff(e.x, G.surf(e.x, e.z) + .2, e.z, 8, .7); },
-    nah(v) { const x = v.x + Math.sin(v.yaw) * v.hitch, z = v.z + Math.cos(v.yaw) * v.hitch; let b = null, m = 2.7; for (const e of G.los.L) { const d = Math.hypot(e.x - x, e.z - z); if (d < m) { m = d; b = e; } } return b; },
-    an(v) { const e = G.los.nah(v); if (!e) return false; G.los.weg(e.kit, e); v.kit = e.kit; v.dy = e.yaw; G.setDrag(v, stufe()); return true; },
+    heim() { for (const e of G.los.L) G.scene.remove(e.m); G.los.L = []; G.tafeln.depot(); },
+    // Im Unterstand abgekuppelt: der Anhänger steht danach auf seinem Platz
+    ab(v) { { const U = G.unterstandOrt; if (Math.abs(v.x - U.x) < U.w / 2 + 4 && Math.abs(v.z - U.z) < U.d / 2 + 5) { v.m.remove(v.drag); v.drag = null; v.kit = -1; G.tafeln.depot(); return; } } const e = { kit: v.kit, x: v.x + Math.sin(v.yaw) * v.hitch, z: v.z + Math.cos(v.yaw) * v.hitch, yaw: v.dy }; v.m.remove(v.drag); v.drag = null; v.kit = -1; G.los.L.push(e); bau(e); G.puff(e.x, G.surf(e.x, e.z) + .2, e.z, 8, .7); },
+    nah(v) { const x = v.x + Math.sin(v.yaw) * v.hitch, z = v.z + Math.cos(v.yaw) * v.hitch; let b = null, m = 2.7; for (const e of G.los.L) { const d = Math.hypot(e.x - x, e.z - z); if (d < m) { m = d; b = e; } } dep?.forEach((h, k) => { const d = Math.hypot(h.position.x - x, h.position.z - z); if (h.visible && d < m + 1) { m = d; b = { kit: k, x: h.position.x, z: h.position.z, yaw: PI, dep: true }; } }); return b; },
+    an(v) { const e = G.los.nah(v); if (!e) return false; G.los.weg(e.kit, e); v.kit = e.kit; v.dy = e.yaw; G.setDrag(v, stufe()); G.tafeln.depot(); return true; },
     weg(k, e0) { G.los.L = G.los.L.filter(e => { if (e0 ? e !== e0 : e.kit !== k) return true; G.scene.remove(e.m); return false; }); },
     pack: () => G.los.L.map(e => [e.kit, +e.x.toFixed(1), +e.z.toFixed(1), +e.yaw.toFixed(2)]), load(a) { for (const e of G.los.L) G.scene.remove(e.m); G.los.L = (a || []).map(q => ({ kit: q[0], x: q[1], z: q[2], yaw: q[3] })); G.los.L.forEach(bau); }, neu() { for (const e of G.los.L) if (e.tier !== stufe()) bau(e); } };
 }
