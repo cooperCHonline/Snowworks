@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.6 – 27.12.2026
+
+- Neu: Mini-Grafik. Auf iPhone, iPad und Android ist sie immer automatisch an. Sie braucht nur noch einen Bruchteil des Speichers, sieht aber fast gleich aus wie die einfache Grafik.
+- Stürzt die Grafik auf dem Handy trotzdem einmal ab, startet das Spiel von selbst neu, mit weniger Details. Der Spielstand ist vorher gesichert.
+- Am PC gibt es unter «Grafik» jetzt drei Stufen: hoch, einfach und mini. Hoch und einfach sehen aus wie vorher.
+- Neuer Text unter dem Titel.
+
 ## 4.5 – 27.12.2026
 
 - Schneefräse: schneidet saubere Schneisen mit senkrechten Wänden, neuer Schneestrahl
