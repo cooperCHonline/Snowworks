@@ -17,7 +17,7 @@
       this.masts = []; for (let k = 0; k < this.n; k++) { const t = k / (this.n - 1), p = V().lerpVectors(this.a, this.b, t); p.y = G.height(p.x, p.z); this.masts.push({ t, p, h: k === 0 || k === this.n - 1 ? this.hEnd : this.h }); }
       const N = this.N = Math.ceil(this.L); this.cy = new Float32Array(N + 1);
       for (let s = 0; s <= N; s++) { const t = s / N, k = Math.min(this.n - 2, Math.floor(t * (this.n - 1))), f = t * (this.n - 1) - k, A = this.masts[k], B = this.masts[k + 1]; this.cy[s] = G.lerp(A.p.y + A.h, B.p.y + B.h, f) - this.sag * 4 * f * (1 - f); }
-      this.count = Math.floor(2 * this.L / this.gap); this.gap = 2 * this.L / this.count; this.seats = Array.from({ length: this.count }, () => []);
+      this.nach = 3.8; this.count = Math.floor(2 * this.L / this.gap); this.gap = 2 * this.L / this.count; this.seats = Array.from({ length: this.count }, () => []);
       this.loadPos = V().copy(this.a).addScaledVector(this.dir, this.load).addScaledVector(this.side, this.o + (t ? 0 : .55)); this.loadPos.y = G.surf(this.loadPos.x, this.loadPos.z);
       this.checks = (i < 2 ? [0, Math.floor(this.n / 2), this.n - 1] : [0, 2, Math.floor(this.n / 2) + 1, this.n - 1]).map((k, j) => { const m = this.masts[k], p = m.p.clone().addScaledVector(this.side, t ? .9 : .5); p.y = G.height(p.x, p.z); const at = m.p.clone().addScaledVector(this.side, t ? [0, .28, .36][t] : k === this.n - 1 ? .70 : this.o + .1).addScaledVector(this.dir, t ? -.05 : k === this.n - 1 ? -.12 : 0); at.y += t ? 1.35 : k ? 1.0 : 1.1; return { p, at, k, label: j === 0 ? this.name + ': Antrieb prüfen' : k === this.n - 1 ? this.name + ': Umlenkrolle prüfen' : this.name + ': Rollen enteisen', done: false }; });
       this.group = new THREE.Group(); this.group.visible = false; scene.add(this.group); this.build();
@@ -54,7 +54,7 @@
       const far = new G.Builder(); if (this.kind === 'gondel') { far.box(STEEL, .08, 1.2, .08, 0, -.6, 0); far.box(0xc02a22, 1.9, .85, 2.1, 0, -2.95, 0); far.box(0x1a242c, 1.85, 1.2, 2.05, 0, -1.95, 0); far.box(0xc02a22, 1.8, .16, 2.0, 0, -1.28, 0); } else if (this.kind === 'sessel4') { far.box(STEEL, .08, 1.6, .08, 0, -.8, -.4); far.box(DARK, 2.5, .12, .55, 0, -2.33, .02); far.box(0x1f63b0, 2.5, .6, .1, 0, -1.98, -.36); far.box(0x31414d, 2.6, .5, .9, 0, -1.55, -.05); far.box(STEEL, 2.5, .05, .05, 0, -1.96, .5); } else if (i === 2) { far.box(STEEL, .07, 2.2, .07, 0, -1.1, -.35); far.box(DARK, 1.6, .1, .5, 0, -2.33, .02); far.box(RED, 1.6, .45, .08, 0, -2.0, -.3); far.box(STEEL, 1.7, .05, .05, 0, -1.96, .46); far.box(STEEL, 1.3, .04, .05, 0, -2.76, .5); }
       const im = (g, mat) => { const m = new THREE.InstancedMesh(g, mat, this.count); m.castShadow = i > 0; m.frustumCulled = false; this.group.add(m); return m; };
       this.car = im(i === 0 ? P_.grip() : i === 1 ? P_.spring() : this.kind === 'gondel' ? P_.cabin() : this.kind === 'sessel4' ? P_.chair4() : P_.chair(), G.mat.anlage); if (this.cap > 2) { this.glas = im(this.kind === 'gondel' ? P_.cabinGlass() : P_.hood(), G.mat.glass); this.glas.castShadow = false; this.glas.renderOrder = 6; } if (i === 2) this.carLo = im(far.geo(), G.mat.solid);
-      if (i === 1) { this.cord = im(new THREE.CylinderGeometry(.012, .012, 1, 6).translate(0, -.5, 0), G.share(new THREE.MeshLambertMaterial({ color: 0x23272c }))); this.bar = im(this.kind === 'teller' ? P_.plate() : P_.tbar(), G.mat.shiny); }
+      if (i === 1) { this.cord = im(new THREE.CylinderGeometry(.006, .006, 1, 6).translate(0, -.5, 0), G.share(new THREE.MeshLambertMaterial({ color: 0x23272c }))); this.bar = im(this.kind === 'teller' ? P_.plate() : P_.tbar(), G.mat.shiny); }
       this.pose();
     }
     slot(k) { // Warteposition k in der Schlange
@@ -67,15 +67,18 @@
       const M = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw), q2 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw + Math.PI), one = new THREE.Vector3(1, 1, 1), p = V(), z = V(), cp = G.cam?.position, lim = G.low ? 26 : this.cap > 2 ? 110 : 75; let nh = 0, nl = 0;
       for (let k = 0; k < this.count; k++) {
         const d = (this.offset + k * this.gap) % (2 * this.L), up = d < this.L; this.pt(d, p); M.compose(p, up ? q : q2, one); if (this.carLo) { if (cp && cp.distanceToSquared(p) < lim * lim) { if (this.glas) this.glas.setMatrixAt(nh, M); this.car.setMatrixAt(nh++, M); } else this.carLo.setMatrixAt(nl++, M); } else this.car.setMatrixAt(k, M);
-        if (this.t === 1) { const y = up ? this.barY(d, p) - .1 : p.y - 1.75, len = Math.max(.06, p.y - .72 - (y + .97)); z.copy(p); z.y -= .72; M.compose(z, q, new THREE.Vector3(1, len, 1)); this.cord.setMatrixAt(k, M); z.y = y; M.compose(z, up ? q : q2, one); this.bar.setMatrixAt(k, M); }
+        if (this.t === 1) { // Seilzug und Stange liegen in einer Linie genau in Fahrtrichtung: der Bügel hängt gerade hinter der Rolle
+          const ro = z.copy(p); ro.y -= .72; const e = this.zug(d), w = this.w_ ||= V(), v = this.v_ ||= V(), qn = this.q_ ||= new THREE.Quaternion(), hoch = this.h_ ||= V().set(0, 1, 0); if (up) { w.copy(p).addScaledVector(this.dir, -e); w.y = Math.min(p.y - 1.75, G.surf(w.x, w.z) + (this.kind === 'teller' ? .72 : .78) + (1 - e / this.nach) * .5); } else { w.copy(p); w.y = p.y - 1.75; } v.subVectors(ro, w); const len = v.length(); qn.setFromUnitVectors(hoch, v.multiplyScalar(1 / len)); M.compose(ro, qn, new THREE.Vector3(1, Math.max(.05, len - .95), 1)); this.cord.setMatrixAt(k, M); M.compose(w, qn.multiply(up ? q : q2), one); this.bar.setMatrixAt(k, M); }
       }
       if (this.carLo) { if (this.glas) { this.glas.count = nh; this.glas.instanceMatrix.needsUpdate = true; } this.car.count = nh; this.carLo.count = nl; this.carLo.instanceMatrix.needsUpdate = true; } this.car.instanceMatrix.needsUpdate = true; if (this.cord) { this.cord.instanceMatrix.needsUpdate = true; this.bar.instanceMatrix.needsUpdate = true; }
       for (const w of this.wheels) w.rotation.y = this.offset / this.o; this.seil.u.uOff.value = this.offset % 50;
     }
     carrierD(k) { return (this.offset + k * this.gap) % (2 * this.L); }
+    // Wie weit der Bügel hinter der Rolle herläuft. Beim Ein- und Ausstieg weniger
+    zug(d) { return this.nach * G.clamp(Math.min((d - 1) / 5, (this.L - 1.5 - d) / 4), .12, 1); }
     riderPose(k, slot, out) { // Lage einer mitfahrenden Person
-      const d = this.carrierD(k); this.pt(d, out); const g = this.kind === 'gondel', s = g ? (slot % 4 - 1.5) * .46 : this.cap > 2 ? (slot - 1.5) * .62 : this.cap > 1 ? (slot - .5) * (this.t === 1 ? .74 : .72) : this.t ? 0 : .42; if (g) { out.addScaledVector(this.side, s).addScaledVector(this.dir, slot < 4 ? -.62 : .62); out.y -= 3.26; return d; }
-      out.addScaledVector(this.side, s); if (this.t < 2) { out.addScaledVector(this.dir, this.t ? .16 : -.12); out.y = G.surf(out.x, out.z) + .03; } else out.y -= 2.29 + .45; return d;
+      const d = this.carrierD(k); this.pt(d, out); const g = this.kind === 'gondel', s = g ? (slot % 4 - 1.5) * .46 : this.cap > 2 ? (slot - 1.5) * .62 : this.cap > 1 ? (this.t === 1 && (this.seats[k]?.length || 0) < 2 ? 0 : slot - .5) * (this.t === 1 ? .74 : .72) : this.t ? 0 : .42; if (g) { out.addScaledVector(this.side, s).addScaledVector(this.dir, slot < 4 ? -.62 : .62); out.y -= 3.26; return d; }
+      out.addScaledVector(this.side, s); if (this.t < 2) { out.addScaledVector(this.dir, this.t ? .17 - this.zug(d) : -.12); out.y = G.surf(out.x, out.z) + .03; } else out.y -= 2.29 + .45; return d;
     }
     update(dt) {
       if (!this.owned) return; { const P = G.player?.pos, e = this.engine; e.tick(dt, this.vel / this.v, this.broken, !P || G.title || P.distanceToSquared(e.position) < 3600); for (const c of this.checks) if (c.ice) { const s = c.done ? 0 : (this.t ? 1.25 : 1) * (1 - .55 * (c.hit || 0) / 3); c.ice.visible = s > 0; if (s) c.ice.scale.setScalar(s); } } const tgt = this.running && !this.broken && !this.aus && !this.not ? this.v * Math.min(G.up?.['motor' + this.i] ? 1.45 : 1, this.tempo ?? 9) : 0; this.vel = G.damp(this.vel, tgt, this.not ? 6 : 1.6, dt); if (this.vel < .01 && !tgt) return;
@@ -92,6 +95,9 @@
     }
     // Anlage abbauen, bevor eine andere Art am selben Ort entsteht
     remove() { this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isMesh) o.geometry.dispose(); }); for (const s of this.seats) { for (const g of s) g.unload(this); s.length = 0; } if (this.rider) G.unwait(); }
-    show() { this.owned = true; this.group.visible = true; this.pose(); }
+    // Feste Teile: [quer, längs, halbe Breite, halbe Tiefe] vom Anfang oder Ende aus
+    fest() { const o = this.o, T = this.t, gross = this.cap > 2, F = []; if (T) { const w = o * .62 + .8; for (const [e, s] of [[this.a, 1], [this.b, -1]]) { const q = (x, z, a, b, nur = 1) => F.push([e.x + this.side.x * x * s + this.dir.x * z * s, e.z + this.side.z * x * s + this.dir.z * z * s, a, b, nur]); if (gross) for (const z of [-o * .9, o * .95]) q(0, z, .62, .55); else for (const a of [-1, 1]) for (const z of [-1.35, .95]) q(a * w, z, .30, .30); } for (const [e, m, l, t] of [[this.a, 1.2, 4.2, 3.0], [this.b, -1.2, 3.2, 2.6]]) { const x = o + (gross ? 5.2 : 4.6); F.push([e.x + this.side.x * x + this.dir.x * m, e.z + this.side.z * x + this.dir.z * m, t / 2 + .1, l / 2 + .1, 0]); } } { const p = this.engine.position; F.push([p.x, p.z, T ? 1.0 : .55, T ? 1.0 : .5, 1]); } return F; }
+    hart() { G.colliders = G.colliders.filter(b => b.lift !== this.i); for (const [x, z, a, b, nur] of this.fest()) { G.addBox(x, z, a, b, this.yaw); Object.assign(G.colliders.at(-1), { lift: this.i, nur }); } }
+    show() { if (!this.owned || !this.hart_) { this.hart_ = 1; this.hart(); } this.owned = true; this.group.visible = true; this.pose(); }
   };
 }

@@ -59,7 +59,7 @@
     { c: 'Personal', g: 'Dein Team', id: 'technik', n: 'Techniker Reto', w: 130, d: 'Macht den Kontrollgang und behebt Störungen.' }, { c: 'Personal', g: 'Dein Team', id: 'beizer', n: 'Beizer Luca', w: 100, r: 'kiosk', d: 'Führt den Kiosk.' }, { c: 'Personal', g: 'Dein Team', id: 'patrouille', n: 'Pistenpatrouille Nina', w: 140, r: 'lift1', d: 'Kümmert sich um Verletzte.' }, { c: 'Personal', g: 'Dein Team', id: 'fahrer', n: 'Pistenfahrer Sepp', w: 260, r: 'cat', d: 'Präpariert in der Nacht alle Pisten.' }
   ];
   // Ausführung der Fahrzeuge je nach Ausbau
-  G.TOEFF = [{ n: 'Berg 600', c: 0xc22a20, v: 15 }, { n: 'Alpin Turbo', c: 0x1b2129, v: 19.5, deep: .5 }]; G.CAT = [{ n: 'Occasion P160', c: 0xb8241d, v: 7.6, half: 2.7 }, { n: 'Gletscher 400', c: 0x1f5fa8, v: 10.5, half: 2.9 }, { n: 'Steilhang W', c: 0xd97a12, v: 12.5, half: 2.9, winde: 1 }];
+  G.TOEFF = [{ n: 'Berg 600', c: 0xc22a20, v: 15 }, { n: 'Alpin Turbo', c: 0x1b2129, v: 19.5, deep: .5 }]; G.CAT = [{ n: 'Occasion P160', c: 0xc4201a, v: 7.6, half: 2.7 }, { n: 'Gletscher 400', c: 0x1f5fa8, v: 10.5, half: 2.9 }, { n: 'Steilhang W', c: 0x74b71b, v: 12.5, half: 2.9, winde: 1 }];
 
   // ---------- Fotos: das echte Modell vor der echten Kulisse, einmal aufgenommen und behalten
   const L_ball = (a, b, c) => G.geo.ball(a, b, c, 22, 16), PX = -88, PZ = 13, tube = (B, a, b, r, c) => { const p = new THREE.Vector3(...a), q = new THREE.Vector3(...b), d = q.clone().sub(p), g = new THREE.CylinderGeometry(r, r, d.length(), 7).toNonIndexed(); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); B.add(g, c); };

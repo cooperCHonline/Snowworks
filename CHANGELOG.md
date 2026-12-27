@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 2.3 – 27.12.2026
+
+- Rettungsschlitten: auf Ski hinunterziehen, mit dem Töff wieder hinauf, Verletzte müssen immer ins Tal
+- Lifte, Masten, Stationen und Kommandohäuschen sind fest
+- Schlepplift zieht gerade
+- Neues Pistenfahrzeug
+- LED-Band an der Panoramatafel, Anlagen und Pisten einzeln freigeben
+
 ## 2.2 – 27.12.2026
 
 - Ticketautomat am Anfang jeder Karriere, das Kassenhäuschen ist jetzt ein Ausbau
