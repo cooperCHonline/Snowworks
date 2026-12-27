@@ -43,8 +43,8 @@
   const PN = 600; let grp, dep;
   const T = G.tafeln = { MAX: PN, poles: [], signs: [], schilder: [], netze: [], weg: [],
     init(scene) { G.signal.init(scene); grp = new THREE.Group(); scene.add(grp);
-      // Abstellplatz neben der Hauptstrasse
-      dep = [0, 1, 2, 3].map(k => { const h = new THREE.Group(); h.position.set(-36 + k * 4.4, G.ground(-36 + k * 4.4, 46) + .12, 47.6); h.rotation.y = 0; scene.add(h); return h; }); this.depot(); },
+      // Anhänger stehen links und rechts vor den Toren der Werkstatt, die Ausfahrt bleibt frei
+      dep = [0, 1, 2, 3].map(k => { const h = new THREE.Group(); const x = [-85, -53.4, -49.8, -81.4][k], z = 22.6; h.position.set(x, G.ground(x, z) + .12, z); h.rotation.y = Math.PI; scene.add(h); return h; }); this.depot(); },
     depot() { if (!dep) return; const P = G.player, used = new Set(['alt', 'toeff', 'raupe'].filter(k => P.veh[k].m.visible).map(k => P.veh[k].kit).concat(G.los.L.map(e => e.kit))); dep.forEach((h, k) => { const own = !G.KITS[k].up || G.up[G.KITS[k].up], tier = G.up.walze2 ? 2 : G.up.walze ? 1 : 0; if (own && (!h.children.length || h.tier !== tier)) { h.clear(); h.add(G.makeKit(k, tier, true)); h.tier = tier; } h.visible = own && !used.has(k); }); },
     draw() { G.signal.pfosten(this.poles); },
     drawSigns() { grp.clear(); for (const s of this.signs) { const g = G.tafelBau(s); g.position.set(s.x, G.height(s.x, s.z), s.z); g.rotation.y = s.a; grp.add(g); } },

@@ -18,7 +18,7 @@
               float hz = 0.; if (uHk > 0.) { vec2 q = vec2(v * 1.9 + floor(v * 3.7) * .37, u * .62 + floor(v * 3.7) * .61); hz = (texture2D(uHz, q).r - .5) * uHk; g = .5; kn = 0.; cr = 0.; } diffuseColor.rgb *= clamp(1. + hz * 2.1, .25, 1.6); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.4, .45, .15))) * vec3(1.08, 1., .92), uHk * .30 * smoothstep(.35, .75, hn2(vec2(u * .5 + 5., v * 1.3))));
               diffuseColor.rgb *= mix(1., .74 + .44 * g, fd) * (.82 + .36 * g2) * (1. - .30 * cr * fd) * (1. - .4 * kn * fd); hutR = (g - .5) * .25 * fd;
             } else if (vRM.x > .84 && vRM.x < .87) { // altes Walliser Holz, senkrecht oder quer
-              vec2 q = top ? vOP.xz : (n.z > n.x ? vOP.xy : vOP.zy); if (vRM.x > .857) q = q.yx; vec3 h = texture2D(uAh, q * .52 + .13).rgb / vec3(.35, .27, .22); diffuseColor.rgb *= mix(vec3(1.), h, uAk); hutR = .08;
+              vec2 q = top ? vOP.xz : (n.z > n.x ? vOP.xy : vOP.zy); if (vRM.x > .857 || vRM.x < .846 && !top) q = q.yx; /* altz: Balken, die in die Tiefe laufen */ vec3 h = texture2D(uAh, q * .52 + .13).rgb / vec3(.35, .27, .22); diffuseColor.rgb *= mix(vec3(1.), h, uAk); hutR = .08;
             } else if (vRM.x > .965) { vec2 q = top ? vOP.xz : (n.z > n.x ? vOP.xy : vOP.zy); vec3 h = texture2D(uPz, q * .31).rgb / vec3(.90, .88, .82), k = texture2D(uPz, q * 1.3 + .4).rgb / vec3(.90, .88, .82); diffuseColor.rgb *= mix(vec3(1.), h * h * k, uPk) * (.90 + .10 * smoothstep(.0, 1.2, vOP.y)); hutR = -.05;
             } else if (vRM.x > .89 && vRM.x < .91) {
               vec2 q = top ? vOP.xz : (n.z > n.x ? vOP.xy : vOP.zy); float a = hn2(q * 5.), b = hn2(q * 23.);
