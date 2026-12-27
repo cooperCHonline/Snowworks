@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.4 – 27.12.2026
+
+- Gondelbahn und Vierersessel: grosse Stationshallen mit Glas und Holz, unten und oben
+- Vier breite Zugänge mit Drehkreuzen, eigene Wartebahnen, breiter Einstieg
+- Ersatzkabinen und Ersatzsessel hängen in der Talstation
+
 ## 4.3 – 27.12.2026
 
 - Mehrere Schalter an der Kasse: Jeder hat seine eigene Schlange und eigenes Personal. Holzhaus 2, Kassenhalle 3, Talstation 3 und ein Automat
