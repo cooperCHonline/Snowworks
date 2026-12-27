@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.4 – 27.12.2026
+
+- Karriere beginnt wieder mit dem alten Seillift, der Tellerlift ist die zweite Stufe
+- Werkstatt ist jetzt eine richtige Garage mit fünf Toren: alle Fahrzeuge stehen drin, nur eines darf draussen sein, versorgen kannst du sie alle
+- Lifte versinken nicht mehr im Boden: an steilen Kuppen steht jetzt ein Mast mehr
+- Grosse Raupen-Schneefräse «Titan 1200» als Ausbau: zwei Schnecken, hoher Kamin, Gummiraupen, 1,3 m breit, wirft 11 m weit
+
 ## 3.3 – 27.12.2026
 
 - Neuer Karrierestart: Am ersten Tag liegt nur wenig Schnee und 15 Leute kommen. In der ersten Nacht schneit es, danach ist immer alles weiss
