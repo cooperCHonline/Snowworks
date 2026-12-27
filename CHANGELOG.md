@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 2.7 – 27.12.2026
+
+- Räume hinter den Fenstern passen zum Haus: Kasse, Kiosk, Restaurant, Verleih, Sanität
+- Autos und Bus ganz neu
+- Mehr Personal: 2 Techniker, 2 Kioskleute, 2 Pistenpatrouillen, 3 Pistenfahrer
+- Zweiter Kiosk ganz oben auf dem Berg
+- Schönere Bilder in der Kasse und in der Talstation
+
 ## 2.6 – 27.12.2026
 
 - Alle Schneetöffs neu: Arbeitstöff, Berg 600, Alpin Turbo

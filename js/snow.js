@@ -24,7 +24,7 @@
       stamp((x, z) => 7.5 - Math.hypot(x - L.a[0], z - L.a[1]), L.a[0], L.a[1], 9, 1); const r = [6, 8, 10][i], bx = L.b[0] + n[0] * o * 1.4, bz = L.b[1] + n[1] * o * 1.4; stamp((x, z) => r - Math.hypot(x - bx, z - bz), bx, bz, r + 2, 2);
     });
     stamp((x, z) => 5 - Math.abs(x - 22.5), 22.5, 84, 9, 5);
-    stamp((x, z) => 13 - Math.hypot(x - 60, z + 463), 60, -463, 15, 4); stamp((x, z) => 2.6 - segD(x, z, [36, -449], [57, -459]), 46, -454, 16, 4); stamp((x, z) => 2.2 - segD(x, z, [30, -450], [22, -455]), 26, -452, 9, 4);
+    stamp((x, z) => 7 - Math.hypot(x - 39, z + 459), 39, -459, 9, 4); stamp((x, z) => 13 - Math.hypot(x - 60, z + 463), 60, -463, 15, 4); stamp((x, z) => 2.6 - segD(x, z, [36, -449], [57, -459]), 46, -454, 16, 4); stamp((x, z) => 2.2 - segD(x, z, [30, -450], [22, -455]), 26, -452, 9, 4);
   };
   const smooth = pts => { // Catmull-Rom, gleichmässige Schritte von 1 m
     const o = []; const p = i => pts[G.clamp(i, 0, pts.length - 1)];
