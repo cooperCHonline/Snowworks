@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.9 – 27.12.2026
+
+- Neues Baumenü im Stil der Startseite: grosse Bilder, jedes Objekt mit eigener Seite und allen Stufen
+- Neues Kartenmenü (Esc): Karte bis an den Rand, Bauen zuoberst, Aufgaben, Zeit und Geld
+- Taste B: direkt aus dem Spiel bauen
+
 ## 4.8 – 27.12.2026
 
 - Neuer Text unter dem Titel: Baue deinen eigenen Berg mit Liften, Gebäuden und Funpark. Wirst du die Winterdestination der Alpen?
