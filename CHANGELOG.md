@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.7 – 27.12.2026
+
+- Handy im Stromsparmodus (30 Bilder pro Sekunde): Schatten und Schärfe bleiben jetzt an
+
 ## 4.6 – 27.12.2026
 
 - Neu: Mini-Grafik. Auf iPhone, iPad und Android ist sie immer automatisch an. Sie braucht nur noch einen Bruchteil des Speichers, sieht aber fast gleich aus wie die einfache Grafik.
