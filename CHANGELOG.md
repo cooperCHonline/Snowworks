@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.2 – 27.12.2026
+
+- Neue Zentrale: kleine Holzhütte auf dem Platz zum Hineingehen, mit Schaltschrank und Pistenplan nebeneinander
+- Pistenplan zum Antippen: Lifte und Pisten für den Tag öffnen oder sperren, auch mitten im Betrieb
+- Gesperrte Pisten und Lifte bekommen Absperrband und Tafel, dort fährt niemand mehr
+- Die grosse Tafel und das LED-Band zeigen, was offen und was zu ist
+- Geschlossene Lifte muss man am Morgen nicht mehr kontrollieren
+
 ## 3.1 – 27.12.2026
 
 - Pisten sind ganz frei: keine Vorgaben, keine Namen, keine Prozentzahlen. Du fährst, wo du willst

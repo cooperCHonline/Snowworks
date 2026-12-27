@@ -24,7 +24,7 @@
     neu.sort((a, b) => a.nr.split('.')[0] - b.nr.split('.')[0] || (a.nr.split('.')[1] || 0) - (b.nr.split('.')[1] || 0)); G.segs = neu; G.pistes.forEach(P => { P.nrs = [...new Set(P.routes.flatMap(r => r.nrs || []))]; P.name = P.nrs.length ? (P.nrs.length > 1 ? 'Pisten ' : 'Piste ') + P.nrs.join(', ') : 'Noch keine Piste'; });
     const k = JSON.stringify(neu.map(s => [s.nr, s.c, Math.round(s.len / 12), Math.round(s.L[s.L.length >> 1][0] / 8)])); if (k === key || G.title) return; key = k; const N = neu.filter(s => s.neu).map(s => s.nr); if (N.length && G.netzBereit && !G.fast) { G.toast(N.length > 1 ? `Neue Pisten: ${N.join(', ')}` : `Neue Piste: Nummer ${N[0]}`, 'good'); G.audio.done(); } G.pistenNeu();
   };
-  G.pistenNeu = () => { G.signal.neu(); G.planNeu(); G.tafeln.draw(); G.tafeln.drawSchilder(); G.led?.neu(); if (G.ui) { G.ui._p = ''; G.ui.pist(); G.ui.tasks(true); } };
+  G.pistenNeu = () => { G.signal.neu(); G.planNeu(); G.tafeln.draw(); G.tafeln.drawSchilder(); G.led?.neu(); G.sperrenNeu?.(); if (G.ui) { G.ui._p = ''; G.ui.pist(); G.ui.tasks(true); } };
   G.netzPack = () => alt.map(o => [o.nr, o.haupt ? 1 : 0, o.len, o.tag, o.m]); G.netzLaden = a => { alt = (a || []).map(([nr, h, len, tag, m]) => ({ nr, haupt: !!h, len, tag, m })); key = ''; G.netzBereit = false; };
 
   // Fangnetz aus Abschnitten, folgt dem Schnee
