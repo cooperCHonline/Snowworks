@@ -4,9 +4,12 @@
 // Jeder kommt nur an seinen eigenen Spielstand. Nie einen «secret»- oder «service_role»-Schlüssel eintragen.
 {
   const URL_ = 'https://ndygixrhkphwrnmyfufx.supabase.co', SCHLUESSEL = 'sb_publishable_UpWC4jpFsgeMLwV_uWo1ZQ_UXAlQpYZ';
-  const KEY = 'buegellift.v1', MARKE = 'snowworks.sync', TAB = 'spielstaende', PAUSE = 10000;
+  const KEY = 'buegellift.v1', KEY_FREI = 'cooper.frei.v1', MARKE = 'snowworks.sync', TAB = 'spielstaende', PAUSE = 10000;
   const lies = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const schreib = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+  // Karriere und freies Spiel liegen online zusammen in einer Zeile
+  const hol = () => { const k = lies(KEY), f = lies(KEY_FREI); return k || f ? { format: 2, karriere: k, frei: f } : null; };
+  const setz = d => { const alt = d && d.format !== 2; schreib(KEY, alt ? d : d?.karriere); schreib(KEY_FREI, alt ? null : d?.frei); };
   let sb = null, user = null, stand = '', bereit = false, laeuft = null, uhr = 0, zuletzt = 0, gestoppt = false;
 
   // ---------- Fenster und Knopf
@@ -29,22 +32,22 @@
   });
   const name = () => { return user?.user_metadata?.name || user?.email?.split('@')[0] || 'Spieler'; };
   const zeig = () => { knopf.textContent = user ? `Konto: ${name()}` : 'Anmelden / Registrieren'; knopf.classList.toggle('an', !!user); knopf.hidden = false; };
-  const kurz = o => o ? `Tag ${o.day}, ${G.chf ? G.chf(o.cash) : o.cash}` : 'leer';
+  const kurz = d => { const k = d?.format === 2 ? d.karriere : d, f = d?.format === 2 && d.frei; return [k && `Karriere Tag ${k.day}, ${G.chf(k.cash)}`, f && 'freies Spiel'].filter(Boolean).join(' + ') || 'leer'; };
   const titelNeu = () => { if (G.ready && G.title !== false) G.ui.start(G.loadSave()); };
 
   // ---------- Abgleich
   const marke = () => { const m = lies(MARKE); return m?.user === user?.id ? m : null; };
-  const nimmOnline = r => { schreib(KEY, r.daten); schreib(MARKE, { user: user.id, zeit: r.geaendert, offen: false }); titelNeu(); };
+  const nimmOnline = r => { setz(r.daten); schreib(MARKE, { user: user.id, zeit: r.geaendert, offen: false }); titelNeu(); };
   // Schreibt nur, wenn online noch der Stand liegt, den dieses Gerät kennt. So überschreibt kein altes Gerät ein neueres.
   const hoch = async alt => {
-    const daten = lies(KEY); if (!user || !daten) return;
+    const daten = hol(); if (!user || !daten) return;
     const id = user.id, zeile = { daten, geaendert: new Date().toISOString() }, vorher = JSON.stringify(daten);
     const q = alt ? sb.from(TAB).update(zeile).eq('user_id', id).eq('geaendert', alt) : sb.from(TAB).insert({ user_id: id, ...zeile });
     const { data, error } = await q.select('geaendert');
     if (error && error.code !== '23505') throw error;
     if (user?.id !== id) return;
     if (error || !data.length) { gestoppt = true; stand = 'Auf einem anderen Gerät wurde weitergespielt. Lade die Seite neu, um zu wählen.'; if (G.title === false) G.toast('Online liegt ein anderer Spielstand. Lade die Seite neu.', 'bad'); return; }
-    schreib(MARKE, { user: id, zeit: data[0].geaendert, offen: JSON.stringify(lies(KEY)) !== vorher }); stand = 'Online gespeichert.';
+    schreib(MARKE, { user: id, zeit: data[0].geaendert, offen: JSON.stringify(hol()) !== vorher }); stand = 'Online gespeichert.';
   };
   const speichern = () => {
     if (!user || !bereit || gestoppt || !marke()) return Promise.resolve();
@@ -58,10 +61,10 @@
     bereit = false; gestoppt = false;
     const { data, error } = await sb.from(TAB).select('daten,geaendert').maybeSingle();
     if (error) throw error;
-    const hier = lies(KEY), m = marke(), fremd = lies(MARKE) && !m, spielt = G.title === false;
+    const hier = hol(), m = marke(), fremd = lies(MARKE) && !m, spielt = G.title === false;
     if (!data) {
-      if (hier && fremd && !spielt) { if (await frage('Spielstand übernehmen?', `Auf diesem Gerät liegt ein Spielstand von einem anderen Konto (${kurz(hier)}).`, [['Neu anfangen', 0, 'main'], ['In mein Konto übernehmen', 1]]) === 0) { schreib(KEY, null); titelNeu(); } }
-      schreib(MARKE, { user: user.id, zeit: null, offen: !!lies(KEY) });
+      if (hier && fremd && !spielt) { if (await frage('Spielstand übernehmen?', `Auf diesem Gerät liegt ein Spielstand von einem anderen Konto (${kurz(hier)}).`, [['Neu anfangen', 0, 'main'], ['In mein Konto übernehmen', 1]]) === 0) { setz(null); titelNeu(); } }
+      schreib(MARKE, { user: user.id, zeit: null, offen: !!hol() });
     } else if (!hier && m) { // hier bewusst gelöscht («Neues Spiel beginnen»)
       schreib(MARKE, { user: user.id, zeit: data.geaendert, offen: false });
     } else if (!hier && !spielt) nimmOnline(data);
@@ -116,7 +119,7 @@
     if (w === 'ab') {
       await speichern(); const m = marke();
       if (!m || m.offen || gestoppt) { if (await frage('Trotzdem abmelden?', 'Der neuste Spielstand ist noch nicht online. Er bleibt auf diesem Gerät.', [['Zurück', 0, 'main'], ['Abmelden', 1]]) !== 1) return; }
-      else schreib(KEY, null);
+      else setz(null);
       weg(); zeig(); titelNeu(); await sb.auth.signOut({ scope: 'local' }).catch(() => { });
     }
     if (w === 'weg' && await frage('Konto wirklich löschen?', 'Dein Konto und dein Online-Spielstand werden für immer gelöscht. Der Spielstand auf diesem Gerät bleibt.', [['Zurück', 0, 'main'], ['Endgültig löschen', 1]]) === 1) {

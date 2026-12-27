@@ -2,21 +2,22 @@
 {
   const names = ['Meier', 'Müller', 'Keller', 'Huber', 'Widmer', 'Frei', 'Baumann', 'Brunner', 'Gerber', 'Wyss', 'Zimmermann', 'Suter', 'Bachmann', 'Hofer', 'Lüthi', 'Ammann', 'Favre', 'Rossi', 'Caduff', 'Zgraggen'];
   // Fussweg vom Parkplatz zur Kasse, höchstens so viele Gäste pro Liftschlange
-  const WEG = [[33, 57.5], [24, 46.5], [12, 37.5], [-6, 30.5], [-18, 26.6]], QMAX = [12, 20, 28];
+  const WEG = [[33, 57.5], [24, 46.5], [12, 39.5], [-2, 35], [-14, 33.4]], QMAX = [12, 20, 28];
   G.guests = []; G.kasse = []; G.kioskQ = []; let gid = 0;
-  const KASSE = [-24, 22.0], KIOSK = [1.6, 21.7];
+  const KASSE = [-25, 21.6], KIOSK = [-10, 21.3];
   G.spots = { kasse: KASSE, kiosk: KIOSK };
-  const CAR = () => [30 + Math.random() * 44, 58 + Math.random() * 8];
+  const CAR = () => [32.55 + 5.1 * (Math.random() * 8 | 0) + (Math.random() - .5) * .8, 66.4 + Math.random() * 2.4]; // auf dem Gang zwischen den Autoreihen, Lücke zum Weg
 
   G.Guest = class {
     constructor(grp, lead, child) {
       this.id = gid++; this.g = grp; this.lead = lead; this.child = child; this.look = G.look(); this.size = child ? .66 + Math.random() * .1 : .94 + Math.random() * .12; const c = CAR(); this.pos = new THREE.Vector3(c[0], 0, c[1]); this.pos.y = G.surf(c[0], c[1]);
       this.yaw = 0; this.pose = 0; this.phase = Math.random() * 6; this.amp = 0; this.state = 'park'; this.t = Math.random() * 1.5; this.skill = grp.skill; this.runs = [2, 1, 1][G.stage - 1] + (Math.random() * [3, 2.4, 1.7][G.stage - 1] | 0); this.mood = grp.mood; this.wait = 0; this.skis = false; this.last = [0, 0]; this.v = 0; this.traegt = true;
     }
-    walk(tx, tz, dt, sp = 2) { // geradeaus gehen oder auf Ski schieben
+    walk(tx, tz, dt, sp = 2) { // geradeaus gehen oder auf Ski schieben. Wer 4 s nicht vorwärts kommt, darf sich kurz durchzwängen
+      if (!G.fast) { this.kT = (this.kT || 0) + dt; if (this.kT > 4) { const w = Math.hypot(this.pos.x - (this.kx ?? 1e9), this.pos.z - this.kz), z = Math.hypot(tx - this.pos.x, tz - this.pos.z); this.eng = w < .5 && z > 1.2 ? 1.6 : 0; this.kT = 0; this.kx = this.pos.x; this.kz = this.pos.z; } if (this.eng > 0) this.eng -= dt; }
       const d = Math.hypot(tx - this.pos.x, tz - this.pos.z); if (this.skis) sp *= 1.25; let ax = tx, az = tz; // um Häuser, Masten und Maschinen herum
-      if (d > 1.1 && !G.fast) { if (!((this.uT = (this.uT || 0) - dt) > 0)) { this.uT = .22 + Math.random() * .12; this.uw = G.umweg(this.pos.x, this.pos.z, tx, tz, .5); } if (this.uw) { [ax, az] = this.uw; if (Math.hypot(ax - this.pos.x, az - this.pos.z) < .3) { this.uw = null; this.uT = 0; ax = tx; az = tz; } } } else this.uw = null;
-      const dx = ax - this.pos.x, dz = az - this.pos.z, e = Math.hypot(dx, dz), s = Math.min(e, sp * dt); if (e > .02) { this.pos.x += dx / e * s; this.pos.z += dz / e * s; this.yaw += G.angDiff(this.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * 7); } if (d > 1.3 && !G.fast) G.stoss(this.pos, .27, true);
+      if (d > 1.1 && !G.fast && !(this.eng > 0)) { if (!((this.uT = (this.uT || 0) - dt) > 0)) { this.uT = .22 + Math.random() * .12; this.uw = G.umweg(this.pos.x, this.pos.z, tx, tz, .5); } if (this.uw) { [ax, az] = this.uw; if (Math.hypot(ax - this.pos.x, az - this.pos.z) < .3) { this.uw = null; this.uT = 0; ax = tx; az = tz; } } } else this.uw = null;
+      const dx = ax - this.pos.x, dz = az - this.pos.z, e = Math.hypot(dx, dz), s = Math.min(e, sp * dt); if (e > .02) { this.pos.x += dx / e * s; this.pos.z += dz / e * s; this.yaw += G.angDiff(this.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * 7); } if (d > 1.3 && !G.fast && !(this.eng > 0)) G.stoss(this.pos, .27, true);
       this.pos.y = G.surf(this.pos.x, this.pos.z); this.pose = this.skis ? 1 : 0; const go = d > .12; this.amp = G.damp(this.amp, go ? .55 : 0, 8, dt); this.phase += dt * 7.5 * (go ? 1 : 0); this.pitch = 0; this.roll = 0; return d < .15;
     }
     face(x, z, dt) { this.yaw += G.angDiff(this.yaw, Math.atan2(x - this.pos.x, z - this.pos.z)) * Math.min(1, dt * 5); }
@@ -24,21 +25,21 @@
     choose() { // nächste Abfahrt, Kiosk oder nach Hause
       const open = G.lifts.filter(l => l.owned && G.liftOpen && G.pistes[l.i].ok && l.spurOk); /* nur Lifte mit fertiger Piste */ this.wait = 0;
       if (this.runs <= 0 || !open.length || G.phase !== 'betrieb') return this.leave();
-      if (G.up.kiosk && !this.fed && Math.random() < .42 && G.kioskQ.length < 7) { this.fed = true; this.state = 'kiosk'; G.kioskQ.push(this); this.t = 0; return; }
-      const frei = open.filter(l => l.queue.length < QMAX[l.i]); if (!frei.length) { if (this.state !== 'stau') { this.state = 'stau'; this.t = 0; this.sx = -14 + Math.random() * 32; this.sz = 30 + Math.random() * 16; } return; } open.length = 0; open.push(...frei);
+      if (G.up.kiosk && !this.fed && Math.random() < .36 + .06 * G.kioskStufe() && G.kioskQ.length < 5 + G.kioskStufe()) { this.fed = true; this.state = 'kiosk'; G.kioskQ.push(this); this.t = 0; return; }
+      const frei = open.filter(l => l.queue.length < QMAX[l.i]); if (!frei.length) { if (this.state !== 'stau') { this.state = 'stau'; this.t = 0; this.sx = -33 + Math.random() * 24; this.sz = 30 + Math.random() * 8; } return; } open.length = 0; open.push(...frei);
       const wgt = open.map(l => { const P = G.pistes[l.i], fit = 1.25 - Math.abs(this.skill - [.15, .5, .9][l.i]) * 1.5; return Math.max(.04, fit) * (.4 + P.q) * Math.min(1, .5 + P.width * .06) / (1 + l.queue.length * .12); }); let r = Math.random() * wgt.reduce((a, b) => a + b, 0), k = 0; while ((r -= wgt[k]) > 0 && k < open.length - 1) k++;
       this.lift = open[k]; this.state = 'toLift'; this.t = 0;
     }
-    leave() { this.state = 'leave'; this.exit = CAR(); { let b = 0, m = 1e9; WEG.forEach((p, i) => { const d = Math.hypot(p[0] - this.pos.x, p[1] - this.pos.z); if (d < m) { m = d; b = i; } }); const o = (Math.random() - .5) * 2; this.way = WEG.slice(0, b + 1).reverse().map(p => [p[0], p[1] + o]); } const k = G.kioskQ.indexOf(this); if (k >= 0) G.kioskQ.splice(k, 1); if (this.lift) { const q = this.lift.queue.indexOf(this); if (q >= 0) this.lift.queue.splice(q, 1); } }
+    leave() { this.state = 'leave'; this.exit = CAR(); { let b = 0, m = 1e9; WEG.forEach((p, i) => { const d = Math.hypot(p[0] - this.pos.x, p[1] - this.pos.z); if (d < m) { m = d; b = i; } }); const o = (Math.random() - .5) * 2; this.way = [...WEG.slice(0, b + 1).reverse().map(p => [p[0], p[1] + o]), [this.exit[0], 58.6]]; } const k = G.kioskQ.indexOf(this); if (k >= 0) G.kioskQ.splice(k, 1); if (this.lift) { const q = this.lift.queue.indexOf(this); if (q >= 0) this.lift.queue.splice(q, 1); } }
     board(l, k, s) { this.state = 'ride'; this.car = k; this.seat = s; this.ready = false; this.say(this.wait < 25 ? .06 : -Math.min(.5, (this.wait - 25) / 90), 'warten'); }
     unload(l) { this.state = 'toPiste'; this.P = G.pistes[l.i]; this.skis = true; this.runs--; const R = this.P.routes; if (!R.length) return this.leave(); let q = Math.random() * R.reduce((a, r) => a + r.w, 0), k = 0; while ((q -= R[k].w) > 0 && k < R.length - 1) k++; this.R = R[k]; this.s = 0; this.lane = .2 + Math.random() * .6; }
     update(dt) {
       const p = this.pos; this.hidden = false; this.sturz = this.state === 'fall'; this.traegt = !this.skis && this.state !== 'kiosk'; if (this.wave > 0) this.wave -= dt; this.greift = this.state === 'kasse' && this.lead && this.g.there;
       switch (this.state) {
-        case 'park': if ((this.t -= dt) < 0) { this.state = 'weg'; const o = (Math.random() - .5) * 2, e = (Math.random() - .5) * 1.4; this.way = WEG.map(p => [p[0] + e, p[1] + o]); } break;
+        case 'park': if ((this.t -= dt) < 0) { this.state = 'weg'; const o = (Math.random() - .5) * 2, e = (Math.random() - .5) * 1.4; this.way = [[this.pos.x, 58.6], ...WEG.map(p => [p[0] + e, p[1] + o])]; } break;
         case 'weg': { const w = this.way[0]; if (!w) { if (this.lead) G.kasse.push(this.g); this.state = 'kasse'; } else if (this.walk(w[0], w[1], dt, 2.2) || Math.hypot(w[0] - p.x, w[1] - p.z) < .8) this.way.shift(); break; }
         case 'stau': { if (this.walk(this.sx, this.sz, dt)) this.face(-20, 0, dt); this.wait += dt; if ((this.t += dt) > 3) { this.t = 0; const w = this.wait; this.say(-.035, 'warten'); if (w > 75) this.leave(); else { this.choose(); this.wait = w; } } break; }
-        case 'kasse': { const i = G.kasse.indexOf(this.g), n = this.g.m.indexOf(this), row = i < 0 ? 0 : i, x = KASSE[0] + .2 + row * 1.7 + (n % 2) * .55, z = KASSE[1] + 1.5 + n * .75; const ok = this.walk(x, z, dt); if (ok) { this.face(n ? x - 1 : KASSE[0], KASSE[1], dt); if (n === 0) this.g.there = i === 0; } this.g.wait += this.lead && i >= 0 && ok ? dt : 0;
+        case 'kasse': { const i = G.kasse.indexOf(this.g), n = this.g.m.indexOf(this), row = i < 0 ? 0 : i, x = KASSE[0] + (n % 2) * .62 - .1, z = KASSE[1] + 1.75 + row * 1.75 + (n >> 1) * .72; const ok = this.walk(x, z, dt); if (ok) { this.face(KASSE[0], KASSE[1] - 2, dt); if (n === 0) this.g.there = i === 0; } this.g.wait += this.lead && i >= 0 && ok ? dt : 0;
           if (this.lead && this.g.wait > 100) { this.g.mood -= 1.6; (this.g.warum ||= {}).warten = -1.6; G.kasse.splice(G.kasse.indexOf(this.g), 1); this.g.m.forEach(q => q.leave()); G.toast(`Familie ${this.g.name} hat zu lange gewartet und geht heim.`, 'bad'); } break; }
         case 'toLift': { const l = this.lift; this.skis = true; if (!l.queue.includes(this)) l.queue.push(this); const k = l.queue.indexOf(this), s = l.slot(k); if (this.walk(s.x, s.z, dt, 2)) { this.yaw += G.angDiff(this.yaw, l.yaw) * Math.min(1, dt * 5); this.ready = k < l.cap; this.wait += dt; } else if (k < l.cap && Math.hypot(p.x - s.x, p.z - s.z) < 1) this.ready = true; if (!G.liftOpen) this.leave(); else if (this.wait > 95) { this.say(-.7, 'warten'); this.leave(); } break; }
         case 'ride': { const l = this.lift; if (l.vel < .1) this.say(-dt * .008, 'lift'); l.riderPose(this.car, this.seat, p); this.yaw = l.yaw; this.pose = l.t === 2 ? 3 : 4; this.seil = l.t === 0; if (l.kind === 'gondel' && this.seat >= 4) this.yaw += Math.PI; this.amp = 0; this.pitch = l.t === 2 ? 0 : -.05; this.roll = 0; break; }
@@ -59,7 +60,7 @@
         }
         case 'fall': this.t += dt; this.pose = 2; this.roll = G.damp(this.roll, .9, 7, dt); this.pitch = 0; if (this.hurt) { if (this.t > 260 && !G.rett.pat && !(G.rett.tow && Math.hypot(G.rett.tow.x - p.x, G.rett.tow.z - p.z) < 60)) G.rett.zuspaet(this); } else if (this.t > 3.2) { this.state = 'ski'; this.roll = 0; this.v = 1; this.say(-.08, 'sicher'); } break;
         case 'transport': break; // liegt im Rettungsschlitten, rettung.js bewegt die Person
-        case 'kiosk': { const i = G.kioskQ.indexOf(this), x = KIOSK[0] - .2 - i * 1.25, z = KIOSK[1] + 1.5; this.skis = false; if (this.walk(x, z, dt)) { this.face(KIOSK[0], KIOSK[1] - 3, dt); this.wait += dt; if (this.wait > 60) { this.say(-.35, 'kiosk'); G.kioskQ.splice(i, 1); this.wait = 0; this.choose(); } } break; }
+        case 'kiosk': { const i = G.kioskQ.indexOf(this), x = KIOSK[0] + Math.sin(i * 2.1) * .22, z = KIOSK[1] + 1.75 + i * 1.15; this.skis = false; if (this.walk(x, z, dt)) { this.face(KIOSK[0], KIOSK[1] - 3, dt); this.wait += dt; if (i > 0 && this.wait > 1.5 && G.kioskQ[i - 1].wait === 0) { G.kioskQ[i] = G.kioskQ[i - 1]; G.kioskQ[i - 1] = this; } if (this.wait > 60) { this.say(-.35, 'kiosk'); G.kioskQ.splice(i, 1); this.wait = 0; this.choose(); } } break; }
         case 'leave': this.skis = false; if (this.way?.length) { const w = this.way[0]; if (this.walk(w[0], w[1], dt, 2.1) || Math.hypot(w[0] - p.x, w[1] - p.z) < .8) this.way.shift(); break; } if (this.walk(this.exit[0], this.exit[1], dt, 2)) { this.gone = true; if (++this.g.left === this.g.n) G.groupDone(this.g); } break;
       }
     }

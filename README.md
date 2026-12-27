@@ -1,5 +1,7 @@
 # Cooper Snowworks
 
+Version 2.0 ([alle Versionen](CHANGELOG.md))
+
 3D-Spiel im Browser: Baue dein eigenes Skigebiet. Ziehe Pisten durch den Tiefschnee, repariere den alten Seillift und wachse bis zur Sesselbahn.
 
 **Spielen:** https://cooperchonline.github.io/Snowworks/

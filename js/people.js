@@ -104,6 +104,7 @@
     } else if (k === 4) { // Schlepplift
       q.gog = 1; q.h = [0, .885, .03]; q.hr = [-.10, 0, 0]; q.c = [.02 + br, 0, 0]; q.hd = [.02, lookY * .8, 0]; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; q.f[i] = [s * .11, .10, .10 + s * .02 * Math.sin(t * 2.3), 0, 0, 0]; } const m = g.seat === 0 ? 1 : 0, s = m ? 1 : -1; if (g.seil) { q.hand = [null, [.30, .80, .34]]; q.a[1] = [-1.25, .1, .08, -.12]; q.a[0] = [-.35, 0, -.12, -.6]; q.p = [[.5, 0, -.05], [.55, 0, -.1]]; q.h[2] = -.04; q.hr[0] = -.16; } else { q.a[m] = [-1.35, s * .35, s * .1, -1.35]; q.a[1 - m] = [-.4, 0, -s * .15, -.5]; q.p[m] = [.95, 0, s * .3]; q.p[1 - m] = [.4, 0, -s * .1]; }
     }
+    if (g.tisch) { const w = Math.max(0, Math.sin(t * .31 + id)) ** 8; q.ski = 'keine'; q.gog = 1; q.c = [.16 + br, lookY * .3, 0]; q.hd = [-.08, lookY * 1.3, 0]; q.hand = [[-.17, .80, .40], [.17, .80 + w * .42, .40 - w * .14]]; for (let i = 0; i < 2; i++) q.f[i] = [(i ? 1 : -1) * .12, .12, .30, 0, 0, 0]; } // am Festtisch, trinkt ab und zu
     if (k === 5) { q.c = [.16 + br, 0, 0]; q.hd = [.02, lookY * .7, 0]; q.ski = 'keine'; const m = Math.max(0, Math.sin(t * .9)) ** 3; q.hand = [[-.20, 1.07, .24], [.18 + m * .05, 1.07 + m * .16, .24 + m * .14]]; }
     if (k === 6) { q.ski = 'keine'; q.h = [0, .92, 0]; q.c = [.05 + br * 1.4, 0, 0]; q.hd = [.14, lookY * .7, 0]; q.f = [[-.09, .10, 0, -.18, .25, 0], [.09, .10, 0, .18, .25, 0]]; q.hand = [[-.05, 1.10, .17], [.07, 1.06, .185]]; } // liegt im Rettungsschlitten
     if (g.schiebt) { q.c[0] += .16; q.hd = [-.02, lookY * .5, 0]; q.hand = [[-.255, 1.00, .36], [.255, 1.00, .36]]; } // hinter der Schneefräse
@@ -141,7 +142,7 @@
     for (const [d2, g] of S) {
       const hi = d2 < far * far && nh < (G.low ? 10 : 45); if (!hi && nl >= G.MAXP || row >= ROWS) continue; const m = hi ? hiM : loM, i = hi ? nh++ : nl++, l = g.look; const q = pose(g, T); solve(q);
       const tr = g.pose === 2 && !g.sturz ? .55 : 1; M.e.set(g.pitch || 0, g.yaw || 0, (g.roll || 0) * tr); M.m.compose(g.pos, M.q.setFromEuler(M.e), M.s.setScalar(g.size || 1)); m.setMatrixAt(i, M.m); m.geometry.attributes.iR.array[i] = row; if (hi) { shM.setMatrixAt(i, M.m); shM.geometry.attributes.iR.array[i] = row; }
-      const o = (row * TW + 54) * 4; [l.j, l.a, l.p, l.h, l.s, l.g, l.l, l.b].forEach((c, k) => { D[o + k * 4] = c.r ?? c[0]; D[o + k * 4 + 1] = c.g ?? c[1]; D[o + k * 4 + 2] = c.b ?? c[2]; }); D[o + 32] = (l.bits & ~8) | (g.pose || g.traegt || g.skis ? 8 : 0); if (g.faehrt || g.pose === 5 || g.pose === 6) D[o + 32] = l.bits & ~8; D[o + 33] = l.steppt ? 1 : 0; row++;
+      const o = (row * TW + 54) * 4; [l.j, l.a, l.p, l.h, l.s, l.g, l.l, l.b].forEach((c, k) => { D[o + k * 4] = c.r ?? c[0]; D[o + k * 4 + 1] = c.g ?? c[1]; D[o + k * 4 + 2] = c.b ?? c[2]; }); D[o + 32] = (l.bits & ~8) | (g.pose || g.traegt || g.skis ? 8 : 0); if (g.faehrt || g.tisch || g.pose === 5 || g.pose === 6) D[o + 32] = l.bits & ~8; D[o + 33] = l.steppt ? 1 : 0; row++;
     }
     tex.needsUpdate = true; for (const [m, n] of [[hiM, nh], [loM, nl], [shM, nh]]) { m.count = n; m.instanceMatrix.needsUpdate = true; m.geometry.attributes.iR.needsUpdate = true; }
   };
