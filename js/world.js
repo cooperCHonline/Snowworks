@@ -8,7 +8,7 @@
     return (a[k] * (1 - f) + a[k + 1] * f) * (1 - g) + (a[k + n] * (1 - f) + a[k + n + 1] * f) * g;
   };
   G.ground = (x, z) => Math.abs(x - CX) < NEAR && Math.abs(z - CZ) < NEAR ? bil(near, 401, 2, x, z) : bil(far, 641, 16, x, z);
-  G.height = (x, z) => G.snow.park ? G.ground(x, z) + G.snow.built(x, z) : G.ground(x, z); // mit Schanzen
+  G.height = (x, z) => G.snow.park ? G.park.hoch(x, z, G.ground(x, z)) : G.ground(x, z); // mit Schanzen
   G.normal = (x, z, out, e = 1.2) => out.set(G.height(x - e, z) - G.height(x + e, z), 2 * e, G.height(x, z - e) - G.height(x, z + e)).normalize();
 
   // --- gemeinsame Werte für alle Materialien (Nebel, Sonne, Zeit)

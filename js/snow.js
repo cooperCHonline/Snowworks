@@ -109,12 +109,14 @@
   S.built = (x, z) => { const u = (x - x0) / C - .5, w = (z - z0) / C - .5; if (u < 0 || w < 0 || u >= W - 1 || w >= H - 1) return 0; const i = u | 0, j = w | 0, f = u - i, g = w - j, k = (j * W + i) * 4 + 2, n = W * 4; return ((D[k] * (1 - f) + D[k + 4] * f) * (1 - g) + (D[k + n] * (1 - f) + D[k + n + 4] * f) * g) / 255 * PARK; };
   // Bauform auftragen: fn(vorwärts, seitwärts) = Höhe in Metern, amt = wie weit gebaut (0..1)
   S.shape = (x, z, dx, dz, r, fn, amt = 1) => { S.park = true; const dr = Math.round(Math.atan2(dx, dz) / 6.2832 * 256) & 255; each(x, z, r, (u, v, k) => { const f = u * dx + v * dz, s = -u * dz + v * dx, h = fn(f, s); if (h === null) return; D[k + 2] = Math.max(D[k + 2], Math.min(255, h * amt / PARK * 255)); const m = k >> 2; D[k + 3] = Math.min(D[k + 3], 255 * (1 - amt)); if (amt >= 1) { D[k] = Math.max(D[k], 225); D[k + 1] = G.clamp(127.5 + s * 42.333, 0, 255); MASK[m] = 4; DIR[m] = dr; } }); if (amt >= 1) S.nav = true; };
+  // Rechteck fast schneefrei wischen und als Piste zählen (Funpark-Module)
+  S.wischen = (x, z, dx, dz, hw, hl, max = 0) => { const dr = Math.round(Math.atan2(dx, dz) / 6.2832 * 256) & 255; each(x, z, Math.hypot(hw, hl), (u, v, k) => { if (Math.abs(u * dx + v * dz) > hl || Math.abs(u * dz - v * dx) > hw) return; const m = k >> 2; D[k + 3] = Math.min(D[k + 3], max); D[k] = Math.max(D[k], 200); if (!MASK[m]) { D[k + 1] = G.clamp(127.5 + ((((-u * dz + v * dx) % 5.1) + 5.1) % 5.1 - 2.55) * 42.333, 0, 255); DIR[m] = dr; } MASK[m] = Math.max(MASK[m], 3); LT[m * 2] = 0; }); S.nav = true; };
   S.flat = () => { for (let k = 2; k < N * 4; k += 4) D[k] = 0; S.park = false; S.all(); };
   G.surf = (x, z) => G.height(x, z) + S.depth(x, z);
   // Piste befahrbar? Nur wo präpariert wurde und kein Neuschnee darüber liegt
   S.isPiste = (x, z) => { const i = Math.floor((x - x0) / C), j = Math.floor((z - z0) / C); if (i < 0 || j < 0 || i >= W || j >= H) return false; const k = j * W + i; return (MASK[k] > 0 && D[k * 4 + 3] < 120) || PAD[k] === 1 || PAD[k] === 2; };
   // Neuschnee über Nacht (0..1). Festgetretene Plätze bleiben begehbar
-  S.fall = (f, max = 255) => { for (let k = 0, m = 0; m < N; k += 4, m++) { D[k] *= 1 - f * .85; const t = D[k + 3] + f * 235; D[k + 3] = PAD[m] && !MASK[m] && !LT[m * 2] ? Math.min(t, S.base[m] + 45) : Math.min(MASK[m] || LT[m * 2] ? Math.max(max, D[k + 3]) : 255, t); } G.natur.offen(); S.all(); S.nav = true; };
+  S.fall = (f, max = 255) => { for (let k = 0, m = 0; m < N; k += 4, m++) { D[k] *= 1 - f * .85; const t = D[k + 3] + f * 235; D[k + 3] = PAD[m] && !MASK[m] && !LT[m * 2] ? Math.min(t, S.base[m] + 45) : Math.min(MASK[m] || LT[m * 2] ? Math.max(max, D[k + 3]) : 255, t); } G.natur.offen(); G.park.frei?.(22); S.all(); S.nav = true; };
   // Spuren eines Skitags: Schwünge kratzen Streifen frei und schieben kleine Haufen zusammen. st = wie stark (0..1)
   // Vor dem ersten Schnee: nur dünn bedeckt. winter() füllt alles auf
   S.duenn = () => { for (let m = 0; m < N; m++) D[m * 4 + 3] = Math.min(D[m * 4 + 3] * .38, 78); S.all(); };
