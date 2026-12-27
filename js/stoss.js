@@ -1,9 +1,9 @@
 // Hindernisse: Häuser (Rechtecke), Pfosten, Masten, Maschinen (Kreise). Niemand läuft oder fährt hindurch, Gäste suchen einen Weg darum herum
 {
   const rund = new Map(), P = G.player, key = (x, z) => Math.floor(x / 6) + ',' + Math.floor(z / 6), W = (n, h) => { const f = G[n]; if (f) G[n] = (...a) => { const o = f(...a); o.hart = h; return o; }; };
-  G.addRund = (x, z, r) => { const k = key(x, z); if (!rund.has(k)) rund.set(k, []); rund.get(k).push([x, z, r]); };
+  G.addRund = (x, z, r) => { const n = Math.ceil(Math.max(0, r - 4) / 6), e = [x, z, r]; for (let a = -n; a <= n; a++) for (let b = -n; b <= n; b++) { const k = key(x + a * 6, z + b * 6); if (!rund.has(k)) rund.set(k, []); rund.get(k).push(e); } };
   W('makeLamp', [.17]); W('makeBench', [1.0, .36]); const pl = G.place; G.place = (s, o, x, z, ry = 0, dy = 0) => { if (o.hart) o.hart.length > 1 ? G.addBox(x, z, o.hart[0], o.hart[1], ry) : G.addRund(x, z, o.hart[0]); return pl(s, o, x, z, ry, dy); };
-  G.initCollide = () => { for (const [x, z, r] of G.trees) G.addRund(x, z, r); };
+  G.initCollide = () => { for (const [x, z, r] of G.trees) G.addRund(x, z, r); G.natur.fest(); };
   G.hartFest = () => { G.addRund(-34, 41, .12); for (const [x, z, a] of [[-5, 60.9, Math.PI], [-29.5, 39.9, Math.PI], [-8.6, 38.6, Math.PI]]) G.addBox(x, z, 1.7, .42, a); };
   // Bewegliches: Masten der eigenen Lifte, abgestellte Maschinen, Anhänger, Autos, Schneekanonen, Pistenpfosten. art 1 = deine Maschine, 2 = du selber
   let wag, L = [], T = -1; const zwei = (x, z, a, d, r, art = 0) => { const s = Math.sin(a) * d, c = Math.cos(a) * d; L.push([x + s, z + c, r, art], [x - s, z - c, r, art]); };

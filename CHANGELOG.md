@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 2.5 – 27.12.2026
+
+- Neue Landschaft: breite, ruhige Hänge für mehr Pisten
+- Zwei Bäche mit Weiher
+- Felsen oben, flacher Wald unten
+
 ## 2.4 – 27.12.2026
 
 - Neue Gondel mit rotem Rahmen und Falttüren

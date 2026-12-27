@@ -36,7 +36,7 @@
   G.lineAt = (L, s, off = 0) => { const q = G.clamp(s, 0, L.length - 1.001), i = q | 0, f = q - i, a = L[i], b = L[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return [a[0] + dx * f - dz / l * off, a[1] + dz * f + dx / l * off, dx / l, dz / l]; };
   G.initPistes = () => {
     for (const P of G.pistes) { P.line = smooth(P.pts); P.len = P.line.length - 1; }
-    for (let k = 0; k < N; k++) { D[k * 4] = 0; D[k * 4 + 1] = 128; D[k * 4 + 2] = 0; D[k * 4 + 3] = 255; } initPads(); S.base = new Uint8Array(N); for (let k = 0; k < N; k++) S.base[k] = D[k * 4 + 3];
+    for (let k = 0; k < N; k++) { D[k * 4] = 0; D[k * 4 + 1] = 128; D[k * 4 + 2] = 0; D[k * 4 + 3] = 255; } initPads(); G.natur.schnee(S); S.base = new Uint8Array(N); for (let k = 0; k < N; k++) S.base[k] = D[k * 4 + 3];
     S.tex = new THREE.DataTexture(D, W, H); S.tex.magFilter = THREE.LinearFilter; S.tex.minFilter = THREE.LinearFilter; S.tex.needsUpdate = true;
     S.ltTex = new THREE.DataTexture(LT, W, H, THREE.RGFormat); S.ltTex.magFilter = S.ltTex.minFilter = THREE.LinearFilter; S.ltTex.unpackAlignment = 1; S.ltTex.needsUpdate = true;
   };
@@ -102,7 +102,7 @@
   // Piste befahrbar? Nur wo präpariert wurde und kein Neuschnee darüber liegt
   S.isPiste = (x, z) => { const i = Math.floor((x - x0) / C), j = Math.floor((z - z0) / C); if (i < 0 || j < 0 || i >= W || j >= H) return false; const k = j * W + i; return (MASK[k] > 0 && D[k * 4 + 3] < 120) || PAD[k] === 1 || PAD[k] === 2; };
   // Neuschnee über Nacht (0..1). Festgetretene Plätze bleiben begehbar
-  S.fall = (f, max = 255) => { for (let k = 0, m = 0; m < N; k += 4, m++) { D[k] *= 1 - f * .85; const t = D[k + 3] + f * 235; D[k + 3] = PAD[m] && !MASK[m] && !LT[m * 2] ? Math.min(t, S.base[m] + 45) : Math.min(MASK[m] || LT[m * 2] ? Math.max(max, D[k + 3]) : 255, t); } S.all(); S.nav = true; };
+  S.fall = (f, max = 255) => { for (let k = 0, m = 0; m < N; k += 4, m++) { D[k] *= 1 - f * .85; const t = D[k + 3] + f * 235; D[k + 3] = PAD[m] && !MASK[m] && !LT[m * 2] ? Math.min(t, S.base[m] + 45) : Math.min(MASK[m] || LT[m * 2] ? Math.max(max, D[k + 3]) : 255, t); } G.natur.offen(); S.all(); S.nav = true; };
   // Spuren eines Skitags: Schwünge kratzen Streifen frei und schieben kleine Haufen zusammen. st = wie stark (0..1)
   S.zerfahren = st => { const c = Math.random() * 90; for (let j = 0, m = 0; j < H; j++) for (let i = 0; i < W; i++, m++) { if (!MASK[m] || LT[m * 2]) continue; const k = m * 4, a = DIR[m] / 128 * Math.PI, x = i * C, z = j * C, u = x * Math.sin(a) + z * Math.cos(a), v = x * Math.cos(a) - z * Math.sin(a), n = G.noise(v * .85 + c, u * .16 + Math.sin(u * .11 + v * .3) * 1.2), h = G.noise(x * .42 + c, z * .42), q = 255 * (.03 + .55 * n * n + .12 * h); D[k] = Math.min(D[k], G.lerp(D[k], q, st)); const w = (h * .6 + (1 - n) * .55 - .50) * 190 * st; if (w > 4 && D[k + 3] < w) D[k + 3] = Math.min(62, w); } S.all(); S.nav = true; };
   // Nach jeder Nacht verfällt, was lange niemand präpariert hat

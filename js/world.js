@@ -288,12 +288,12 @@
     const r = G.rng(77), hi = G.BAUM.map(G.baumGeo), tx = G.baumAtlas(), [px, lo] = treePics(hi, tx), nk = hi.length;
     // Licht scheint leicht durch die Äste: beide Seiten gleich hell
     const leaf = (map, at) => G.share(new THREE.MeshLambertMaterial({ map, vertexColors: true, alphaTest: at, side: THREE.DoubleSide }), s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); }), mat = leaf(tx, .38), matLo = leaf(px, .42); G.treeKit = { hi, lo, mat, matLo };
-    const map = new Map(), spots = [], n = G.low ? 1100 : 2100; let tries = 0; G.trees = [];
+    const map = new Map(), spots = [], n = G.low ? 1250 : 2500; let tries = 0; G.trees = [];
     while (spots.length < n && tries++ < 40000) {
-      const x = (r() - .5) * 780, z = CZ + (r() - .5) * 780, h = G.height(x, z);
-      if (G.fbm(x / 70 + 4, z / 70, 3) < .47 + (z > 0 ? .03 : 0)) continue; if (G.keepOut(x, z, 5)) continue; const nn = G.normal(x, z, new THREE.Vector3(), 3); if (nn.y < .72) continue;
-      if (h > 152) continue; if (spots.some(s => Math.abs(s.x - x) < 2.6 && Math.abs(s.z - z) < 2.6)) continue;
-      const s = r() < .14 ? .32 + r() * .3 : .72 + r() * .78; spots.push({ x, z, h, s, a: r() * 6.28, k: (() => { const q = r(), f = G.fbm(x / 60 + 31, z / 60 + 5, 3), hoch = G.clamp((h - 45) / 70, 0, 1); if (q < .10) return 6; if (f > .64 - hoch * .08) return q < .45 ? 5 : q < .75 ? 4 : 2; if (hoch > .5 && q < .2) return 4; return q < .36 ? 0 : q < .56 ? 1 : q < .86 ? 2 : 3; })(), t: .84 + r() * .30 }); G.trees.push([x, z, .5 * s]);
+      const innen = r() < .72, x = innen ? -190 + r() * 440 : (r() - .5) * 780, z = innen ? 95 - r() * 430 : CZ + (r() - .5) * 780, h = G.height(x, z);
+      if (G.keepOut(x, z, 5)) continue; const gr = G.natur.baum(x, z, h, r); if (!gr) continue; const nn = G.normal(x, z, new THREE.Vector3(), 3); if (nn.y < .72) continue;
+      if (spots.some(s => Math.abs(s.x - x) < 2.6 && Math.abs(s.z - z) < 2.6)) continue;
+      const s = gr * (r() < .14 ? .32 + r() * .3 : .72 + r() * .78); spots.push({ x, z, h, s, a: r() * 6.28, k: (() => { const q = r(), f = G.fbm(x / 60 + 31, z / 60 + 5, 3), hoch = G.clamp((h - 45) / 70, 0, 1); if (q < .10) return 6; if (f > .64 - hoch * .08) return q < .45 ? 5 : q < .75 ? 4 : 2; if (hoch > .5 && q < .2) return 4; return q < .36 ? 0 : q < .56 ? 1 : q < .86 ? 2 : 3; })(), t: .84 + r() * .30 }); G.trees.push([x, z, .5 * s]);
     }
     for (const [x, z, s, k] of [[-14, 45, .62, 2], [3, 47, .85, 4], [-42.5, 62.5, 1.1, 6], [-41, 64.5, .7, 6], [-22.5, 75, .95, 3], [-69, 63, 1.0, 1], [58, 42, .75, 5], [73, 33, 1.0, 0], [79, 22, .95, 5], [113, 41, 1.1, 1], [108, 47, .8, 2], [101, 53, 1.05, 3], [45, 41, .75, 4], [90, 57, .9, 5], [-93, 60, 1.1, 3], [-88, 65, .8, 2], [11, 66, .95, 5], [15, 73, 1.05, 0], [84, 66, 1.0, 1], [85, 74, .8, 4], [-37.5, 77, 1.0, 5], [-51, 78, .9, 0], [6, 63, .9, 6]]) { spots.push({ x, z, h: G.height(x, z), s, a: Math.abs(x * 3 + z) % 6.28, k, t: 1 }); G.trees.push([x, z, .5 * s]); }
     for (const s of spots) { const k = Math.floor(s.x / 80) + ',' + Math.floor(s.z / 80); if (!map.has(k)) map.set(k, []); map.get(k).push(s); }
@@ -334,11 +334,6 @@
     flakes.visible = s > .02; const u = flakes.material.uniforms; u.uA.value = Math.min(1, s * 1.3) * .9; u.uP.value = G.dpr || 1; u.uC.value.setScalar(G.lerp(.98, .55, U.uNight.value)); flakes.geometry.setDrawRange(0, Math.floor(flakes.geometry.attributes.position.count * G.clamp(s, .2, 1)));
   };
 
-  G.loadTerrain = async () => { [far, near] = await Promise.all([G.unpack(window.TERRAIN.far), G.unpack(window.TERRAIN.near)]); hills(); };
-  // Skiberg: etwas höher, mit Kuppen, Mulden, Rücken und Rinnen für eigene Pisten. Platz und Liftlinien bleiben ruhig, der Rand bleibt fest
-  const hills = () => { const sd = (px, pz, a, b) => { const vx = b[0] - a[0], vz = b[1] - a[1], t = G.clamp(((px - a[0]) * vx + (pz - a[1]) * vz) / (vx * vx + vz * vz), 0, 1); return Math.hypot(px - a[0] - vx * t, pz - a[1] - vz * t); };
-    for (let j = 0, k = 0; j < 401; j++) for (let i = 0; i < 401; i++, k++) { const x = (i - 200) * 2 + CX, z = (j - 200) * 2 + CZ, e = Math.min(NEAR - Math.abs(x - CX), NEAR - Math.abs(z - CZ)), ed = G.ss(20, 150, e); if (z > 0 || !ed) continue; const up = G.ss(-6, -60, z), h = near[k]; let q = 1; G.liftDefs.forEach((L, n) => { q = Math.min(q, G.ss([4, 6, 7][n], [15, 30, 34][n], sd(x, z, L.a, L.b))); }); q *= G.ss(10, 40, Math.hypot(x - 60, z + 463)) * G.ss(8, 24, Math.hypot(x - 22, z + 455));
-      const wx = x + 26 * (G.noise(x / 60 + 7, z / 60) - .5), wz = z + 26 * (G.noise(x / 60, z / 60 + 31) - .5), kup = (G.fbm(wx / 62 + 3.3, wz / 62 + 8.1, 3) - .5) * 34, rin = -5.5 * Math.pow(Math.max(0, Math.cos(wx / 17.5 + Math.sin(wz / 70) * 1.6)), 3) + 1.6, wel = 1.7 * Math.sin(wz / 10.5 + G.noise(wx / 40, 5) * 5) * G.ss(.42, .62, G.noise(wx / 55 + 50, wz / 80)), klein = (G.fbm(wx / 21 + 60, wz / 21, 2) - .5) * 3.2;
-      near[k] = h + ed * up * (Math.max(0, h) * .24 + q * (kup * G.ss(-20, -90, z) + rin * G.ss(-30, -80, z) + wel + klein)); } };
-  G.initWorld = scene => { terrain(scene); sky(scene); lights(scene); forest(scene); G.village(scene); snowfall(scene); };
+  G.loadTerrain = async () => { [far, near] = await Promise.all([G.unpack(window.TERRAIN.far), G.unpack(window.TERRAIN.near)]); G.natur.hoehe(near, CX, CZ, NEAR); };
+  G.initWorld = scene => { terrain(scene); sky(scene); lights(scene); G.natur.vorher(scene); forest(scene); G.natur.bauen(scene); G.village(scene); snowfall(scene); };
 }
