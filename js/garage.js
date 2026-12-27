@@ -36,9 +36,10 @@
     const g = new THREE.Group(); fertig(o, g); g.add(...tore, ...PL.map(p => p.schild), Lg.mesh(G.mat.glow, false)); const s = G.lightSign('WERKSTATT', 3.4, .55, '#a8372a'); s.position.set(0, 4.95, v - 1.15); s.rotation.y = PI; g.add(s); return g; };
 
   const drin = (x, z, r = 0) => Math.abs(x - CX) < W / 2 - .1 + r && Math.abs(z - CZ) < D / 2 + r;
+  G.hallenBoden = (x, z) => grp && drin(x, z) ? F + .02 : null; // fragt zentrale.js ab
   const ga = G.garage = { PL, name, der,
     init(scene) { F = -99; for (let x = -W / 2; x <= W / 2; x += 2) F = Math.max(F, G.ground(CX + x, Z0 - .5)); F += .10; grp = bauen(); grp.position.set(CX, F, CZ); scene.add(grp); const w = (x, z, a, b) => G.addBox(x, z, a, b); w(CX, CZ + D / 2, W / 2, .16); for (const s of [-1, 1]) w(CX + s * W / 2, CZ, .16, D / 2); for (const p of PL.slice(1)) w(p.x + p[1] / 2, Z0, .18, .2); w(CX - W / 2 - 1.5, CZ + 1.4, .8, 1.3); w(CX - W / 2 - 1.35, CZ - 1.4, .35, .3); w(CX - .36, CZ + D / 2 - .55, 2.95, .4); w(CX + 6.4, CZ + D / 2 - .6, 2.3, .4); w(CX - 6.2, CZ + D / 2 - .45, 1.85, .3);
-      const b0 = G.boden; G.boden = (x, z) => { const y = b0(x, z); return y !== null ? y : drin(x, z) ? F + .02 : null; }; G.hallen = [[CX - W / 2, CX + W / 2, Z0, CZ + D / 2]]; for (const p of PL) P.veh[p[0]].drin = true; ga.ordnen(); },
+      G.hallen = [[CX - W / 2, CX + W / 2, Z0, CZ + D / 2]]; for (const p of PL) P.veh[p[0]].drin = true; ga.ordnen(); },
     // Fahrzeug auf seinen Platz stellen
     stell(k) { const v = P.veh[k], p = platz(k); v.drin = true; v.v = 0; v.x = p.x; v.z = p[2]; v.yaw = PI; G.rest(v); v.rise = 0; v.m.position.set(p.x, F + .02 + (v.hoch || 0), p[2]); v.m.rotation.set(0, PI, 0); v.m.updateMatrixWorld(); },
     ordnen() { if (!grp) return; for (const [k] of PL) if (P.veh[k].drin && P.mode !== k) ga.stell(k); G.snow.leer?.(); },

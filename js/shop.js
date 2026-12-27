@@ -30,7 +30,7 @@
     { c: 'Du', g: 'Arbeit', id: 'lampe', n: 'Stirnlampe', p: 70, d: 'Dreimal heller, wenn es dunkel ist.', s: [['Licht', 'x 3', .8]] },
     { c: 'Du', g: 'Ski', id: 'ski1', n: 'Rennski', p: 350, d: 'Hart und schnell. Bis über 100 km/h.', s: [['Tempo', '+25 %', .9]] },
     { c: 'Du', g: 'Ski', id: 'ski2', n: 'Tiefschneeski', p: 420, d: 'Breit und weich. Schwebt auf dem Pulverschnee.', s: [['Tiefschnee', 'x 3', .95]] },
-    { ...lift(0, 'teller', 0, 'Damit fängt alles an: ein einfacher Tellerlift bis zur Mittelstation.'), base: 1 }, lift(0, 'buegel', 1600, 'Zu zweit am Bügel, doppelt so viele Gäste.'),
+    { ...lift(0, 'seil', 0, 'Damit fängt alles an: der alte Seillift. Man hält sich am Griff fest und wird hochgezogen.'), base: 1 }, lift(0, 'teller', 850, 'Ein richtiger Schlepplift mit Tellern. Viel bequemer als am Seil.'), lift(0, 'buegel', 1900, 'Zu zweit am Bügel, doppelt so viele Gäste.'),
     lift(1, 'teller', 2400, 'Die Verlängerung ab der Mittelstation. Damit wird der Berg doppelt so gross.'), lift(1, 'buegel', 3900, 'Die Verlängerung ab der Mittelstation, gleich mit Bügeln für zwei.'),
     lift(2, 'sessel2', 8500, 'Fährt direkt vom Tal hinauf. Bequem sitzen und die Aussicht geniessen.', 'lift1'), lift(2, 'sessel4', 16500, 'Schnell, für vier, mit blauer Wetterhaube.', 'lift1'),
     lift(3, 'gondel', 32000, 'Ganz rechts bis zum Gipfel: acht Personen pro Gondel, warm und trocken.', 'lift2'),
