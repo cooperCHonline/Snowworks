@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.0 – 27.12.2026
+
+- Neue Karte im Menü: Pistenpanorama vom echten Berg mit farbigen Pisten, Nummern, Liftnamen und Orten
+- Neue Legende passend zur Karte
+
 ## 4.9 – 27.12.2026
 
 - Neues Baumenü im Stil der Startseite: grosse Bilder, jedes Objekt mit eigener Seite und allen Stufen
