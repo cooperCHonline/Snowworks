@@ -142,7 +142,7 @@
   // Hütte: w Breite, d Tiefe, h Wandhöhe, st Sockel, Giebel nach vorn (+z)
   // Von weitem steht eine einfachere Fassung am selben Ort
   const HL = []; G.chalet = (o = {}) => { const g = new THREE.Group(), hi = build(o, false), lo = build(o, true); lo.visible = false; g.add(hi, lo); g.tris = hi.tris; g.trisLo = lo.tris; HL.push([g, hi, lo]); return g; };
-  let hp; G.hutLod = c => { hp ||= new THREE.Vector3(); for (const [g, hi, lo] of HL) { const d = hp.setFromMatrixPosition(g.matrixWorld).distanceTo(c), far = d > (G.low ? 60 : 150) * (lo.visible ? .93 : 1); hi.visible = !far; lo.visible = far; for (const k of g.children) if (k !== hi && k !== lo) k.visible = d < (G.low ? 130 : 420); } };
+  let hp; G.hutLod = c => { hp ||= new THREE.Vector3(); for (const [g, hi, lo] of HL) { const d = hp.setFromMatrixPosition(g.matrixWorld).distanceTo(c), far = d > (G.low ? 95 : 150) * (lo.visible ? .93 : 1); hi.visible = !far; lo.visible = far; for (const k of g.children) if (k !== hi && k !== lo) k.visible = d < (G.low ? 240 : 420); } };
   const build = (o, far) => {
     const w = o.w || 7, d = o.d || 8, h = o.h || 3, wood = o.wood || BROWN, r = G.rng(o.seed || 1), B = new G.MBuilder(), W = new G.MBuilder(), S = new G.MBuilder().use('schnee'), sl = o.slope ?? .34, rise = w * sl, st = o.stone ?? o.st ?? .7, ov = o.over ?? .9, g = new THREE.Group(), L = G.low || far, sd = o.seed || 1;
     const fz = d / 2 + .04, fx = w / 2 + .04, dark = c => new THREE.Color(c).multiplyScalar(.62), lk = o.luke;

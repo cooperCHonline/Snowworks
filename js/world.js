@@ -98,7 +98,7 @@
           snDn.xz += pd * cos(u * 6.2832) * .5 * gr;
           float d0 = snQ(sp), dL = snQ(sp - vec2(.55, 0.)), dR = snQ(sp + vec2(.55, 0.)), dU = snQ(sp - vec2(0., .55)), dV = snQ(sp + vec2(0., .55)); // Neigung und Schatten der Schneewände
           snDn.xz -= clamp(vec2(dR - dL, dV - dU) / 1.1, -1.6, 1.6); float pit = clamp((dL + dR + dU + dV) * .25 - d0, 0., .4), wsh = 0.;
-          { vec2 sd = uSunDir.xz / max(length(uSunDir.xz), .01); float sl = max(uSunDir.y, .12) / max(length(uSunDir.xz), .05); for (int i = 1; i <= ${G.low ? 1 : 3}; i++) { float t = float(i) * ${G.low ? '.9' : '.6'}; wsh = max(wsh, smoothstep(.02, .22, snQ(sp + sd * t) - d0 - sl * t)); } }
+          { vec2 sd = uSunDir.xz / max(length(uSunDir.xz), .01); float sl = max(uSunDir.y, .12) / max(length(uSunDir.xz), .05); for (int i = 1; i <= ${G.low ? 2 : 3}; i++) { float t = float(i) * ${G.low ? '.75' : '.6'}; wsh = max(wsh, smoothstep(.02, .22, snQ(sp + sd * t) - d0 - sl * t)); } }
           vec3 alb = vec3(.905, .93, .975);
           alb *= 1. - chop * (.17 - .22 * n1.b) - chop * .05;
           alb *= 1. + gr * wv * .06 + Q * .03 - (1. - okp) * Q * .05;
@@ -171,14 +171,14 @@
           gl_FragColor.rgb = mix(gl_FragColor.rgb, pPre, pK * uPanoK.z);`);
     });
     G.loadPano = async (base = 'img/') => {
-      const get = async (n, i) => { const im = await new Promise((ok, no) => { const q = new Image(); q.onload = () => ok(q); q.onerror = no; q.src = base + n; }); const mx = Math.min(G.low ? 2048 : 6144, G.ren.capabilities.maxTextureSize), k = Math.min(1, mx / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.onUpdate = () => { c.width = c.height = 1; t.onUpdate = null; }; PT[i].value = t; };
+      const get = async (n, i) => { const im = await new Promise((ok, no) => { const q = new Image(); q.onload = () => ok(q); q.onerror = no; q.src = base + n; }); const mx = Math.min(G.low ? 4096 : 6144, G.ren.capabilities.maxTextureSize), k = Math.min(1, mx / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.onUpdate = () => { c.width = c.height = 1; t.onUpdate = null; }; PT[i].value = t; };
       try { await get('pano_tag.jpg', 0); PT[1].value = PT[2].value = PT[0].value; G.panoOk = 1; } catch (e) { return; } // ohne Bild bleibt das berechnete Gebirge
       const tex = (n, f) => { const q = new Image(); q.onload = () => { const t = new THREE.Texture(q); t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; f(t); t.needsUpdate = true; }; q.src = base + n; }; tex('zimmer.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; G.zimmer.value = t; G.zimmerK.value = 1; }); tex('raeume.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; G.raum.value = t; G.raumK.value = 1; }); tex('wolken.jpg', t => { t.wrapS = THREE.MirroredRepeatWrapping; G.wolken.value = t; G.wolkenK.value = 1; }); tex('holz.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; G.holz.value = t; G.holzK.value = 1; }); tex('asphalt.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; G.asphalt.value = t; G.asphaltK.value = 1; }); tex('metall.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; G.grunge.value = t; G.grungeK.value = 1; }); tex('altholz.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; G.altholz.value = t; G.altholzK.value = 1; }); tex('putz.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; G.putz.value = t; G.putzK.value = 1; });
       get('pano_abend.jpg', 1).then(() => get('pano_nacht.jpg', 2)).then(() => { G.panoOk = 3; }).catch(() => { PT[1].value = PT[2].value = PT[0].value; });
     };
     const secs = 10, buckets = Array.from({ length: secs }, () => ({ P: [], I: [] })), cs = 32;
     for (let bj = 0; bj < 20; bj++) for (let bi = 0; bi < 20; bi++) {
-      const mx = (bi - 9.5) * 512, mz = (bj - 9.5) * 512, dist = Math.hypot(mx, mz), st2 = dist < 1500 ? 1 : dist < (G.low ? 2200 : 5200) ? 2 : 4;
+      const mx = (bi - 9.5) * 512, mz = (bj - 9.5) * 512, dist = Math.hypot(mx, mz), st2 = dist < 1500 ? 1 : dist < (G.low ? 3000 : 5200) ? 2 : 4;
       const B = buckets[Math.floor((Math.atan2(mz, mx) / (Math.PI * 2) + .5) * secs) % secs], o = B.P.length / 3, m = cs / st2 + 1;
       const inner = (gi, gj) => Math.abs(gi - 320) < 25 && Math.abs(gj - 320) < 25;
       for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) { const gi = bi * cs + i * st2, gj = bj * cs + j * st2; B.P.push((gi - 320) * 16 + CX, far[gj * n + gi], (gj - 320) * 16 + CZ); }
@@ -245,8 +245,8 @@
   const mix3 = (a, b, t) => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t);
   G.light = {};
   const lights = scene => {
-    const L = G.light; L.sun = new THREE.DirectionalLight(0xffffff, 3); L.sun.castShadow = !G.low;
-    const s = L.sun.shadow; const big = !G.low && G.ren.capabilities.maxTextureSize >= 8192; s.mapSize.set(big ? 4096 : 2048, big ? 4096 : 2048); s.camera.near = 1; s.camera.far = 420; const r = big ? 104 : 62; s.camera.left = -r; s.camera.right = r; s.camera.top = r; s.camera.bottom = -r; s.bias = -.0006; s.normalBias = .12;
+    const L = G.light; L.sun = new THREE.DirectionalLight(0xffffff, 3); L.sun.castShadow = true;
+    const s = L.sun.shadow; const big = !G.low && G.ren.capabilities.maxTextureSize >= 8192; s.mapSize.setScalar(big ? 4096 : G.low ? 1536 : 2048); s.camera.near = 1; s.camera.far = 420; const r = big ? 104 : G.low ? 48 : 62; s.camera.left = -r; s.camera.right = r; s.camera.top = r; s.camera.bottom = -r; s.bias = -.0006; s.normalBias = .12;
     scene.add(L.sun, L.sun.target); L.hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1); scene.add(L.hemi); scene.fog = new THREE.FogExp2(0xffffff, .0001); L.scene = scene;
   };
   G.weather = { cloud: .15, fog: .15, snow: 0 }; G.weatherT = { cloud: .15, fog: .15, snow: 0 };
@@ -274,13 +274,13 @@
     // Schatten folgen der Spielfigur in ganzen Schritten, damit nichts flimmert
     const q = 3, fx = Math.round(focus.x / q) * q, fz = Math.round(focus.z / q) * q, fy = G.height(fx, fz);
     L.sun.target.position.set(fx, fy, fz); L.sun.position.set(fx, fy, fz).addScaledVector(dir, 190); L.sun.target.updateMatrixWorld();
-    renderer.toneMappingExposure = G.lerp(A.ex, B.ex, t) * (G.fx?.on ? .80 + .10 * U.uNight.value : .87);
+    renderer.toneMappingExposure = G.lerp(A.ex, B.ex, t) * (G.fx?.on ? .80 + .10 * U.uNight.value : .82 + .06 * U.uNight.value);
     L.scene.environmentIntensity = (.10 + .75 * lum) * (1 - cl * .3); G.sunY = y;
   };
 
   // --- Bäume: gemalte Tannenäste mit Schnee, von weitem ein Bild desselben Baums
   // Bild des Baums für die Ferne: einmal von der Seite aufnehmen und auf drei gekreuzte Flächen legen
-  const treePics = (geos, tex) => { const n = geos.length, w = G.low ? 128 : 256, h = w * 2, rt = new THREE.WebGLRenderTarget(w * n, h, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }), sc = new THREE.Scene(), m = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, alphaTest: .35, side: THREE.DoubleSide }), R = G.ren, tm = R.toneMapping, cl = new THREE.Color(), al = R.getClearAlpha(); R.getClearColor(cl); R.toneMapping = THREE.NoToneMapping; R.setClearColor(0x4f6a5c, 0);
+  const treePics = (geos, tex) => { const n = geos.length, w = G.low ? 192 : 256, h = w * 2, rt = new THREE.WebGLRenderTarget(w * n, h, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }), sc = new THREE.Scene(), m = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, alphaTest: .35, side: THREE.DoubleSide }), R = G.ren, tm = R.toneMapping, cl = new THREE.Color(), al = R.getClearAlpha(); R.getClearColor(cl); R.toneMapping = THREE.NoToneMapping; R.setClearColor(0x4f6a5c, 0);
     geos.forEach((g, i) => { const e = new THREE.Mesh(g, m); e.position.x = i * 20; sc.add(e); }); const f = 1.22; R.setRenderTarget(rt); R.clear(); R.autoClear = false; geos.forEach((g, i) => { const c = new THREE.OrthographicCamera(-g.o.r * f, g.o.r * f, g.o.h + .4, -.3, .1, 40); c.position.set(i * 20, 0, 20); c.updateMatrixWorld(); R.setViewport(0, 0, w * n, h); rt.viewport.set(i * w, 0, w, h); rt.scissor.set(i * w, 0, w, h); rt.scissorTest = true; R.setRenderTarget(rt); R.render(sc, c); }); R.autoClear = true; rt.scissorTest = false; R.setRenderTarget(null); R.toneMapping = tm; R.setClearColor(cl, al);
     return [rt.texture, geos.map((g, i) => { const P = [], N = [], U = [], C = [], I = [], a0 = g.o.r * f, H = g.o.h + .4; for (let k = 0; k < 3; k++) { const a = k * 1.047, c = Math.cos(a), s = Math.sin(a), b = P.length / 3; for (const [x, y] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) { P.push(c * x * a0, y ? H : -.3, s * x * a0); N.push(c * x * .55, .78, s * x * .55); U.push((i + .5 + x * .49) / n, y); const v = y ? 1.06 : .82; C.push(v, v, v); } I.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); q.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); q.setIndex(I); return q; })]; };
   const cells = [];
@@ -288,7 +288,7 @@
     const r = G.rng(77), hi = G.BAUM.map(G.baumGeo), tx = G.baumAtlas(), [px, lo] = treePics(hi, tx), nk = hi.length;
     // Licht scheint leicht durch die Äste: beide Seiten gleich hell
     const leaf = (map, at) => G.share(new THREE.MeshLambertMaterial({ map, vertexColors: true, alphaTest: at, side: THREE.DoubleSide }), s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); }), mat = leaf(tx, .38), matLo = leaf(px, .42); G.treeKit = { hi, lo, mat, matLo };
-    const map = new Map(), spots = [], n = G.low ? 1250 : 2500; let tries = 0; G.trees = [];
+    const map = new Map(), spots = [], n = G.low ? 1900 : 2500; let tries = 0; G.trees = [];
     while (spots.length < n && tries++ < 40000) {
       const innen = r() < .72, x = innen ? -190 + r() * 440 : (r() - .5) * 780, z = innen ? 95 - r() * 430 : CZ + (r() - .5) * 780, h = G.height(x, z);
       if (G.keepOut(x, z, 5)) continue; const gr = G.natur.baum(x, z, h, r); if (!gr) continue; const nn = G.normal(x, z, new THREE.Vector3(), 3); if (nn.y < .72) continue;

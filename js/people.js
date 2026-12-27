@@ -137,10 +137,10 @@
     G.peopleTris = [hiM, loM].map(m => m.geometry.attributes.position.count / 3);
   };
   const M = {}; G.drawPeople = (list, T = G.U.uTime.value) => {
-    M.m ||= new THREE.Matrix4(); M.q ||= new THREE.Quaternion(); M.e ||= new THREE.Euler(0, 0, 0, 'YXZ'); M.s ||= new THREE.Vector3(); row = 0; let nh = 0, nl = 0; const cam = G.cam.position, far = G.low ? 13 : 28;
+    M.m ||= new THREE.Matrix4(); M.q ||= new THREE.Quaternion(); M.e ||= new THREE.Euler(0, 0, 0, 'YXZ'); M.s ||= new THREE.Vector3(); row = 0; let nh = 0, nl = 0; const cam = G.cam.position, far = G.low ? 20 : 28;
     const S = []; for (const g of list) if (!g.hidden) S.push([g.nah ? 0 : g.pos.distanceToSquared(cam), g]); S.sort((a, b) => a[0] - b[0]);
     for (const [d2, g] of S) {
-      const hi = d2 < far * far && nh < (G.low ? 10 : 45); if (!hi && nl >= G.MAXP || row >= ROWS) continue; const m = hi ? hiM : loM, i = hi ? nh++ : nl++, l = g.look; const q = pose(g, T); solve(q);
+      const hi = d2 < far * far && nh < (G.low ? 20 : 45); if (!hi && nl >= G.MAXP || row >= ROWS) continue; const m = hi ? hiM : loM, i = hi ? nh++ : nl++, l = g.look; const q = pose(g, T); solve(q);
       const tr = g.pose === 2 && !g.sturz ? .55 : 1; M.e.set(g.pitch || 0, g.yaw || 0, (g.roll || 0) * tr); M.m.compose(g.pos, M.q.setFromEuler(M.e), M.s.setScalar(g.size || 1)); m.setMatrixAt(i, M.m); m.geometry.attributes.iR.array[i] = row; if (hi) { shM.setMatrixAt(i, M.m); shM.geometry.attributes.iR.array[i] = row; }
       const o = (row * TW + 54) * 4; [l.j, l.a, l.p, l.h, l.s, l.g, l.l, l.b].forEach((c, k) => { D[o + k * 4] = c.r ?? c[0]; D[o + k * 4 + 1] = c.g ?? c[1]; D[o + k * 4 + 2] = c.b ?? c[2]; }); D[o + 32] = (l.bits & ~8) | (g.pose || g.traegt || g.skis ? 8 : 0); if (g.faehrt || g.tisch || g.pose === 5 || g.pose === 6) D[o + 32] = l.bits & ~8; D[o + 33] = l.steppt ? 1 : 0; row++;
     }

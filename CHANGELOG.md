@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 2.8 – 27.12.2026
+
+- Einfache Grafik schöner: Schatten, dichterer Wald, kräftigere Farben, schärfere Berge, Häuser und Leute
+- Wird es damit zu langsam, schaltet das Spiel zuerst die Schatten aus, statt das Bild unscharf zu machen
+
 ## 2.7 – 27.12.2026
 
 - Räume hinter den Fenstern passen zum Haus: Kasse, Kiosk, Restaurant, Verleih, Sanität

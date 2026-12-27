@@ -64,7 +64,7 @@
       const g = G.height(p.x, p.z); if (d >= this.L - 3 || d < 1) return p.y - 1.6; const k = Math.min(1, (d - 1) / 3, (this.L - 3 - d) / 4 + .1); return G.lerp(p.y - 1.6, g + .92, G.clamp(k, 0, 1));
     }
     pose() {
-      const M = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw), q2 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw + Math.PI), one = new THREE.Vector3(1, 1, 1), p = V(), z = V(), cp = G.cam?.position, lim = G.low ? 26 : this.cap > 2 ? 110 : 75; let nh = 0, nl = 0;
+      const M = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw), q2 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw + Math.PI), one = new THREE.Vector3(1, 1, 1), p = V(), z = V(), cp = G.cam?.position, lim = G.low ? 42 : this.cap > 2 ? 110 : 75; let nh = 0, nl = 0;
       for (let k = 0; k < this.count; k++) {
         const d = (this.offset + k * this.gap) % (2 * this.L), up = d < this.L; this.pt(d, p); M.compose(p, up ? q : q2, one); if (this.carLo) { if (cp && cp.distanceToSquared(p) < lim * lim) { if (this.glas) this.glas.setMatrixAt(nh, M); if (this.deko) this.deko.setMatrixAt(nh, M); this.car.setMatrixAt(nh++, M); } else this.carLo.setMatrixAt(nl++, M); } else this.car.setMatrixAt(k, M);
         if (this.t === 1) { // Seilzug und Stange liegen in einer Linie genau in Fahrtrichtung: der Bügel hängt gerade hinter der Rolle
