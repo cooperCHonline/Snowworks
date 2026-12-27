@@ -1,0 +1,11 @@
+# Cooper Snowworks
+
+3D-Spiel im Browser: Baue dein eigenes Skigebiet. Ziehe Pisten durch den Tiefschnee, repariere den alten Seillift und wachse bis zur Sesselbahn.
+
+**Spielen:** https://cooperchonline.github.io/Snowworks/
+
+Das Spiel braucht einen aktuellen Browser mit 3D-Grafik (WebGL). Der Spielstand wird im Browser gespeichert, mit Anmeldung über Discord auch online.
+
+[Datenschutz](https://cooperchonline.github.io/Snowworks/datenschutz.html)
+
+© Cooper. Alle Rechte vorbehalten.
