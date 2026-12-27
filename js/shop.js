@@ -1,6 +1,6 @@
 // Büro: alles, was man kaufen kann, mit Varianten, technischen Daten und Fotos aus dem Spiel
 {
-  const K = k => G.KIND[k], lift = (site, kind, p, d, r) => { const l = G.liftDefs[site], L = Math.hypot(l.b[0] - l.a[0], l.b[1] - l.a[1]); return { c: 'Anlagen', g: ['Hang 1, 76 m', 'Hang 2, 240 m', 'Hang 3 bis zum Gipfel, 450 m'][site], id: `l${site}_${kind}`, site, kind, n: K(kind).n, p, d, r, s: [['Personen/h', G.perHour(kind), G.perHour(kind) / 4300], ['Fahrzeit', Math.round(L / K(kind).v) + ' s', K(kind).v / 6], ['Plätze', K(kind).cap, K(kind).cap / 8]], pic: 'lift_' + kind }; };
+  const K = k => G.KIND[k], lift = (site, kind, p, d, r) => { const l = G.liftDefs[site], L = Math.hypot(l.b[0] - l.a[0], l.b[1] - l.a[1]); return { c: 'Anlagen', g: ['Schlepplift, 150 m', 'Verlängerung oben, 210 m', 'Sesselbahn, 290 m', 'Gondel bis zum Gipfel, 440 m'][site], id: `l${site}_${kind}`, site, kind, n: K(kind).n, p, d, r, s: [['Personen/h', G.perHour(kind), G.perHour(kind) / 4300], ['Fahrzeit', Math.round(L / K(kind).v) + ' s', K(kind).v / 6], ['Plätze', K(kind).cap, K(kind).cap / 8]], pic: 'lift_' + kind }; };
   G.SHOP = [
     { c: 'Geräte', g: 'Schneetöff', id: 'alt', base: 1, n: 'Oldie 1974', p: 0, d: 'Dein alter Schneetöff. Rostet, läuft aber.', s: [['Tempo', '38 km/h', .5], ['Tiefschnee', 'mittel', .45]] },
     { c: 'Geräte', g: 'Schneetöff', id: 'toeff', n: 'Berg 600', p: 800, d: 'Viertakter mit griffiger Raupe. Deutlich schneller am Berg.', s: [['Tempo', '54 km/h', .7], ['Tiefschnee', 'gut', .7]] },
@@ -29,15 +29,16 @@
     { c: 'Du', g: 'Arbeit', id: 'lampe', n: 'Stirnlampe', p: 70, d: 'Dreimal heller, wenn es dunkel ist.', s: [['Licht', 'x 3', .8]] },
     { c: 'Du', g: 'Ski', id: 'ski1', n: 'Rennski', p: 350, d: 'Hart und schnell. Bis über 100 km/h.', s: [['Tempo', '+25 %', .9]] },
     { c: 'Du', g: 'Ski', id: 'ski2', n: 'Tiefschneeski', p: 420, d: 'Breit und weich. Schwebt auf dem Pulverschnee.', s: [['Tiefschnee', 'x 3', .95]] },
-    { ...lift(0, 'seil', 0, 'Der alte Seillift von 1962. Man hält sich einfach fest.'), base: 1 },
-    lift(0, 'teller', 1500, 'Teller zwischen die Beine und los. Schneller und bequemer.'), lift(0, 'buegel', 2600, 'Zu zweit am Bügel, doppelt so viele Gäste.'),
-    lift(1, 'teller', 1700, 'Günstiger Einstieg am grossen Hang.'), lift(1, 'buegel', 2400, 'Der Klassiker für die Familie.'), lift(1, 'sessel2', 6900, 'Bequem sitzen und die Aussicht geniessen.'),
-    lift(2, 'sessel2', 11000, 'Hinauf bis zum Gipfel.', 'lift1'), lift(2, 'sessel4', 18500, 'Schnell, mit blauer Wetterhaube.', 'lift1'), lift(2, 'gondel', 32000, 'Warm und trocken: acht Personen pro Gondel.', 'lift1'),
+    { ...lift(0, 'teller', 0, 'Damit fängt alles an: ein einfacher Tellerlift bis zur Mittelstation.'), base: 1 }, lift(0, 'buegel', 1600, 'Zu zweit am Bügel, doppelt so viele Gäste.'),
+    lift(1, 'teller', 2400, 'Die Verlängerung ab der Mittelstation. Damit wird der Berg doppelt so gross.'), lift(1, 'buegel', 3900, 'Die Verlängerung ab der Mittelstation, gleich mit Bügeln für zwei.'),
+    lift(2, 'sessel2', 8500, 'Fährt direkt vom Tal hinauf. Bequem sitzen und die Aussicht geniessen.', 'lift1'), lift(2, 'sessel4', 16500, 'Schnell, für vier, mit blauer Wetterhaube.', 'lift1'),
+    lift(3, 'gondel', 32000, 'Ganz rechts bis zum Gipfel: acht Personen pro Gondel, warm und trocken.', 'lift2'),
     { c: 'Anlagen', g: 'Steuerung', id: 'heiz', n: 'Rollenheizung', p: 900, d: 'Am Schaltpult einschalten. Die Rollen vereisen nie mehr.', s: [['Eis', 'keines', 1]], pic: 'pult' },
     { c: 'Anlagen', g: 'Steuerung', id: 'laut', n: 'Lautsprecheranlage', p: 240, d: 'Für Durchsagen vom Schaltpult. Wartende Gäste bleiben ruhiger.', s: [['Laune', 'besser', .5]], pic: 'pult' },
-    { c: 'Anlagen', g: 'Antrieb', id: 'motor0', n: 'Starker Motor Hang 1', p: 480, d: 'Der Lift fährt 45 % schneller.', s: [['Leistung', '+45 %', .6]], pic: 'motor_d' },
-    { c: 'Anlagen', g: 'Antrieb', id: 'motor1', n: 'Starker Motor Hang 2', p: 1400, r: 'lift1', d: 'Der Lift fährt 45 % schneller.', s: [['Leistung', '+45 %', .6]], pic: 'motor_e' },
-    { c: 'Anlagen', g: 'Antrieb', id: 'motor2', n: 'Starker Motor Hang 3', p: 5000, r: 'lift2', d: 'Die Bahn fährt 45 % schneller.', s: [['Leistung', '+45 %', .6]], pic: 'motor_e' },
+    { c: 'Anlagen', g: 'Antrieb', id: 'motor0', n: 'Starker Motor Schlepplift', p: 480, d: 'Der Lift fährt 45 % schneller.', s: [['Leistung', '+45 %', .6]], pic: 'motor_d' },
+    { c: 'Anlagen', g: 'Antrieb', id: 'motor1', n: 'Starker Motor Verlängerung', p: 900, r: 'lift1', d: 'Der Lift fährt 45 % schneller.', s: [['Leistung', '+45 %', .6]], pic: 'motor_e' },
+    { c: 'Anlagen', g: 'Antrieb', id: 'motor2', n: 'Starker Motor Sesselbahn', p: 3200, r: 'lift2', d: 'Die Bahn fährt 45 % schneller.', s: [['Leistung', '+45 %', .6]], pic: 'motor_e' },
+    { c: 'Anlagen', g: 'Antrieb', id: 'motor3', n: 'Starker Motor Gondel', p: 6500, r: 'lift3', d: 'Die Bahn fährt 45 % schneller.', s: [['Leistung', '+45 %', .6]], pic: 'motor_e' },
     { c: 'Betrieb', g: 'Kasse', id: 'automat', base: 1, n: 'Ticketautomat', p: 0, d: 'So fängt es an: Die Gäste lösen ihre Karte selber. Das dauert.', s: [['Schalter', 'keiner', .06], ['Tempo', 'langsam', .15]] },
     { c: 'Betrieb', g: 'Kasse', id: 'kasse1', n: 'Blockhäuschen', p: 240, d: 'Ein kleines Fenster und Vreni dahinter. Schneller und freundlicher als der Automat.', s: [['Schalter', '1', .25], ['Tempo', 'gemütlich', .3]] },
     { c: 'Betrieb', g: 'Kasse', id: 'kasse2', n: 'Holzhaus mit vier Fenstern', p: 480, r: 'kasse1', d: 'Mehr Platz und zwei Schalter. Die Schlange ist halb so lang.', s: [['Schalter', '2', .5], ['Tempo', 'x 2', .5]] },
@@ -52,8 +53,8 @@
     { c: 'Du', g: 'Unterkunft', id: 'heim1', base: 1, n: 'Blockhütte', p: 0, d: 'Ein Zimmer, ein Ofen, ein Bett. Mehr braucht es am Anfang nicht.', s: [['Schlaf', 'gut', .4]] },
     { c: 'Du', g: 'Unterkunft', id: 'heim2', n: 'Hütte mit Anbau', p: 950, d: 'Zusätzliches Zimmer mit eigenem Eingang. Du bist besser ausgeruht und gehst schneller.', s: [['Tempo zu Fuss', '+8 %', .6]] },
     { c: 'Du', g: 'Unterkunft', id: 'heim3', n: 'Chalet', p: 6200, r: 'heim2', d: 'Obergeschoss mit Laube, zwei Kamine und ein warmer Badezuber.', s: [['Tempo zu Fuss', '+16 %', 1]] },
-    { c: 'Betrieb', g: 'Kiosk', id: 'gipfel', pic: 'kiosk', n: 'Gipfelkiosk', p: 6500, r: 'lift2', d: 'Zweiter Kiosk ganz oben beim Ausstieg. Braucht eine zweite Person oder dich.', s: [['Einnahmen', '+25 % pro Portion', .6]] },
-    { c: 'Betrieb', g: 'Kiosk', id: 'beiz', n: 'Gipfelbeiz', p: 20000, r: 'lift2', d: 'Der Endausbau: Fondue mit Aussicht.', s: [['Einnahmen', 'CHF 1’400/Tag', 1]] },
+    { c: 'Betrieb', g: 'Kiosk', id: 'gipfel', pic: 'kiosk', n: 'Gipfelkiosk', p: 6500, r: 'lift3', d: 'Zweiter Kiosk ganz oben beim Ausstieg. Braucht eine zweite Person oder dich.', s: [['Einnahmen', '+25 % pro Portion', .6]] },
+    { c: 'Betrieb', g: 'Kiosk', id: 'beiz', n: 'Gipfelbeiz', p: 20000, r: 'lift3', d: 'Der Endausbau: Fondue mit Aussicht.', s: [['Einnahmen', 'CHF 1’400/Tag', 1]] },
     ...[['kaffee', 'Kaffee', 180, 5, 'Frisch gemahlen. Geht immer.'], ['punsch', 'Punsch', 120, 7, 'Heiss, mit Zimt und Orange.'], ['kuchen', 'Nusstorte', 160, 6, 'Engadiner Nusstorte von der Bäckerei.'], ['pommes', 'Pommes', 260, 8, 'Knusprig aus der Fritteuse. Kinder lieben sie.'], ['raclette', 'Raclette', 560, 13, 'Käse frisch vom Laib gestrichen. Bringt am meisten.']].map(([id, n, p, e, d]) => ({ c: 'Betrieb', g: 'Karte vom Kiosk', id: 'e_' + id, essen: [n, e], n, p, r: 'kiosk', d, s: [['Preis', `CHF ${e}`, e / 13]], pic: 'e_' + id })),
     { c: 'Betrieb', g: 'Licht und Schnee', id: 'licht', n: 'Flutlicht', p: 900, d: 'Der Platz leuchtet am Abend, 10 % mehr Gäste.', s: [['Gäste', '+10 %', .4]] },
     { c: 'Betrieb', g: 'Licht und Schnee', id: 'kanonen', n: 'Schneekanonen', p: 3200, r: 'lift1', d: 'Pisten nutzen sich nur halb so schnell ab.', s: [['Haltbarkeit', 'doppelt', .8]] },

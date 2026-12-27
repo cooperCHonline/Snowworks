@@ -9,7 +9,7 @@
   const P_ = G.liftParts;
   G.Lift = class {
     constructor(i, scene, kind) {
-      const D = G.liftDefs[i], K = G.KIND[kind], t = K.t; this.i = i; this.kind = kind; this.t = t; this.name = K.n; this.dem = (K.f ? 'der ' : 'dem ') + K.n; this.vom = (K.f ? 'von der ' : 'vom ') + K.n; this.am = (K.f ? 'an der ' : 'am ') + K.n; this.scene = scene; this.queue = []; this.riders = new Map(); this.offset = 0; this.running = false; this.broken = false; this.vel = 0; this.spin = 0;
+      const D = G.liftDefs[i], K = G.KIND[kind], t = K.t; this.i = i; this.kind = kind; this.t = t; const nm = this.name = K.n + (D.mitte ? ' oben' : ''); this.dem = (K.f ? 'der ' : 'dem ') + nm; this.vom = (K.f ? 'von der ' : 'vom ') + nm; this.am = (K.f ? 'an der ' : 'am ') + nm; this.scene = scene; this.queue = []; this.riders = new Map(); this.offset = 0; this.running = false; this.broken = false; this.vel = 0; this.spin = 0;
       for (const k of ['o', 'h', 'hEnd', 'gap', 'v', 'cap', 'sag', 'load', 'c']) this[k] = K[k]; this.n = Math.max(3, Math.round(Math.hypot(D.b[0] - D.a[0], D.b[1] - D.a[1]) / K.mast) + 1);
       this.a = V().set(D.a[0], 0, D.a[1]); this.b = V().set(D.b[0], 0, D.b[1]); this.dir = V().subVectors(this.b, this.a); this.L = this.dir.length(); this.dir.normalize(); this.side = V().set(-this.dir.z, 0, this.dir.x); // rechts bergauf
       this.a.y = G.height(this.a.x, this.a.z); this.b.y = G.height(this.b.x, this.b.z); this.yaw = Math.atan2(this.dir.x, this.dir.z);

@@ -15,9 +15,11 @@
   N.wasser = wasser;
 
   // ---------- Berg: breiter Rücken mit wenigen, langen Wellen
-  N.hoehe = (near, CX, CZ, NEAR) => { const sd = (x, z) => { let q = 1; G.liftDefs.forEach((L, n) => { q = Math.min(q, ss([4, 6, 7][n], [18, 34, 38][n], segD(x, z, L.a, L.b))); }); return q; }, prof = z => { let t = G.clamp((8 - z) / 460, 0, 1), p = t * t * (3 - 2 * t) * .45 + t * .55, h = 138 * p ** 1.12; if (z < -452) h = Math.max(70, 138 - (-452 - z) ** 2 * .0022); return h; };
+  N.hoehe = (near, CX, CZ, NEAR) => { const sd = (x, z) => { let q = 1; G.liftDefs.forEach((L, n) => { q = Math.min(q, ss([5, 5, 6, 7][n], [24, 26, 32, 38][n], segD(x, z, L.a, L.b))); }); return q; }, prof = z => { let t = G.clamp((8 - z) / 460, 0, 1), p = t * t * (3 - 2 * t) * .45 + t * .55, h = 138 * p ** 1.12; if (z < -452) h = Math.max(70, 138 - (-452 - z) ** 2 * .0022); return h; };
+    const EB = [prof(-158) * 1.24, prof(-299) * 1.24]; // Höhe der Mittelstation und der Bergstation der Sesselbahn
     for (let j = 0, k = 0; j < 401; j++) for (let i = 0; i < 401; i++, k++) { const x = (i - 200) * 2 + CX, z = (j - 200) * 2 + CZ, e = Math.min(NEAR - Math.abs(x - CX), NEAR - Math.abs(z - CZ)), ed = ss(20, 150, e); if (!ed) continue; let h = near[k];
       if (z <= 0) { const up = ss(-6, -60, z), sp = 30 * ss(0, -450, z) + 14, d = Math.abs(x - sp), b = prof(z) * (1 - ss(158, 300, d)), q = sd(x, z) * ss(10, 40, Math.hypot(x - 60, z + 463)) * ss(8, 24, Math.hypot(x - 22, z + 455)), welle = (G.fbm(x / 130 + 3.3, z / 150 + 8.1, 2) - .5) * 19 + (G.fbm(x / 34 + 60, z / 38, 2) - .5) * 1.3; const g = G.lerp(h, Math.max(h, b), ed) ; h = g + ed * up * (Math.max(0, g) * .24 + q * welle * ss(-20, -110, z)); }
+      { const m = segD(x, z, ...G.MITTE); if (m < 34) h = G.lerp(EB[0], h, ss(11, 34, m)); const d = Math.hypot(x - 25, z + 299); if (d < 30) h = G.lerp(EB[1], h, ss(8, 30, d)); }
       near[k] = h; }
     // Bachbett: jeder Punkt am Lauf bekommt eine Höhe, die nur sinkt. Das Gelände wird quer dazu eben, damit das Wasser nicht schief liegt
     const hier = (x, z) => { const u = (x - CX) / 2 + 200, w = (z - CZ) / 2 + 200, i = u | 0, j = w | 0, f = u - i, g = w - j, k = j * 401 + i; return (near[k] * (1 - f) + near[k + 1] * f) * (1 - g) + (near[k + 401] * (1 - f) + near[k + 402] * f) * g; };

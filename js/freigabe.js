@@ -3,7 +3,7 @@
   const ui = G.ui, $ = id => document.getElementById(id); G.zu = { l: {}, p: {} };
   const nrn = P => [...new Set((P.routes || []).map(r => r.nr >= 0 ? r.nr : P.nr?.[0] ?? 0))], nrOf = (P, r) => r.nr >= 0 ? r.nr : P.nr?.[0] ?? 0;
   G.wege = P => { const R = (P.routes || []).filter(r => !G.zu.p[nrOf(P, r)]); return R; };
-  G.liftOffen = l => !!(l.owned && !G.zu.l[l.i] && G.pistes[l.i].ok && l.spurOk && G.wege(G.pistes[l.i]).length);
+  G.liftOffen = l => !!(l.owned && (!G.liftDefs[l.i].mitte || G.liftOffen(G.lifts[0])) && !G.zu.l[l.i] && G.pistes[l.i].ok && l.spurOk && G.wege(G.pistes[l.i]).length);
   G.pisteOffen = (P, i, nr) => G.phase === 'betrieb' && G.liftOffen(G.lifts[i]) && !G.zu.p[nr];
   const setzen = () => { for (const l of G.lifts) if (l.owned && G.phase === 'betrieb') l.running = !G.zu.l[l.i]; for (const g of G.guests) if (g.state === 'toLift' && !G.liftOffen(g.lift)) { const q = g.lift.queue.indexOf(g); if (q >= 0) g.lift.queue.splice(q, 1); g.ready = false; g.choose(); } ui._p = ''; ui.pist(); G.led.neu(); };
   ui.freigabe = () => { G.freeze = G.phase === 'morgen'; const los = G.phase === 'morgen', schalter = (art, k, an, n, sub, geht) => `<li class="${geht ? '' : 'geht'}"><button data-${art}="${k}" role="switch" aria-checked="${geht && an}" ${geht ? '' : 'disabled'}><i></i></button><div><b>${n}</b><small>${sub}</small></div><em class="${geht && an ? 'auf' : ''}">${geht && an ? 'geöffnet' : 'geschlossen'}</em></li>`;

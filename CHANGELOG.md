@@ -2,6 +2,15 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 3.0 – 27.12.2026
+
+- Neuer Berg mit vier Liftplätzen: Schlepplift, seine Verlängerung ab der Mittelstation, Sesselbahn direkt daneben und ganz rechts die Gondel bis zum Gipfel
+- Ausbau: Teller wird Bügel, Zweiersessel wird Vierersessel, die Gondel kommt direkt
+- Neben jedem Lift ist Platz für eigene Pisten
+- Neuer Weg unten entlang aller Lifte, breit genug für die grossen Maschinen
+- Alle Maschinen stehen zusammen auf einem Platz vor der Werkstatt, die Werkstatt ist jetzt aus Holz
+- Alte Spielstände: Lifte werden als Geld gutgeschrieben, Pisten zieht man neu
+
 ## 2.9 – 27.12.2026
 
 - Alle Leute ganz neu: richtiges 3D-Modell mit Gesicht, Stoff, Falten, Nähten und Schnee auf der Jacke

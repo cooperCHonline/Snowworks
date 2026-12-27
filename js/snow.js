@@ -5,24 +5,30 @@
   const S = G.snow = { x0, z0, w: W * C, h: H * C, W, H, C, tex: null, data: D, mask: MASK, pad: PAD, dirty: false, nav: true };
   const DEEP = S.deep = 1, PARK = S.parkH = 3.2; // Tiefschnee und höchste Schanze in Metern
   // Farben und Namen der Pisten je Lift. Wo sie verlaufen, bestimmt allein, wer präpariert (nav.js). pts = Schneisen ohne Bäume
+  // mehr = weitere Beispiele. Sie dienen nur als baumfreie Schneisen, fürs Titelbild und fürs Freispiel
   G.pistes = [
-    { name: 'Häsli', color: 'blau', w: 8.5, pts: [[-72, -72], [-57, -62], [-44, -42], [-40, -20], [-44, 4]] },
-    { name: 'Dachs', color: 'blau', w: 10, pts: [[-14, -238], [-44, -222], [-62, -180], [-58, -132], [-32, -92], [-14, -52], [-9, -20], [-6, 4]] },
-    { name: 'Gämse', color: 'rot', w: 12, pts: [[42, -446], [84, -424], [128, -376], [136, -318], [108, -262], [112, -200], [96, -140], [92, -70], [86, -24], [82, 4]] }
+    { name: 'Talhang', color: 'blau', w: 7, pts: [[-62, -164], [-78, -148], [-88, -112], [-86, -66], [-82, -26], [-80, 2]], mehr: [[[-56, -160], [-42, -138], [-38, -96], [-45, -50], [-52, -18], [-52, 2]]] },
+    { name: 'Oberhang', color: 'blau', w: 7, pts: [[-46, -378], [-68, -360], [-76, -304], [-70, -236], [-58, -190], [-40, -163]], mehr: [[[-41, -378], [-20, -350], [-12, -292], [-12, -224], [-20, -180], [-30, -160]]] },
+    { name: 'Mitte', color: 'rot', w: 8, pts: [[27, -300], [45, -270], [46, -200], [34, -128], [14, -66], [4, -24], [2, 2]], mehr: [[[20, -301], [0, -272], [-8, -205], [-14, -138], [-26, -76], [-38, -26], [-42, 2]]] },
+    { name: 'Gipfel', color: 'rot', w: 9, pts: [[42, -446], [84, -424], [120, -376], [130, -318], [122, -262], [126, -200], [118, -130], [108, -70], [103, -24], [101, 2]], mehr: [[[40, -447], [64, -408], [86, -350], [90, -290], [88, -222], [82, -150], [68, -82], [60, -32], [60, 2]]] }
   ];
+  // Reihenfolge = Bauabfolge: Schlepplift, seine Verlängerung oben, Sesselbahn daneben, Gondel ganz rechts
   G.liftDefs = [
-    { name: 'Seillift', a: [-66, 2], b: [-80, -74] }, { name: 'Bügellift', a: [20, 0], b: [-6, -238] }, { name: 'Sesselbahn', a: [58, 2], b: [32, -446] }
+    { name: 'Schlepplift', a: [-66, -8], b: [-60, -158] }, { name: 'Schlepplift oben', a: [-34, -160], b: [-44, -372], mitte: true }, { name: 'Sesselbahn', a: [-24, -8], b: [24, -296] }, { name: 'Gondelbahn', a: [84, -6], b: [32, -446] }
   ];
+  // Mittelstation: flacher Boden zwischen dem Ausstieg vom unteren und dem Einstieg vom oberen Schlepplift
+  G.MITTE = [[-60, -162], [-34, -154]];
   const segD = (px, pz, a, b) => { const vx = b[0] - a[0], vz = b[1] - a[1], t = G.clamp(((px - a[0]) * vx + (pz - a[1]) * vz) / (vx * vx + vz * vz || 1), 0, 1); return Math.hypot(px - a[0] - vx * t, pz - a[1] - vz * t); };
   // Feste Plätze: 1 Talplatz (Ziel), 2 Ausstieg oben (Start), 3 Liftspur (keine Piste), 4 Gipfel
   const initPads = () => {
     const stamp = (f, x, z, r, kind) => { for (let j = Math.max(0, Math.floor((z - r - z0) / C)); j < Math.min(H, (z + r - z0) / C); j++) for (let i = Math.max(0, Math.floor((x - r - x0) / C)); i < Math.min(W, (x + r - x0) / C); i++) { const px = x0 + (i + .5) * C, pz = z0 + (j + .5) * C, e = f(px, pz) + (G.noise(px / 2.2, pz / 2.2) - .5) * 1.2; if (e <= 0) continue; const k = j * W + i, a = Math.max(18, 255 - e * 260); if (a < D[k * 4 + 3]) D[k * 4 + 3] = a; if (e > .7 && (!PAD[k] || kind < 3)) PAD[k] = kind; } };
-    stamp((x, z) => (Math.min(z - 3, 78 - z, x + 98, 118 - x) + G.fbm(x / 6, z / 6, 2) * 8 - 4), 10, 40, 110, 1);
+    stamp((x, z) => (Math.min(z + 15, 78 - z, x + 98, 118 - x) + G.fbm(x / 6, z / 6, 2) * 8 - 4), 10, 40, 110, 1);
     G.liftDefs.forEach((L, i) => {
-      const dx = L.b[0] - L.a[0], dz = L.b[1] - L.a[1], l = Math.hypot(dx, dz), u = [dx / l, dz / l], n = [-u[1], u[0]], o = [.7, 1.7, 2.5][i];
-      if (!i) for (let j = 0; j < H; j++) for (let k = 0; k < W; k++) { const px = x0 + (k + .5) * C, pz = z0 + (j + .5) * C, d = segD(px, pz, L.a, L.b), m = j * W + k; if (d < 3.2) { D[m * 4 + 3] = Math.min(D[m * 4 + 3], 140 + 115 * G.ss(1.8, 3.2, d)); if (d < 2 && !PAD[m]) PAD[m] = 6; } } // unter dem Seil liegt etwas weniger Schnee
-      stamp((x, z) => 7.5 - Math.hypot(x - L.a[0], z - L.a[1]), L.a[0], L.a[1], 9, 1); const r = [6, 8, 10][i], bx = L.b[0] + n[0] * o * 1.4, bz = L.b[1] + n[1] * o * 1.4; stamp((x, z) => r - Math.hypot(x - bx, z - bz), bx, bz, r + 2, 2);
+      const dx = L.b[0] - L.a[0], dz = L.b[1] - L.a[1], l = Math.hypot(dx, dz), u = [dx / l, dz / l], n = [-u[1], u[0]], o = [1.5, 1.5, 2.5, 3.1][i];
+      if (false) for (let j = 0; j < H; j++) for (let k = 0; k < W; k++) { const px = x0 + (k + .5) * C, pz = z0 + (j + .5) * C, d = segD(px, pz, L.a, L.b), m = j * W + k; if (d < 3.2) { D[m * 4 + 3] = Math.min(D[m * 4 + 3], 140 + 115 * G.ss(1.8, 3.2, d)); if (d < 2 && !PAD[m]) PAD[m] = 6; } } // unter dem Seil liegt etwas weniger Schnee
+      stamp((x, z) => 7.5 - Math.hypot(x - L.a[0], z - L.a[1]), L.a[0], L.a[1], 9, L.mitte ? 2 : 1); const r = [8, 8, 9, 10][i], bx = L.b[0] + n[0] * o * 1.4, bz = L.b[1] + n[1] * o * 1.4; stamp((x, z) => r - Math.hypot(x - bx, z - bz), bx, bz, r + 2, 2);
     });
+    { const [a, b] = G.MITTE; stamp((x, z) => 7 - segD(x, z, a, b), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 26, 2); }
     stamp((x, z) => 5 - Math.abs(x - 22.5), 22.5, 84, 9, 5);
     stamp((x, z) => 7 - Math.hypot(x - 39, z + 459), 39, -459, 9, 4); stamp((x, z) => 13 - Math.hypot(x - 60, z + 463), 60, -463, 15, 4); stamp((x, z) => 2.6 - segD(x, z, [36, -449], [57, -459]), 46, -454, 16, 4); stamp((x, z) => 2.2 - segD(x, z, [30, -450], [22, -455]), 26, -452, 9, 4);
   };
@@ -35,21 +41,21 @@
   // Punkt auf einer Linie: Lage s in Metern, seitlicher Abstand off
   G.lineAt = (L, s, off = 0) => { const q = G.clamp(s, 0, L.length - 1.001), i = q | 0, f = q - i, a = L[i], b = L[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return [a[0] + dx * f - dz / l * off, a[1] + dz * f + dx / l * off, dx / l, dz / l]; };
   G.initPistes = () => {
-    for (const P of G.pistes) { P.line = smooth(P.pts); P.len = P.line.length - 1; }
+    for (const P of G.pistes) { P.line = smooth(P.pts); P.len = P.line.length - 1; P.linien = [P.line, ...P.mehr.map(smooth)]; }
     for (let k = 0; k < N; k++) { D[k * 4] = 0; D[k * 4 + 1] = 128; D[k * 4 + 2] = 0; D[k * 4 + 3] = 255; } initPads(); G.natur.schnee(S); S.base = new Uint8Array(N); for (let k = 0; k < N; k++) S.base[k] = D[k * 4 + 3];
     S.tex = new THREE.DataTexture(D, W, H); S.tex.magFilter = THREE.LinearFilter; S.tex.minFilter = THREE.LinearFilter; S.tex.needsUpdate = true;
     S.ltTex = new THREE.DataTexture(LT, W, H, THREE.RGFormat); S.ltTex.magFilter = S.ltTex.minFilter = THREE.LinearFilter; S.ltTex.unpackAlignment = 1; S.ltTex.needsUpdate = true;
   };
   for (const P of G.pistes) {
     P.at = (s, off = 0) => G.lineAt(P.line, s, off);
-    P.dist = (x, z) => { let m = 1e9; for (let i = 0; i < P.pts.length - 1; i++) m = Math.min(m, segD(x, z, P.pts[i], P.pts[i + 1])); return m; };
+    P.dist = (x, z) => { let m = 1e9; for (const Q of [P.pts, ...P.mehr]) for (let i = 0; i < Q.length - 1; i++) m = Math.min(m, segD(x, z, Q[i], Q[i + 1])); return m; };
     P.q = 0; P.ok = false; P.miss = 0; P.routes = [];
   }
   // Alles auf unberührten Schnee zurück
   // Schnee auf dem Talplatz: tief zwischen den Wegen, Wälle am Wegrand, Verwehungen an den Hausmauern. Muss nach allen Bauten laufen
   S.formen = frei => {
     const R = Object.values(G.roads), H = G.colliders.filter(b => b.hw > 1.1 && b.hd > 1.1 && b.lift === undefined);
-    for (let j = 0; j < S.H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; if (PAD[k] !== 1) continue; const x = x0 + (i + .5) * C, z = z0 + (j + .5) * C; if (z < -6 || z > 82) continue;
+    for (let j = 0; j < S.H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; if (PAD[k] !== 1) continue; const x = x0 + (i + .5) * C, z = z0 + (j + .5) * C; if (z < -16 || z > 82) continue;
       let dw = 99; for (const r of R) for (let q = 0; q < r.line.length; q += 2) { const a = r.line[q], b = r.line[Math.min(r.line.length - 1, q + 2)]; if (Math.abs(a[0] - x) > 16 || Math.abs(a[1] - z) > 16) continue; dw = Math.min(dw, segD(x, z, a, b) - r[1] / 2); }
       let f = 1; for (const [a, b, r] of frei) f = Math.min(f, G.ss(r - .4, r + 1.5, Math.hypot(a - x, b - z)));
       let dh = 99; for (const b of H) { const u = x - b.x, v = z - b.z; if (Math.abs(u) > 18 || Math.abs(v) > 18) continue; const lx = Math.abs(u * b.c - v * b.s) - b.hw, lz = Math.abs(u * b.s + v * b.c) - b.hd; dh = Math.min(dh, Math.hypot(Math.max(lx, 0), Math.max(lz, 0)) + Math.min(0, Math.max(lx, lz))); }
@@ -58,7 +64,7 @@
   S.reset = () => { MASK.fill(0); LT.fill(0); S.ltDirty = true; for (let k = 0; k < N; k++) { D[k * 4] = 0; D[k * 4 + 2] = 0; D[k * 4 + 3] = S.base[k]; } S.park = false; S.all(); S.nav = true; };
   // Bereiche ohne Bäume
   G.keepOut = (x, z, m = 0) => {
-    if (z > -6 && z < 92 && x > -105 && x < 125) return true;
+    if (z > -18 && z < 92 && x > -105 && x < 125) return true; if (segD(x, z, ...G.MITTE) < 22) return true;
     for (const P of G.pistes) if (P.dist(x, z) < P.w + m + 5) return true;
     for (const L of G.liftDefs) if (segD(x, z, L.a, L.b) < 5 + m * .5) return true;
     return Math.hypot(x - 40, z + 456) < 34;
@@ -111,7 +117,7 @@
   S.set = (line, w, q = 1) => { for (let s = 0; s <= line.length - 1; s += .6) { const n = Math.max(1, Math.round(w * 2 / 4.2)); for (let i = 0; i < n; i++) { const a = G.lineAt(line, s, (i + .5) / n * w * 2 - w), up = i % 2 ? 1 : -1; S.groom(a[0], a[1], a[2] * up, a[3] * up, w / n + .25, .8, 255 * q); } } };
   // Speichern: Läufe gleicher Felder. Wert = 5 Stufen (0 = verschneit) mal 16 Richtungen
   S.pack = () => { let o = '', v = -1, n = 0; const put = () => { while (n > 0) { const c = Math.min(n, 6399); o += String.fromCharCode(40 + v, 40 + (c / 80 | 0), 40 + c % 80); n -= c; } }; for (let m = 0; m < N; m++) { const w = MASK[m] ? 1 + (D[m * 4 + 3] >= 120 ? 0 : 1 + Math.min(3, D[m * 4] >> 6)) * 16 + (DIR[m] + 8 >> 4 & 15) : LT[m * 2] ? 81 + (D[m * 4 + 3] >= 120 ? 16 : 0) + (DIR[m] + 8 >> 4 & 15) : 0; if (w === v) n++; else { put(); v = w; n = 1; } } if (v) put(); return o; };
-  S.unpack = (s, fresh) => { let m = 0; for (let i = 0; i + 2 < s.length; i += 3) { const v = s.charCodeAt(i) - 40, c = (s.charCodeAt(i + 1) - 40) * 80 + s.charCodeAt(i + 2) - 40; if (v > 80) { const d = (v - 81 & 15) / 16 * 6.2832, dx = Math.sin(d), dz = Math.cos(d); for (let e = m; e < m + c && e < N; e++) { let b = 0; { const l = G.liftDefs.reduce((a, L) => { const vx = L.b[0] - L.a[0], vz = L.b[1] - L.a[1], n = Math.hypot(vx, vz), x = x0 + (e % W) * C - L.a[0], z = z0 + (e / W | 0) * C - L.a[1], s = (-x * vz + z * vx) / n; return Math.abs(s) < Math.abs(a) ? s : a; }, 9); b = G.clamp(l - 1.4, -1.2, 1.2); } LT[e * 2] = 255; LT[e * 2 + 1] = 127.5 + b * 90; DIR[e] = d / 6.2832 * 256; D[e * 4 + 3] = v > 96 ? Math.max(125, fresh * 235) : 0; } S.ltDirty = true; } else if (v > 0) { const q = (v - 1) >> 4, d = (v - 1 & 15) / 16 * 6.2832, dx = Math.sin(d), dz = Math.cos(d); for (let e = m; e < m + c && e < N; e++) { const x = x0 + (e % W) * C, z = z0 + (e / W | 0) * C, b = (((-x * dz + z * dx) % 5.1) + 5.1) % 5.1 - 2.55; MASK[e] = 3; DIR[e] = d / 6.2832 * 256; D[e * 4] = [40, 50, 110, 175, 250][q]; D[e * 4 + 1] = 127.5 + b * 42.333; D[e * 4 + 3] = q ? 0 : Math.max(125, fresh * 235); } } m += c; } S.all(); S.nav = true; };
+  S.unpack = (s, fresh) => { let m = 0; for (let i = 0; i + 2 < s.length; i += 3) { const v = s.charCodeAt(i) - 40, c = (s.charCodeAt(i + 1) - 40) * 80 + s.charCodeAt(i + 2) - 40; if (v > 80) { const d = (v - 81 & 15) / 16 * 6.2832, dx = Math.sin(d), dz = Math.cos(d); for (let e = m; e < m + c && e < N; e++) { let b = 0; { const l = G.liftDefs.reduce((a, L) => { const vx = L.b[0] - L.a[0], vz = L.b[1] - L.a[1], n = Math.hypot(vx, vz), t = 0, x = x0 + (e % W) * C - L.a[0], z = z0 + (e / W | 0) * C - L.a[1], s = (-x * vz + z * vx) / n; return Math.abs(s) < Math.abs(a) ? s : a; }, 9); b = G.clamp(l - 1.4, -1.2, 1.2); } LT[e * 2] = 255; LT[e * 2 + 1] = 127.5 + b * 90; DIR[e] = d / 6.2832 * 256; D[e * 4 + 3] = v > 96 ? Math.max(125, fresh * 235) : 0; } S.ltDirty = true; } else if (v > 0) { const q = (v - 1) >> 4, d = (v - 1 & 15) / 16 * 6.2832, dx = Math.sin(d), dz = Math.cos(d); for (let e = m; e < m + c && e < N; e++) { const x = x0 + (e % W) * C, z = z0 + (e / W | 0) * C, b = (((-x * dz + z * dx) % 5.1) + 5.1) % 5.1 - 2.55; MASK[e] = 3; DIR[e] = d / 6.2832 * 256; D[e * 4] = [40, 50, 110, 175, 250][q]; D[e * 4 + 1] = 127.5 + b * 42.333; D[e * 4 + 3] = q ? 0 : Math.max(125, fresh * 235); } } m += c; } S.all(); S.nav = true; };
   let t = 0;
   S.update = dt => { t += dt; if (S.ltDirty && (S.ltT = (S.ltT || 0) + dt) > .12) { S.ltT = 0; S.ltDirty = false; S.ltTex.needsUpdate = true; } if (!S.dirty || t < (G.low ? .1 : .04)) return; let c = 0; if (!full) for (let j = 0; j < H; j++) if (r1[j] >= 0) c++; S.tex.clearUpdateRanges(); if (!full && c < 260) for (let j = 0; j < H; j++) if (r1[j] >= 0) S.tex.addUpdateRange((j * W + r0[j]) * 4, (r1[j] - r0[j] + 1) * 4); r0.fill(W); r1.fill(-1); full = false; S.tex.needsUpdate = true; S.dirty = false; t = 0; };
 

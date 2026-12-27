@@ -1,6 +1,6 @@
 // Eigene Pistennamen und Farben, Namensschilder und Fangnetze. Welche Piste ein Weg ist, sagen die Pfosten an seinem Rand
 {
-  const PI = Math.PI, NEU = () => [{ n: 'Piste 1', c: 0 }, { n: 'Piste 2', c: 0 }, { n: 'Piste 3', c: 1 }], css = c => '#' + G.POLE[c].c.toString(16).padStart(6, '0'); G.poleCss = css;
+  const PI = Math.PI, NEU = () => [{ n: 'Piste 1', c: 0 }, { n: 'Piste 2', c: 0 }, { n: 'Piste 3', c: 1 }, { n: 'Piste 4', c: 1 }], css = c => '#' + G.POLE[c].c.toString(16).padStart(6, '0'); G.poleCss = css;
   G.namen = NEU(); G.pisteNr = 0;
   // Nummer der Piste für einen Weg: die meisten Pfosten und Schilder in der Nähe gewinnen
   const nummer = r => { const z = {}, nah = p => r.L.some((q, k) => k % 3 === 0 && Math.hypot(q[0] - p.x, q[1] - p.z) < 9); for (const p of G.tafeln.poles) if (p.n !== undefined && G.namen[p.n] && nah(p)) z[p.n] = (z[p.n] || 0) + 1; for (const s of G.tafeln.schilder) if (s.n >= 0 && nah(s)) z[s.n] = (z[s.n] || 0) + 8; let b = -1, m = 0; for (const k in z) if (z[k] > m) { m = z[k]; b = +k; } return b; };
