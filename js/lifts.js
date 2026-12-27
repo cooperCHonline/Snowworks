@@ -44,13 +44,13 @@
         if (!i) { end ? G.portalAlt(B, S, o, m.h, oben) : G.stuetzeAlt(B, S, o, m.h, k + this.i * 9); }
         else if (!end) { G.stuetze(B, S, K, m.h, o, c); for (const s of [-1, 1]) P_.sheaves(B, s * o, m.h, i === 1 ? 4 : 6, c); }
         else if (gross) G.saeulen(B, S, m.h, o, c, K); else G.stationOffen(B, S, m.h, o, c, oben, K);
-        if (!oben) G.einstieg(B, -(o + (i ? 0 : .55)), this.load + .3, i === 0 ? .9 : this.kind === 'gondel' ? 2.4 : this.cap * .62 + .5, K);
+        if (!oben && !gross) G.einstieg(B, -(o + (i ? 0 : .55)), this.load + .3, i === 0 ? .9 : this.kind === 'gondel' ? 2.4 : this.cap * .62 + .5, K);
         for (const b of [B, S]) b.pop();
         if (i && !end) { const q = G.nrSchild(String(k)), r = K === 'buegel' ? .70 : K === 'teller' ? .42 : K === 'gondel' ? .62 : .54; q.position.copy(m.p).addScaledVector(this.dir, -r); q.position.y = m.p.y + 2.55; q.rotation.y = this.yaw + Math.PI; this.group.add(q); }
       });
-      if (gross) for (const k of [0, N - 1]) { const m = this.masts[k], q = G.stationHaube(o, K === 'gondel' ? 0xb8241d : 0x1f5fa8, K, name); q.position.set(m.p.x, m.p.y + m.h, m.p.z); q.rotation.y = this.yaw + (k ? Math.PI : 0); this.group.add(q); }
+      if (gross) for (const k of [0, N - 1]) { const m = this.masts[k], q = G.stationHaube(o, K === 'gondel' ? 0xb8241d : 0x1f5fa8, K, name); q.position.set(m.p.x, m.p.y + m.h, m.p.z); q.rotation.y = this.yaw + (k ? Math.PI : 0); this.group.add(q); const h = G.stationGross(this, !!k); h.position.copy(m.p); h.rotation.y = q.rotation.y; this.group.add(h); }
       if (i) { // Kommandoraum unten und oben
-        const f = K === 'gondel' ? 0xb8241d : K === 'buegel' ? 0x2f6b52 : 0x27507e, x = o + (gross ? 5.2 : 4.6); for (const [e, s, a] of [[this.a, 1, 0], [this.b, 1, Math.PI]]) { const h = G.kommando(e === this.a ? name : 'Bergstation', f, e === this.a ? 4.2 : 3.2, e === this.a ? 3.0 : 2.6), p = e.clone().addScaledVector(this.side, s * x).addScaledVector(this.dir, e === this.a ? 1.2 : -1.2); h.position.set(p.x, G.height(p.x, p.z) - .05, p.z); h.rotation.y = this.yaw + Math.PI / 2 * (e === this.a ? 1 : 1); this.group.add(h); }
+        const f = K === 'gondel' ? 0xb8241d : K === 'buegel' ? 0x2f6b52 : 0x27507e, x0 = o + 4.6; for (const [e, s, a] of [[this.a, 1, 0], [this.b, 1, Math.PI]]) { const x = gross ? G.stationsMass(K, e === this.b).kx : x0, h = G.kommando(e === this.a ? name : 'Bergstation', f, e === this.a ? 4.2 : 3.2, e === this.a ? 3.0 : 2.6), p = e.clone().addScaledVector(this.side, s * x).addScaledVector(this.dir, e === this.a ? 1.2 : -1.2); h.position.set(p.x, G.height(p.x, p.z) - .05, p.z); h.rotation.y = this.yaw + Math.PI / 2 * (e === this.a ? 1 : 1); this.group.add(h); }
       }
       this.group.add(B.mesh(G.mat.anlage), S.mesh());
       // Umlenkscheiben
@@ -63,6 +63,7 @@
       this.pose();
     }
     slot(k) { // Warteposition k in der Schlange
+      if (this.kind === 'gondel') { const row = Math.floor(k / 4), c = k % 4, p = V().copy(this.loadPos).addScaledVector(this.dir, -(.8 + 1.5 * row)).addScaledVector(this.side, 2.1 + c * .9); if (row > 7) p.addScaledVector(this.side, (row - 7) * .9).addScaledVector(this.dir, (row - 7) * 1.5); p.y = G.surf(p.x, p.z); return p; } /* neben den Kabinen, nicht davor */
       const row = Math.floor(k / this.cap), c = k % this.cap, p = V().copy(this.loadPos).addScaledVector(this.dir, -(this.load - .6 + 1.5 * row) * (1)).addScaledVector(this.side, this.cap > 1 ? (c - .5) * 1.0 : 0); if (row > 5) p.addScaledVector(this.side, (row - 5) * .9).addScaledVector(this.dir, (row - 5) * 1.5); p.y = G.surf(p.x, p.z); return p;
     }
     barY(d, p) { // Höhe des Bügels über Boden
@@ -101,7 +102,7 @@
     // Anlage abbauen, bevor eine andere Art am selben Ort entsteht
     remove() { this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isMesh) o.geometry.dispose(); }); for (const s of this.seats) { for (const g of s) g.unload(this); s.length = 0; } if (this.rider) G.unwait(); }
     // Feste Teile: [quer, längs, halbe Breite, halbe Tiefe] vom Anfang oder Ende aus
-    fest() { const o = this.o, T = this.t, gross = this.cap > 2, F = []; if (T) { const w = o * .62 + .8; for (const [e, s] of [[this.a, 1], [this.b, -1]]) { const q = (x, z, a, b, nur = 1) => F.push([e.x + this.side.x * x * s + this.dir.x * z * s, e.z + this.side.z * x * s + this.dir.z * z * s, a, b, nur]); if (gross) for (const z of [-o * .9, o * .95]) q(0, z, .62, .55); else if (this.kind === 'sessel2') q(0, -.1, .80, .66); else for (const a of [-1, 1]) for (const z of [-1.35, .95]) q(a * w, z, .30, .30); } for (const [e, m, l, t] of [[this.a, 1.2, 4.2, 3.0], [this.b, -1.2, 3.2, 2.6]]) { const x = o + (gross ? 5.2 : 4.6); F.push([e.x + this.side.x * x + this.dir.x * m, e.z + this.side.z * x + this.dir.z * m, t / 2 + .1, l / 2 + .1, 0]); } } { const p = this.engine.position; F.push([p.x, p.z, T ? 1.0 : .55, T ? 1.0 : .5, 1]); } return F; }
+    fest() { const o = this.o, T = this.t, gross = this.cap > 2, F = []; if (T) { const w = o * .62 + .8; for (const [e, s] of [[this.a, 1], [this.b, -1]]) { const q = (x, z, a, b, nur = 1) => F.push([e.x + this.side.x * x * s + this.dir.x * z * s, e.z + this.side.z * x * s + this.dir.z * z * s, a, b, nur]); if (gross) { for (const z of [-o * .9, o * .95]) q(0, z, .62, .55); for (const [x, z, a, b, n] of G.stationsFest(this.kind, s < 0)) F.push([e.x + this.side.x * x + this.dir.x * z * s, e.z + this.side.z * x + this.dir.z * z * s, a, b, n]); } else if (this.kind === 'sessel2') q(0, -.1, .80, .66); else for (const a of [-1, 1]) for (const z of [-1.35, .95]) q(a * w, z, .30, .30); } for (const [e, m, l, t] of [[this.a, 1.2, 4.2, 3.0], [this.b, -1.2, 3.2, 2.6]]) { const x = gross ? G.stationsMass(this.kind, e === this.b).kx : o + 4.6; F.push([e.x + this.side.x * x + this.dir.x * m, e.z + this.side.z * x + this.dir.z * m, t / 2 + .1, l / 2 + .1, 0]); } } { const p = this.engine.position; F.push([p.x, p.z, T ? 1.0 : .55, T ? 1.0 : .5, 1]); } return F; }
     hart() { G.colliders = G.colliders.filter(b => b.lift !== this.i); for (const [x, z, a, b, nur] of this.fest()) { G.addBox(x, z, a, b, this.yaw); Object.assign(G.colliders.at(-1), { lift: this.i, nur }); } }
     show() { if (!this.owned || !this.hart_) { this.hart_ = 1; this.hart(); } this.owned = true; this.group.visible = true; this.pose(); }
   };
