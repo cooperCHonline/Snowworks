@@ -67,7 +67,7 @@
   };
   G.meinung = {};
   G.spawnGroup = extra => { // Familie oder Einzelgast
-    const st = G.stage, k = Math.random(), ad = k < .35 ? 1 : 2, ch = k < .3 ? 0 : k < .6 ? 1 : (Math.random() * 3 | 0), skill = G.clamp((ch ? .25 : .5) + (Math.random() - .5) * .7 + st * .08, 0, 1);
+    const st = G.stage, k = Math.random(), ad = k < .35 ? 1 : 2, ch = (k < .3 ? 0 : k < .6 ? 1 : (Math.random() * 3 | 0)) + (G.up.teppich && Math.random() < .3 ? 1 : 0), skill = G.clamp((ch ? .25 : .5) + (Math.random() - .5) * .7 + st * .08, 0, 1);
     const g = { name: G.pick(names), ad, ch, n: ad + ch, skill, mood: 4.25, wait: 0, left: 0, m: [] }; if (extra) Object.assign(g, extra, { n: extra.ad + extra.ch }); { const p = (1 - (G.preis ?? 1)) * .9; g.mood += p; g.warum = { preis: p }; const m = G.meinung.preis ||= [0, 0]; m[0] += p; m[1]++; } for (let i = 0; i < g.n; i++) g.m.push(new G.Guest(g, i === 0, i >= ad)); G.guests.push(...g.m); return g;
   };
   G.updateGuests = dt => { for (const P of G.pistes) P.n = 0; G.stauN = 0; for (const g of G.guests) { if (g.state === 'ride') G.pistes[g.lift.i].n++; else if (g.P && (g.state === 'toPiste' || g.state === 'ski' || g.state === 'fall')) g.P.n++; else if (g.state === 'stau') G.stauN++; } for (const P of G.pistes) P.sk = []; for (const g of G.guests) if (g.state === 'ski' || g.state === 'fall') g.P?.sk.push(g); for (const g of G.guests) g.update(dt); if (G.guests.some(g => g.gone)) G.guests = G.guests.filter(g => !g.gone); };

@@ -64,7 +64,7 @@ G.audio = (() => {
   A.done = () => { [0, 1, 2].forEach(i => spiel(B.glocke?.[i], .13, 1, { at: i * .11, h: .25 })); }; A.bell = (n = 1) => { for (let i = 0; i < n; i++) spiel(B.kirche, .20, 1, { at: i * 1.9, h: .6 }); }; A.cow = () => spiel(B.kuh, .12, rr(.95, 1.05), { h: .5 });
   A.kueche = () => spiel(B.kocht, .30, 1, { h: .04 }); A.blatt = () => spiel(B.papier, .30, rr(.9, 1.1), { h: .02 }); A.tuer = () => spiel(B.tuer, .40, rr(.9, 1.1), { h: .08 });
   A.crash = (v = 1) => { spiel(B.stahl, .6 * v, .55, { h: .2 }); spiel(B.klack, 1.0 * v, .6, { h: .15 }); };
-  A.klaenge = B; let kind = null, drehz = .2, tv = 6, tk = 0, tf = 0, tr = 0, ta = 1, puls = 0; A.engine = k => { if (k && k !== kind) { spiel(B.klack, .5, .8); drehz = .05; } kind = k; };
+  A.klaenge = B; let kind = null, drehz = .2, tv = 6, tk = 0, tf = 0, tr = 0, ta = 1, puls = 0; A.engine = k => { if (k === 'raupe') k = 'toeff'; if (k && k !== kind) { spiel(B.klack, .5, .8); drehz = .05; } kind = k; };
   A.move = (P, dt) => {
     if (!c || !A.bereit || !dt) return; const t = c.currentTime, W = G.weather, sp = Math.abs(P.v || 0), ski = P.mode === 'ski', drin = !!G.stubeS?.drin, dm = drin ? .12 : 1, n = G.U.uNight.value, p = P.pos;
     // Wind in Böen, auf Ski Fahrtwind
