@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 4.5 – 27.12.2026
+
+- Schneefräse: schneidet saubere Schneisen mit senkrechten Wänden, neuer Schneestrahl
+- Verwehungen statt Schneehaufen: ganze Schneeflächen quer über den Wegen
+- Rettungsschlitten ist ein Anhänger: mit T wählen, Platz neben der Garage
+- Bei einem Unfall halten Leute an, stehen darum herum und winken
+- Karriere: am Morgen stehen alle Fahrzeuge und Anhänger wieder in der Garage
+
 ## 4.4 – 27.12.2026
 
 - Gondelbahn und Vierersessel: grosse Stationshallen mit Glas und Holz, unten und oben
