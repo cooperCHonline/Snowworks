@@ -11,12 +11,12 @@
 
   // ---------- Fenster und Knopf
   const css = document.createElement('style');
-  css.textContent = `#konto{font-size:19px!important;opacity:.95}#kontoF{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:14px;background:#0c1522b3}
+  css.textContent = `#title #konto{position:absolute;right:clamp(14px,3vw,36px);top:clamp(14px,3vw,32px);pointer-events:auto;font-size:22px;line-height:1.1;text-transform:none;padding:11px 20px;border:2px solid #ffc933;border-radius:4px;background:#ffc933;color:#0c1522;max-width:70vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}#title #konto:hover,#title #konto:focus-visible{background:#ffdb70;color:#0c1522;padding:11px 20px}#title #konto.an{background:#0c1522d1;color:#fff}#title #konto[hidden]{display:none}@media (max-width:760px){#title #konto{font-size:18px;padding:9px 14px}}#kontoF{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:14px;background:#0c1522b3}
 #kontoF>div{width:min(440px,100%);max-height:100%;overflow:auto;display:grid;gap:12px;padding:22px 24px;background:#101c2c;color:#eef3f8;border-top:3px solid #ffc933;border-radius:6px;touch-action:pan-y}
 #kontoF h2{font-size:30px;text-transform:uppercase}#kontoF p{margin:0}#kontoF a{color:#ffc933}#kontoF button{background:#ffffff1c;color:#eef3f8;border:1px solid #ffffff40;border-radius:3px}#kontoF form{display:grid;gap:12px}#kontoF label{display:grid;gap:4px;font-weight:600}#kontoF input{width:100%;font:500 18px Barlow,Arial,sans-serif;padding:10px 12px;border:1px solid #ffffff66;border-radius:3px;background:#0c1522;color:#fff;-webkit-user-select:text;user-select:text}#kontoF input:focus-visible{outline:3px solid #ffc933;outline-offset:1px}#kontoF small{font-size:14px;font-weight:400;color:#c8d5e3}#kontoF .fehler{color:#ffb39f;font-weight:600}#kontoF .fehler:empty{display:none}#kontoF button:disabled{opacity:.5}#kontoF button.main{background:#ffc933;border-color:#ffc933;color:#0c1522}`;
   document.head.append(css);
   const nav = document.querySelector('#title nav'), knopf = document.createElement('button');
-  knopf.id = 'konto'; knopf.hidden = true; nav?.append(knopf);
+  knopf.id = 'konto'; knopf.hidden = true; document.getElementById('title')?.append(knopf);
   // knoepfe: [[Text, Wert, Klasse], ...]; gibt den gewählten Wert zurück
   const frage = (titel, text, knoepfe) => new Promise(ok => {
     document.getElementById('kontoF')?.remove();
@@ -28,7 +28,7 @@
     f.append(d); document.body.append(f); d.querySelector('button').focus();
   });
   const name = () => { return user?.user_metadata?.name || user?.email?.split('@')[0] || 'Spieler'; };
-  const zeig = () => { knopf.textContent = user ? `Konto: ${name()}` : 'Anmelden'; knopf.hidden = false; };
+  const zeig = () => { knopf.textContent = user ? `Konto: ${name()}` : 'Anmelden / Registrieren'; knopf.classList.toggle('an', !!user); knopf.hidden = false; };
   const kurz = o => o ? `Tag ${o.day}, ${G.chf ? G.chf(o.cash) : o.cash}` : 'leer';
   const titelNeu = () => { if (G.ready && G.title !== false) G.ui.start(G.loadSave()); };
 
