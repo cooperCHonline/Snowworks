@@ -48,6 +48,7 @@
 
   // ---------- Gesetzte Pfosten und Tafeln
   const PN = 600; let grp, dep;
+  G.depotOrte = () => (dep || []).filter(h => h.visible).map(h => h.position);
   const T = G.tafeln = { MAX: PN, poles: [], signs: [], schilder: [], netze: [], weg: [],
     init(scene) { G.signal.init(scene); grp = new THREE.Group(); scene.add(grp);
       // Abstellplätze im Unterstand neben der Garage, Deichsel nach vorne
