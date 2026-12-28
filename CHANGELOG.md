@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.1 – 28.12.2026
+
+- Funpark: eigener Anhänger mit Inventar und 18 kompakten Modulen, von der kleinen Schanze bis Tunnel, Halfpipe und Eingangstor
+- Module rasten nebeneinander ein, Gäste fahren sie an, die High-Five-Hand klatscht ab
+- Hinweis im Spiel, wenn eine neue Version online ist
+
 ## 5.0 – 27.12.2026
 
 - Neue Karte im Menü: Pistenpanorama vom echten Berg mit farbigen Pisten, Nummern, Liftnamen und Orten
