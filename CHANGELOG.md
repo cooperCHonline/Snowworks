@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.3 – 28.12.2026
+
+- Baumenü und Kartenmenü jetzt auch auf iPhone und Tablet im gleichen Stil, hochkant und quer eigens angeordnet
+- Eigener Knopf Bauen oben rechts im Spiel
+- Karte auf dem Handy mit Vollansicht und Legende
+- Seillift im Baumenü mit neuem Bild
+
 ## 5.2 – 28.12.2026
 
 - Alle Objekte sind fest: Fahrzeuge, Anhänger, Häuser, Liftmasten, Netze, Zäune und Skiständer. Nur durch die Pistenpfosten kommst du hindurch
