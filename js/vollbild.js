@@ -16,6 +16,6 @@
   // Handy hochkant: Spiel hält an und bittet ums Drehen
   if (handy) {
     const o = d.createElement('div'), hoch = matchMedia('(orientation: portrait)'); let egal = false; o.id = 'drehen'; o.hidden = true; o.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="38" y="14" width="44" height="92" rx="9" fill="#fff" stroke="#2e3136" stroke-width="5"/><rect x="45" y="25" width="30" height="66" rx="2" fill="#cfe6f8"/><path d="M45 78l10-14 7 8 6-7 7 13v13H45z" fill="#fff" stroke="#9aa1a9" stroke-width="1.500"/><circle cx="60" cy="98.500" r="3" fill="#2e3136"/></g></svg><b>Dreh dein Handy quer</b><p>So hast du mehr Platz. Dreht das Bild nicht mit, schalte die Ausrichtungssperre aus.</p><button>Trotzdem hochkant spielen</button>'; b.append(o);
-    const pruefe = () => { const z = hoch.matches && !egal && G.title === false; if (o.hidden === !z) return; o.hidden = !z; G.stop = z; if (!z) dispatchEvent(new Event('resize')); }; o.querySelector('button').onclick = () => { egal = true; pruefe(); }; hoch.addEventListener?.('change', pruefe); setInterval(pruefe, 500);
+    const pruefe = () => { const z = hoch.matches && !egal && G.title === false && !b.matches('.bergan,.bau'); /* Karten- und Baumenü gehen auch hochkant */ if (o.hidden === !z) return; o.hidden = !z; G.stop = z; if (!z) dispatchEvent(new Event('resize')); }; o.querySelector('button').onclick = () => { egal = true; pruefe(); }; hoch.addEventListener?.('change', pruefe); setInterval(pruefe, 500);
   }
 }
