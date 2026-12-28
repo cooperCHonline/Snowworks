@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.2 – 28.12.2026
+
+- Alle Objekte sind fest: Fahrzeuge, Anhänger, Häuser, Liftmasten, Netze, Zäune und Skiständer. Nur durch die Pistenpfosten kommst du hindurch
+- Der Pflug vorne am Pistenfahrzeug stösst jetzt auch an
+- Seillift neu aufgebaut: ein Pfosten in der Mitte, Station links, rechts vom Seil ist die Spur ganz frei
+
 ## 5.1 – 28.12.2026
 
 - Funpark: eigener Anhänger mit Inventar und 18 kompakten Modulen, von der kleinen Schanze bis Tunnel, Halfpipe und Eingangstor
