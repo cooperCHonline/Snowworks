@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.4 – 29.12.2026
+
+- Neuer Gipfel: Der Berg ist 150 m höher, steil und oben schmal, mit Felsgraten auf beiden Seiten und dem Gipfelkreuz zuoberst
+- Die Gondel fährt jetzt fast 600 m weit bis ganz hinauf, Gipfelbeiz und Kiosk sind mit umgezogen
+- Neue steile Pisten oben. Wer die Gondel schon hat, bekommt das neue Stück Piste gespurt
+
 ## 8.3 – 29.12.2026
 
 - Handy: Das Fenster zum Anmelden und Registrieren passt jetzt ganz ins Bild, ohne Scrollen. Quer stehen E-Mail und Passwort nebeneinander, darunter die Knöpfe
