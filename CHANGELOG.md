@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.8 – 29.12.2026
+
+- Blinklicht der Schneetöffs viel heller, am Tag und in der Nacht. Der orange Schein spiegelt sich im Schnee rund um den Töff
+
 ## 7.7 – 29.12.2026
 
 - Alle Schneetöffs haben hinten ein kleines oranges Blinklicht an einer dünnen Stange. Es blinkt dezent, solange du fährst, und geht im Stand aus

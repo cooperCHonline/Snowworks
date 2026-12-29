@@ -13,18 +13,22 @@
 
   // --- gemeinsame Werte für alle Materialien (Nebel, Sonne, Zeit)
   const U = G.U = { uApern: { value: 0 },
-    uSunDir: { value: null }, uFogSun: { value: null }, uTime: { value: 0 }, uNight: { value: 0 }, uFogH: { value: 0 },
+    uSunDir: { value: null }, uFogSun: { value: null }, uTime: { value: 0 }, uNight: { value: 0 }, uFogH: { value: 0 }, uBlink: { value: null }, // Blinklicht: Ort und Stärke
     uZen: { value: null }, uHor: { value: null }, uCloud: { value: 0 }, uSunVis: { value: 1 }, uSunCol: { value: null }, uPanoW: { value: null }, uPanoK: { value: null }
   };
 
   G.initMaterials = () => {
-    U.uSunDir.value = new THREE.Vector3(0, 1, 0); U.uFogSun.value = new THREE.Color(); U.uZen.value = new THREE.Color(); U.uHor.value = new THREE.Color(); U.uSunCol.value = new THREE.Color(); U.uPanoW.value = new THREE.Vector3(1, 0, 0); U.uPanoK.value = new THREE.Vector3(0, 0, 0);
+    U.uSunDir.value = new THREE.Vector3(0, 1, 0); U.uBlink.value = new THREE.Vector4(0, 0, 0, 0); U.uFogSun.value = new THREE.Color(); U.uZen.value = new THREE.Color(); U.uHor.value = new THREE.Color(); U.uSunCol.value = new THREE.Color(); U.uPanoW.value = new THREE.Vector3(1, 0, 0); U.uPanoK.value = new THREE.Vector3(0, 0, 0);
     { const e = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); e.needsUpdate = true; for (const k of ['holz', 'asphalt']) { G[k] = { value: e }; G[k + 'K'] = { value: 0 }; } }
     const C = THREE.ShaderChunk;
     C.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
     C.fog_vertex = '#ifdef USE_FOG\nvFogW = mvPosition.xyz * mat3(viewMatrix);\n#endif';
-    C.fog_pars_fragment = '#ifdef USE_FOG\nvarying vec3 vFogW; uniform vec3 fogColor; uniform float fogDensity; uniform vec3 uSunDir; uniform vec3 uFogSun; uniform float uFogH;\n#endif';
+    C.fog_pars_fragment = '#ifdef USE_FOG\nvarying vec3 vFogW; uniform vec3 fogColor; uniform float fogDensity; uniform vec3 uSunDir; uniform vec3 uFogSun; uniform float uFogH; uniform vec4 uBlink;\n#endif';
     C.fog_fragment = `#ifdef USE_FOG
+      if (uBlink.w > .01) {                                             // oranger Widerschein des Blinklichts
+        float bD = length(cameraPosition + vFogW - uBlink.xyz), bK = min(uBlink.w, 1.) * smoothstep(6.2, 1.3, bD) * mix(.30, .66, smoothstep(.9, 1.7, bD)), bH = dot(gl_FragColor.rgb, vec3(.3, .6, .1));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1., .47, .07) * (.02 + min(bH, 1.) * 1.15 * max(uBlink.w, 1.)), bK);
+      }
       float fD = length(vFogW); vec3 fV = vFogW / max(fD, .001);
       float fY = cameraPosition.y + vFogW.y * .5;                       // Dunst liegt im Tal dichter
       float fA = 1. - exp(-fD * fogDensity * (1. + uFogH * exp(-(fY + 80.) * .012)));
@@ -32,7 +36,7 @@
       gl_FragColor.rgb = mix(gl_FragColor.rgb, fC, fA);
     #endif`;
     const share = (m, extra) => { if (G.mini) m.forceSinglePass = true;
-      m.onBeforeCompile = s => { s.uniforms.uSunDir = U.uSunDir; s.uniforms.uFogSun = U.uFogSun; s.uniforms.uFogH = U.uFogH; if (extra) extra(s); if (m.glanz) s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight += irradiance * RECIPROCAL_PI * (.030 + .20 * pow(1. - abs(dot(normal, normalize(vViewPosition))), 4.));\n#include <opaque_fragment>'); }; // Mini: ein Hauch Himmel auf Lack und Metall
+      m.onBeforeCompile = s => { s.uniforms.uSunDir = U.uSunDir; s.uniforms.uFogSun = U.uFogSun; s.uniforms.uFogH = U.uFogH; s.uniforms.uBlink = U.uBlink; if (extra) extra(s); if (m.glanz) s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight += irradiance * RECIPROCAL_PI * (.030 + .20 * pow(1. - abs(dot(normal, normalize(vViewPosition))), 4.));\n#include <opaque_fragment>'); }; // Mini: ein Hauch Himmel auf Lack und Metall
       m.customProgramCacheKey = !G.mini ? () => m.uuid : !extra ? () => m.glanz ? 'gleichG' : 'gleich' : () => G.miniKey(m, extra) + (m.glanz ? 'G' : ''); return m;
     };
     G.share = share;
