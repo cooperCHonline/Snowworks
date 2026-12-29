@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.5 – 29.12.2026
+
+- Veranda deiner Hütte: richtiges Geländer mit Sprossen rundum, offen nur vor der Tür
+- Veranda: Randbrett und Tritt am Eingang, kein Spalt mehr unter der Hüttenwand
+
 ## 7.4 – 29.12.2026
 
 - Inventar: Die Farben sind wieder farbig statt weiss, auf PC und Handy, auch im Funpark
