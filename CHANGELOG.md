@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.4 – 29.12.2026
+
+- Weiterspielen und Freispiel: kurzer Flug vom Berg zu dir, knapp drei Sekunden. Er beginnt meist beim neusten Lift, zeigt dich kurz von hinten und geht dann in deine Augen. Antippen oder eine Taste überspringt ihn
+- Der Flug endet genau dort, wo du aufgehört hast: zu Fuss, auf Ski, im Fahrzeug oder im Haus
+- Meldungen und die Arbeitswahl im Freispiel kommen erst nach dem Flug
+
 ## 6.3 – 29.12.2026
 
 - Kleines Dorf hinter dem Parkplatz: Gasse mit zehn Häusern und Ställen, Kirche mit Turmuhr, Laternen und Bäumen
