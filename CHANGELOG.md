@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.1 – 29.12.2026
+
+- Neue Karriere: Vorspann von zehn Sekunden, Flug auf den Berg zu, dem Lift entlang und hinunter zu dir. Antippen überspringt ihn
+- Knopf Bauen: Hammer statt Haus
+
 ## 6.0 – 29.12.2026
 
 - Schlafen: Sonnenuntergang im Zeitraffer, dunkle Nacht mit Tausenden Sternen, Milchstrasse und Mond, am Morgen verschwinden die Sterne und die Sonne geht auf
