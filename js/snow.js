@@ -1,6 +1,6 @@
 // Schneezustand: eine Karte mit 0,5 m Auflösung. R = Pistenqualität, G = Querabstand zur Spurmitte (für die Rillen), B = aufgeschobener Schnee für Schanzen, A = Höhe des lockeren Schnees (255 = unberührter Tiefschnee, 0 = präpariert)
 {
-  const W = 640, H = 1152, C = .5, x0 = -130, z0 = -486, N = W * H;
+  const W = 640, H = 1472, C = .5, x0 = -130, z0 = -646, N = W * H;
   const D = new Uint8Array(N * 4), MASK = new Uint8Array(N), DIR = new Uint8Array(N), PAD = new Uint8Array(N), LT = new Uint8Array(N * 2); // LT: Liftspur (vorhanden, Querabstand), MASK: hier wurde präpariert (Nächte bis es verfällt), DIR: Fahrtrichtung, PAD: festgetretene Plätze
   const S = G.snow = { x0, z0, w: W * C, h: H * C, W, H, C, tex: null, data: D, mask: MASK, pad: PAD, dirty: false, nav: true };
   const DEEP = S.deep = 1, PARK = S.parkH = 3.2; // Tiefschnee und höchste Schanze in Metern
@@ -10,11 +10,11 @@
     { name: 'Talhang', color: 'blau', w: 7, pts: [[-62, -164], [-78, -148], [-88, -112], [-86, -66], [-82, -26], [-80, 2]], mehr: [[[-56, -160], [-42, -138], [-38, -96], [-45, -50], [-52, -18], [-52, 2]]] },
     { name: 'Oberhang', color: 'blau', w: 7, pts: [[-46, -378], [-68, -360], [-76, -304], [-70, -236], [-58, -190], [-40, -163]], mehr: [[[-41, -378], [-20, -350], [-12, -292], [-12, -224], [-20, -180], [-30, -160]]] },
     { name: 'Mitte', color: 'rot', w: 8, pts: [[27, -300], [45, -270], [46, -200], [34, -128], [14, -66], [4, -24], [2, 2]], mehr: [[[20, -301], [0, -272], [-8, -205], [-14, -138], [-26, -76], [-38, -26], [-42, 2]]] },
-    { name: 'Gipfel', color: 'rot', w: 9, pts: [[42, -446], [84, -424], [120, -376], [130, -318], [122, -262], [126, -200], [118, -130], [108, -70], [103, -24], [101, 2]], mehr: [[[40, -447], [64, -408], [86, -350], [90, -290], [88, -222], [82, -150], [68, -82], [60, -32], [60, 2]]] }
+    { name: 'Gipfel', color: 'rot', w: 9, pts: [[46, -590], [66, -562], [78, -520], [76, -470], [84, -424], [120, -376], [130, -318], [122, -262], [126, -200], [118, -130], [108, -70], [103, -24], [101, 2]], mehr: [[[31, -592], [14, -566], [8, -522], [14, -470], [34, -420], [68, -372], [86, -330], [90, -290], [88, -222], [82, -150], [68, -82], [60, -32], [60, 2]]] }
   ];
   // Reihenfolge = Bauabfolge: Schlepplift, seine Verlängerung oben, Sesselbahn daneben, Gondel ganz rechts
   G.liftDefs = [
-    { name: 'Schlepplift', a: [-66, -8], b: [-60, -158] }, { name: 'Schlepplift oben', a: [-34, -160], b: [-44, -372], mitte: true }, { name: 'Sesselbahn', a: [-24, -8], b: [24, -296] }, { name: 'Gondelbahn', a: [84, -6], b: [32, -446] }
+    { name: 'Schlepplift', a: [-66, -8], b: [-60, -158] }, { name: 'Schlepplift oben', a: [-34, -160], b: [-44, -372], mitte: true }, { name: 'Sesselbahn', a: [-24, -8], b: [24, -296] }, { name: 'Gondelbahn', a: [84, -6], b: [36, -590] }
   ];
   // Mittelstation: flacher Boden zwischen dem Ausstieg vom unteren und dem Einstieg vom oberen Schlepplift
   G.MITTE = [[-60, -162], [-34, -154]];
@@ -30,7 +30,7 @@
     });
     { const [a, b] = G.MITTE; stamp((x, z) => 7 - segD(x, z, a, b), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 26, 2); }
     stamp((x, z) => 5 - Math.abs(x - 22.5), 22.5, 84, 9, 5);
-    stamp((x, z) => 7 - Math.hypot(x - 39, z + 459), 39, -459, 9, 4); stamp((x, z) => 13 - Math.hypot(x - 60, z + 463), 60, -463, 15, 4); stamp((x, z) => 2.6 - segD(x, z, [36, -449], [57, -459]), 46, -454, 16, 4); stamp((x, z) => 2.2 - segD(x, z, [30, -450], [22, -455]), 26, -452, 9, 4);
+    stamp((x, z) => 7 - Math.hypot(x - 43, z + 603), 43, -603, 9, 4); stamp((x, z) => 13 - Math.hypot(x - 64, z + 607), 64, -607, 15, 4); stamp((x, z) => 2.6 - segD(x, z, [40, -593], [61, -603]), 50, -598, 16, 4); stamp((x, z) => 2.2 - segD(x, z, [34, -594], [26, -599]), 30, -596, 9, 4);
   };
   const smooth = pts => { // Catmull-Rom, gleichmässige Schritte von 1 m
     const o = []; const p = i => pts[G.clamp(i, 0, pts.length - 1)];
@@ -128,7 +128,8 @@
   S.set = (line, w, q = 1) => { for (let s = 0; s <= line.length - 1; s += .6) { const n = Math.max(1, Math.round(w * 2 / 4.2)); for (let i = 0; i < n; i++) { const a = G.lineAt(line, s, (i + .5) / n * w * 2 - w), up = i % 2 ? 1 : -1; S.groom(a[0], a[1], a[2] * up, a[3] * up, w / n + .25, .8, 255 * q); } } };
   // Speichern: Läufe gleicher Felder. Wert = 5 Stufen (0 = verschneit) mal 16 Richtungen
   S.pack = () => { let o = '', v = -1, n = 0; const put = () => { while (n > 0) { const c = Math.min(n, 6399); o += String.fromCharCode(40 + v, 40 + (c / 80 | 0), 40 + c % 80); n -= c; } }; for (let m = 0; m < N; m++) { const w = MASK[m] ? 1 + (D[m * 4 + 3] >= 120 ? 0 : 1 + Math.min(3, D[m * 4] >> 6)) * 16 + (DIR[m] + 8 >> 4 & 15) : LT[m * 2] ? 81 + (D[m * 4 + 3] >= 120 ? 16 : 0) + (DIR[m] + 8 >> 4 & 15) : 0; if (w === v) n++; else { put(); v = w; n = 1; } } if (v) put(); return o; };
-  S.unpack = (s, fresh) => { let m = 0; for (let i = 0; i + 2 < s.length; i += 3) { const v = s.charCodeAt(i) - 40, c = (s.charCodeAt(i + 1) - 40) * 80 + s.charCodeAt(i + 2) - 40; if (v > 80) { const d = (v - 81 & 15) / 16 * 6.2832, dx = Math.sin(d), dz = Math.cos(d); for (let e = m; e < m + c && e < N; e++) { let b = 0; { const l = G.liftDefs.reduce((a, L) => { const vx = L.b[0] - L.a[0], vz = L.b[1] - L.a[1], n = Math.hypot(vx, vz), t = 0, x = x0 + (e % W) * C - L.a[0], z = z0 + (e / W | 0) * C - L.a[1], s = (-x * vz + z * vx) / n; return Math.abs(s) < Math.abs(a) ? s : a; }, 9); b = G.clamp(l - 1.4, -1.2, 1.2); } LT[e * 2] = 255; LT[e * 2 + 1] = 127.5 + b * 90; DIR[e] = d / 6.2832 * 256; D[e * 4 + 3] = v > 96 ? Math.max(125, fresh * 235) : 0; } S.ltDirty = true; } else if (v > 0) { const q = (v - 1) >> 4, d = (v - 1 & 15) / 16 * 6.2832, dx = Math.sin(d), dz = Math.cos(d); for (let e = m; e < m + c && e < N; e++) { const x = x0 + (e % W) * C, z = z0 + (e / W | 0) * C, b = (((-x * dz + z * dx) % 5.1) + 5.1) % 5.1 - 2.55; MASK[e] = 3; DIR[e] = d / 6.2832 * 256; D[e * 4] = [40, 50, 110, 175, 250][q]; D[e * 4 + 1] = 127.5 + b * 42.333; D[e * 4 + 3] = q ? 0 : Math.max(125, fresh * 235); } } m += c; } S.all(); S.nav = true; };
+  S.NORD = 320 * W; // so viele Felder kamen mit dem hohen Gipfel im Norden dazu. Ältere Stände beginnen erst danach
+  S.unpack = (s, fresh, alt) => { let m = alt ? S.NORD : 0; for (let i = 0; i + 2 < s.length; i += 3) { const v = s.charCodeAt(i) - 40, c = (s.charCodeAt(i + 1) - 40) * 80 + s.charCodeAt(i + 2) - 40; if (v > 80) { const d = (v - 81 & 15) / 16 * 6.2832, dx = Math.sin(d), dz = Math.cos(d); for (let e = m; e < m + c && e < N; e++) { let b = 0; { const l = G.liftDefs.reduce((a, L) => { const vx = L.b[0] - L.a[0], vz = L.b[1] - L.a[1], n = Math.hypot(vx, vz), t = 0, x = x0 + (e % W) * C - L.a[0], z = z0 + (e / W | 0) * C - L.a[1], s = (-x * vz + z * vx) / n; return Math.abs(s) < Math.abs(a) ? s : a; }, 9); b = G.clamp(l - 1.4, -1.2, 1.2); } LT[e * 2] = 255; LT[e * 2 + 1] = 127.5 + b * 90; DIR[e] = d / 6.2832 * 256; D[e * 4 + 3] = v > 96 ? Math.max(125, fresh * 235) : 0; } S.ltDirty = true; } else if (v > 0) { const q = (v - 1) >> 4, d = (v - 1 & 15) / 16 * 6.2832, dx = Math.sin(d), dz = Math.cos(d); for (let e = m; e < m + c && e < N; e++) { const x = x0 + (e % W) * C, z = z0 + (e / W | 0) * C, b = (((-x * dz + z * dx) % 5.1) + 5.1) % 5.1 - 2.55; MASK[e] = 3; DIR[e] = d / 6.2832 * 256; D[e * 4] = [40, 50, 110, 175, 250][q]; D[e * 4 + 1] = 127.5 + b * 42.333; D[e * 4 + 3] = q ? 0 : Math.max(125, fresh * 235); } } m += c; } S.all(); S.nav = true; };
   let t = 0;
   S.update = dt => { t += dt; if (S.ltDirty && (S.ltT = (S.ltT || 0) + dt) > .12) { S.ltT = 0; S.ltDirty = false; S.ltTex.needsUpdate = true; } if (!S.dirty || t < (S.eilt ? 0 : G.low ? .1 : .04)) return; S.eilt = false; let c = 0; if (!full) for (let j = 0; j < H; j++) if (r1[j] >= 0) c++; S.tex.clearUpdateRanges(); if (!full && c < 260) for (let j = 0; j < H; j++) if (r1[j] >= 0) S.tex.addUpdateRange((j * W + r0[j]) * 4, (r1[j] - r0[j] + 1) * 4); r0.fill(W); r1.fill(-1); full = false; S.tex.needsUpdate = true; S.dirty = false; t = 0; };
 

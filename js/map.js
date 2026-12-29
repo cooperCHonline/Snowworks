@@ -1,7 +1,7 @@
 // Kleine Karte unten links: Berg, präparierte Pisten, Lifte, Gäste und wo man steht. Norden (bergauf) ist oben
 {
   const S = G.snow; let el, x, base, over, ox, view, W = 0, H = 0, big = false, t = 9, ot = 9, key = '';
-  const VIEW = [[-150, 60, -196, 92], [-190, 110, -412, 100], [-205, 170, -412, 100], [-236, 296, -500, 104]]; // Ausschnitt je Ausbaustufe: x0, x1, z0, z1
+  const VIEW = [[-150, 60, -196, 92], [-190, 110, -412, 100], [-205, 170, -412, 100], [-300, 360, -650, 104]]; // Ausschnitt je Ausbaustufe: x0, x1, z0, z1
   const mx = v => (v - view[0]) / (view[1] - view[0]) * W, my = v => (v - view[2]) / (view[3] - view[2]) * H;
   const bake = () => { // Gelände mit Schatten, Höhenlinien und Wald
     const c = base.getContext('2d'), I = c.createImageData(W, H), n = new THREE.Vector3(), e = (view[1] - view[0]) / W; let row = [];

@@ -1,13 +1,14 @@
 // Landschaft: Gelände, Himmel, Tageslicht, Wetter, Wald, Dorf
 {
-  const CX = 0, CZ = -240, NEAR = 400;
+  const CX = 0, CZ = -240, NEAR = 400, NZ = 601, ZN = -1040, ZS = 160; // feines Gelände: 401 x 601 Punkte zu 2 m, x ±400, z von ZN bis ZS. Der Teil nördlich von -640 gehört zum hohen Gipfel
   let far, near;
   const bil = (a, n, cell, x, z) => {
     const u = G.clamp((x - CX) / cell + (n - 1) / 2, 0, n - 1.001), w = G.clamp((z - CZ) / cell + (n - 1) / 2, 0, n - 1.001);
     const i = u | 0, j = w | 0, f = u - i, g = w - j, k = j * n + i;
     return (a[k] * (1 - f) + a[k + 1] * f) * (1 - g) + (a[k + n] * (1 - f) + a[k + n + 1] * f) * g;
   };
-  G.ground = (x, z) => Math.abs(x - CX) < NEAR && Math.abs(z - CZ) < NEAR ? bil(near, 401, 2, x, z) : bil(far, 641, 16, x, z);
+  const nah = (a, x, z) => { const u = G.clamp((x - CX) / 2 + 200, 0, 399.999), w = G.clamp((z - ZN) / 2, 0, NZ - 1.001), i = u | 0, j = w | 0, f = u - i, g = w - j, k = j * 401 + i; return (a[k] * (1 - f) + a[k + 1] * f) * (1 - g) + (a[k + 401] * (1 - f) + a[k + 402] * f) * g; };
+  G.ground = (x, z) => Math.abs(x - CX) < NEAR && z > ZN && z < ZS ? nah(near, x, z) : bil(far, 641, 16, x, z);
   G.height = (x, z) => G.snow.park ? G.park.hoch(x, z, G.ground(x, z)) : G.ground(x, z); // mit Schanzen
   G.normal = (x, z, out, e = 1.2) => out.set(G.height(x - e, z) - G.height(x + e, z), 2 * e, G.height(x, z - e) - G.height(x, z + e)).normalize();
 
@@ -68,8 +69,8 @@
   const terrain = scene => {
     const nt = G.noiseTex = noiseTex(), st = G.snow;
     // Höhen und Neigung für die Grafikkarte
-    const hd = new Float32Array(401 * 401 * 4), hv = new THREE.Vector3(); for (let j = 0, k = 0; j < 401; j++) for (let i = 0; i < 401; i++, k++) { G.normal((i - 200) * 2 + CX, (j - 200) * 2 + CZ, hv, 2); hd[k * 4] = near[k]; hd[k * 4 + 1] = hv.x; hd[k * 4 + 2] = hv.y; hd[k * 4 + 3] = hv.z; }
-    const hT = new THREE.DataTexture(hd, 401, 401, THREE.RGBAFormat, THREE.FloatType); hT.minFilter = hT.magFilter = THREE.NearestFilter; hT.needsUpdate = true;
+    const hd = new Float32Array(401 * NZ * 4), hv = new THREE.Vector3(); for (let j = 0, k = 0; j < NZ; j++) for (let i = 0; i < 401; i++, k++) { G.normal((i - 200) * 2 + CX, j * 2 + ZN, hv, 2); hd[k * 4] = near[k]; hd[k * 4 + 1] = hv.x; hd[k * 4 + 2] = hv.y; hd[k * 4 + 3] = hv.z; }
+    const hT = new THREE.DataTexture(hd, 401, NZ, THREE.RGBAFormat, THREE.FloatType); hT.minFilter = hT.magFilter = THREE.NearestFilter; hT.needsUpdate = true;
     // Tiefschnee: Höhe über dem festen Boden, aus der Schneekarte (Kanal A) und leichten Wellen
     const PH = G.mini ? 28 : G.low ? 40 : 60, DP = G.snow.deep.toFixed(3), PC = G.patchPos = { value: new THREE.Vector2(0, 0) }, FE = G.snow.fein, snowFn = `
       uniform sampler2D uFr; uniform vec4 uFw; uniform vec3 uPf;
@@ -79,12 +80,12 @@
       float snB(vec2 p){ vec2 q = (p - uSt.xy) / uSt.zw; return any(lessThan(q, vec2(0.))) || any(greaterThan(q, vec2(1.))) ? 0. : texture2D(uState, q).b * ${G.snow.parkH.toFixed(2)}; }
       float snQ(vec2 p){ vec2 q = (p - uSt.xy) / uSt.zw; return (any(lessThan(q, vec2(0.))) || any(greaterThan(q, vec2(1.))) ? 1. * ${DP} : dot(texture2D(uState, q).ba, vec2(${G.snow.parkH.toFixed(2)}, ${DP}))); }
       float snM(vec2 p){ return snK(snQ(p), snS(p), .02); }
-      float snD(vec2 p){ float f = snF(p); vec2 e = 1. - smoothstep(vec2(370.), vec2(396.), abs(p - vec2(${CX}., ${CZ}.))); return f * (${DP} + ((texture2D(uN, p * .021).b - .44) * .55 + (texture2D(uN, p * .083).b - .44) * .16) * f * smoothstep(8., -14., p.y)) * e.x * e.y; }`;
+      float snD(vec2 p){ float f = snF(p); vec2 e = 1. - smoothstep(vec2(370.), vec2(396.), abs(p - vec2(${CX}., ${(ZN + ZS) / 2}.)) - vec2(0., ${(ZS - ZN) / 2 - NEAR}.)); return f * (${DP} + ((texture2D(uN, p * .021).b - .44) * .55 + (texture2D(uN, p * .083).b - .44) * .16) * f * smoothstep(8., -14., p.y)) * e.x * e.y; }`;
     // Nahbereich in 8 x 8 Kacheln, um die Kamera herum ein feines Netz mit 0,5 m
     const step = G.low ? 2 : 1, per = 50, mk = fine => G.share(new THREE.MeshLambertMaterial({ color: 0xffffff }), s => {
       s.uniforms.uN = { value: nt }; s.uniforms.uState = { value: st.tex }; s.uniforms.uLT = { value: st.ltTex }; s.uniforms.uSt = { value: new THREE.Vector4(st.x0, st.z0, st.w, st.h) }; s.uniforms.uSunCol = U.uSunCol; s.uniforms.uTime = U.uTime; s.uniforms.uApern = U.uApern; s.uniforms.uPc = PC; s.uniforms.uFr = FE.uFr; s.uniforms.uFw = FE.uFw; s.uniforms.uPf = FE.uPf; s.uniforms.uHT = { value: hT };
       s.vertexShader = (fine === 2 ? 'varying float vHG;' : '') + 'varying vec3 vWP; uniform sampler2D uN, uState; uniform vec4 uSt; uniform vec2 uPc; uniform highp sampler2D uHT;' + snowFn + `
-        vec4 hAt(vec2 p){ vec2 g = clamp((p - vec2(${CX}., ${CZ}.)) * .5 + 200., vec2(0.), vec2(399.99)), f = fract(g); ivec2 i = ivec2(g); return mix(mix(texelFetch(uHT, i, 0), texelFetch(uHT, i + ivec2(1, 0), 0), f.x), mix(texelFetch(uHT, i + ivec2(0, 1), 0), texelFetch(uHT, i + ivec2(1, 1), 0), f.x), f.y); }\n` + s.vertexShader
+        vec4 hAt(vec2 p){ vec2 g = clamp((p - vec2(${CX - 400}., ${ZN}.)) * .5, vec2(0.), vec2(399.99, ${NZ - 2}.99)), f = fract(g); ivec2 i = ivec2(g); return mix(mix(texelFetch(uHT, i, 0), texelFetch(uHT, i + ivec2(1, 0), 0), f.x), mix(texelFetch(uHT, i + ivec2(0, 1), 0), texelFetch(uHT, i + ivec2(1, 1), 0), f.x), f.y); }\n` + s.vertexShader
         .replace('#include <beginnormal_vertex>', fine === 2 ? 'vec4 hN = hAt(position.xz + uPf.xy); vec3 objectNormal = normalize(hN.yzw);' : fine ? 'vec4 hN = hAt(position.xz + uPc); vec3 objectNormal = normalize(hN.yzw);' : '#include <beginnormal_vertex>')
         .replace('#include <begin_vertex>', fine === 2 ? `vec3 transformed; { vec2 p = position.xz + uPf.xy; float hh = ${FE.H.toFixed(3)}, s = snS(p); vec2 ap = abs(position.xz);
               if (max(ap.x, ap.y) > ${FE.R.toFixed(2)} - .01) { // Rand: genau auf der groben Kante
@@ -125,6 +126,16 @@
           if (uApern > 0.) { // erster Tag: dünner Schnee, dazwischen schaut die Wiese heraus
             float ap = smoothstep(.47, .60, n2.b * .32 + n1.b * .26 + n3.b * .12 + texture2D(uN, sp * .0067 + .2).b * .30) * (1. - Q * .92) * (1. - smoothstep(60., 190., vWP.y)) * uApern; ap *= (1. - smoothstep(.55, .85, texture2D(uLT, suv).r) * sin_) * (1. - smoothstep(.16, .34, S.a * sin_));
             alb = mix(alb, mix(vec3(.33, .29, .17), vec3(.25, .28, .13), n1.b) * (.62 + .55 * n3.b) * (1. - wsh * .3), ap * .92); }
+          if (vWP.y > 88. && vWP.z < -285.) { // Felswände der Hörner: Schichten, Risse, Schnee bleibt auf den Bändern liegen
+            vec3 fn = normalize(vNormal * mat3(viewMatrix)); vec4 f0 = texture2D(uN, sp * .0135 + .2);
+            float fk = smoothstep(.75, .67, fn.y + (n2.b - .45) * .38 + (f0.b - .45) * .30 + (n1.b - .45) * .16) * (1. - Q) * smoothstep(-290., -330., vWP.z);
+            if (fk > .001) { // gleiche Farben wie die Felsbrocken in natur.js, von zwei Seiten aufgelegt
+              vec2 fw = pow(abs(fn.xz) + .001, vec2(3.)); fw /= fw.x + fw.y; vec3 fp = vWP; fp.y += sin(fp.x * .13 + fp.z * .11) * 1.6; fp.y *= 1.9;
+              #define FW(k) (texture2D(uN, fp.zy * k) * fw.x + texture2D(uN, fp.xy * k) * fw.y)
+              vec4 f1 = FW(.017), f2 = FW(.061), f3 = FW(.23); float ft = f1.b * .50 + f2.b * .42 + f3.b * .30 - .12;
+              vec3 fc = mix(vec3(.115, .110, .116), vec3(.345, .330, .318), smoothstep(.18, .80, ft)); fc = mix(fc, vec3(.275, .215, .165), smoothstep(.48, .70, f0.b) * .45); fc *= .80 + .42 * f3.b; fc *= 1. - .38 * (1. - smoothstep(0., .05, abs(f2.b - .455))) - .34 * (1. - smoothstep(0., .04, abs(f1.b - .47)));
+              fc = mix(fc, alb, smoothstep(.56, .68, fn.y * .55 + (f1.b - .45) * .55 + (f2.b - .45) * .55 + .22) * .9); alb = mix(alb, fc, fk);
+              snDn = mix(snDn, vec3((f2.x - .5) * 1.1 + (f3.x - .5) * .7 + (f1.x - .5) * .8, (f2.y - .5) * .5, (f2.y - .5) * 1.1 + (f3.y - .5) * .7 + (f1.y - .5) * .8), fk); } }
           diffuseColor.rgb = alb;
           float g1 = texture2D(uN, sp * 1.7).a, g2 = texture2D(uN, sp * 1.31 + toC.xy * .09).a;
           ${fine === 2 ? `vec3 wn = normalize(cross(dFdx(vWP), dFdy(vWP))); if (dot(wn, toC) < 0.) wn = -wn; float wand = smoothstep(.60, .30, abs(wn.y)); if (wand > .001) { // Schnittwand: Schichten vom Schneefall, unten bläulich, Fräszähne
@@ -135,12 +146,12 @@
     }), mat = mk(0);
     { const m = PH * 4 + 1, P = new Float32Array(m * m * 3), I = new Uint32Array((m - 1) * (m - 1) * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * .5 - PH; P[k * 3 + 2] = j * .5 - PH; if (i < m - 1 && j < m - 1) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = new THREE.Mesh(g, mk(1)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; scene.add(o); }
     { const n = Math.round(FE.R * 2 / FE.H), m = n + 1, P = new Float32Array(m * m * 3), I = new Uint32Array(n * n * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * FE.H - FE.R; P[k * 3 + 2] = j * FE.H - FE.R; if (i < n && j < n) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = FE.netz = new THREE.Mesh(g, mk(2)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; o.visible = false; scene.add(o); }
-    G.patch = (x, z, fx = x, fz = z) => { FE.folgt(fx, fz, PC.value); PC.value.set(G.clamp(Math.round(x / 2) * 2, CX - 330, CX + 330), G.clamp(Math.round(z / 2) * 2, CZ - 330, CZ + 330)); };
+    G.patch = (x, z, fx = x, fz = z) => { FE.folgt(fx, fz, PC.value); PC.value.set(G.clamp(Math.round(x / 2) * 2, CX - 330, CX + 330), G.clamp(Math.round(z / 2) * 2, ZN + 70, ZS - 70)); };
     const v = new THREE.Vector3();
-    for (let cj = 0; cj < 8; cj++) for (let ci = 0; ci < 8; ci++) {
+    for (let cj = 0; cj < 12; cj++) for (let ci = 0; ci < 8; ci++) {
       const m = per / step + 1, P = new Float32Array(m * m * 3), N = new Float32Array(m * m * 3), I = [];
       for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) {
-        const gi = ci * per + i * step, gj = cj * per + j * step, x = (gi - 200) * 2 + CX, z = (gj - 200) * 2 + CZ;
+        const gi = ci * per + i * step, gj = cj * per + j * step, x = (gi - 200) * 2 + CX, z = gj * 2 + ZN;
         P[k * 3] = x; P[k * 3 + 1] = near[gj * 401 + gi]; P[k * 3 + 2] = z; G.normal(x, z, v, 2); N[k * 3] = v.x; N[k * 3 + 1] = v.y; N[k * 3 + 2] = v.z;
         if (i < m - 1 && j < m - 1) I.push(k, k + m, k + 1, k + 1, k + m, k + m + 1);
       }
@@ -202,7 +213,7 @@
     for (let bj = 0; bj < 20; bj++) for (let bi = 0; bi < 20; bi++) {
       const mx = (bi - 9.5) * 512, mz = (bj - 9.5) * 512, dist = Math.hypot(mx, mz), st2 = G.mini ? dist < 1500 ? 2 : 4 : dist < 1500 ? 1 : dist < (G.low ? 3000 : 5200) ? 2 : 4;
       const B = buckets[Math.floor((Math.atan2(mz, mx) / (Math.PI * 2) + .5) * secs) % secs], o = B.P.length / 3, m = cs / st2 + 1;
-      const inner = (gi, gj) => Math.abs(gi - 320) < 25 && Math.abs(gj - 320) < 25;
+      const inner = (gi, gj) => Math.abs(gi - 320) < 25 && gj - 320 < 25 && gj - 320 > -50;
       for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) { const gi = bi * cs + i * st2, gj = bj * cs + j * st2; B.P.push((gi - 320) * 16 + CX, far[gj * n + gi], (gj - 320) * 16 + CZ); }
       for (let j = 0; j < m - 1; j++) for (let i = 0; i < m - 1; i++) {
         const ci = bi * cs + (i + .5) * st2, cj = bj * cs + (j + .5) * st2; if (inner(ci, cj)) continue;
@@ -334,7 +345,7 @@
     const nf = G.mini ? 3600 : G.low ? 5200 : 15000, im = new THREE.InstancedMesh(cone, G.share(new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })), nf); let k = 0; tries = 0;
     while (k < nf && tries++ < 160000) {
       const a = r() * 6.283, d = 400 + r() ** 1.25 * 620, x = Math.cos(a) * d * 1.05, z = CZ + Math.sin(a) * d; if (Math.abs(x) < 398 && Math.abs(z - CZ) < 398) continue; const h = G.height(x, z);
-      if (h > 330 - (d - 400) * .2 || h < -58) continue; const f = G.fbm(x / 150 + 9, z / 150, 4) + (Math.abs(x) > 300 ? .05 : 0); if (f < .47 || r() > (f - .45) * 9) continue; const s = .75 + r() * .75; M.compose(new THREE.Vector3(x, h - .8, z), Qn.setFromAxisAngle(up, a * 7), new THREE.Vector3(s, s * (.9 + r() * .3), s)); im.setMatrixAt(k, M); const q = r(); im.setColorAt(k++, col.setRGB(.17 + q * .13, .21 + q * .14, .24 + q * .15));
+      if (h > 330 - (d - 400) * .2 || h < -58 || Math.abs(x) < 400 && z > ZN && h > 135) continue; const f = G.fbm(x / 150 + 9, z / 150, 4) + (Math.abs(x) > 300 ? .05 : 0); if (f < .47 || r() > (f - .45) * 9) continue; const s = .75 + r() * .75; M.compose(new THREE.Vector3(x, h - .8, z), Qn.setFromAxisAngle(up, a * 7), new THREE.Vector3(s, s * (.9 + r() * .3), s)); im.setMatrixAt(k, M); const q = r(); im.setColorAt(k++, col.setRGB(.17 + q * .13, .21 + q * .14, .24 + q * .15));
     }
     im.count = k; im.frustumCulled = false; scene.add(im);
   };
@@ -359,9 +370,11 @@
     flakes.visible = s > .02; const u = flakes.material.uniforms; u.uA.value = Math.min(1, s * 1.3) * .9; u.uP.value = G.dpr || 1; u.uC.value.setScalar(G.lerp(.98, .55, U.uNight.value)); flakes.geometry.setDrawRange(0, Math.floor(flakes.geometry.attributes.position.count * G.clamp(s, .2, 1)));
   };
 
-  G.loadTerrain = async () => { [far, near] = await Promise.all([G.unpack(window.TERRAIN.far), G.unpack(window.TERRAIN.near)]); G.natur.hoehe(near, CX, CZ, NEAR); talboden(); };
+  G.loadTerrain = async () => { [far, near] = await Promise.all([G.unpack(window.TERRAIN.far), G.unpack(window.TERRAIN.near)]); { // nach Norden verlängern: weich aus dem Ferngelände
+      const a = new Float32Array(401 * NZ), fb = (x, z) => bil(far, 641, 16, x, z); for (let j = 0, k = 0; j < NZ; j++) for (let i = 0; i < 401; i++, k++) { if (j >= 200) { a[k] = near[(j - 200) * 401 + i]; continue; } const x = (i - 200) * 2 + CX, z = j * 2 + ZN, e = Math.min(NEAR - Math.abs(x), z - ZN), t = G.clamp(e / 40, 0, 1); let s = 0; for (const [u, v] of [[-7, -7], [7, -7], [-7, 7], [7, 7]]) s += fb(x + u, z + v) / 4; const f = fb(x, z); a[k] = f + (s - f) * t; } near = a; }
+    G.natur.hoehe(near, { CX, ZN, ZS, NZ, NEAR }); talboden(); };
   // Talstationen stehen auf ebenem Boden: Anstehgasse, Antrieb und Kommandoraum liegen auf einer Höhe, rundherum läuft der Hang weich aus
-  const talboden = () => { const n = 401, H0 = near.slice(); G.liftDefs.forEach((L, k) => { const dx0 = L.b[0] - L.a[0], dz0 = L.b[1] - L.a[1], l = Math.hypot(dx0, dz0), ux = dx0 / l, uz = dz0 / l, sx = -uz, sz = ux, h = bil(H0, n, 2, L.a[0] - ux * 3, L.a[1] - uz * 3), x0 = k ? -5 : -4, x1 = k ? 9.5 : 4, W = 9;
-    for (let j = Math.floor((L.a[1] - 26 - CZ) / 2 + 200); j <= (L.a[1] + 26 - CZ) / 2 + 200; j++) for (let i = Math.floor((L.a[0] - 26 - CX) / 2 + 200); i <= (L.a[0] + 26 - CX) / 2 + 200; i++) { const x = (i - 200) * 2 + CX - L.a[0], z = (j - 200) * 2 + CZ - L.a[1], u = x * ux + z * uz, v = x * sx + z * sz, d = Math.hypot(Math.max(x0 - v, v - x1, 0), Math.max(-10.5 - u, u - 4.5, 0)); if (d >= W) continue; const q = 1 - d / W, f = q * q * (3 - 2 * q), m = j * n + i; near[m] += (h - H0[m]) * f; } }); };
+  const talboden = () => { const n = 401, H0 = near.slice(); G.liftDefs.forEach((L, k) => { const dx0 = L.b[0] - L.a[0], dz0 = L.b[1] - L.a[1], l = Math.hypot(dx0, dz0), ux = dx0 / l, uz = dz0 / l, sx = -uz, sz = ux, h = nah(H0, L.a[0] - ux * 3, L.a[1] - uz * 3), x0 = k ? -5 : -4, x1 = k ? 9.5 : 4, W = 9;
+    for (let j = Math.floor((L.a[1] - 26 - ZN) / 2); j <= (L.a[1] + 26 - ZN) / 2; j++) for (let i = Math.floor((L.a[0] - 26 - CX) / 2 + 200); i <= (L.a[0] + 26 - CX) / 2 + 200; i++) { const x = (i - 200) * 2 + CX - L.a[0], z = j * 2 + ZN - L.a[1], u = x * ux + z * uz, v = x * sx + z * sz, d = Math.hypot(Math.max(x0 - v, v - x1, 0), Math.max(-10.5 - u, u - 4.5, 0)); if (d >= W) continue; const q = 1 - d / W, f = q * q * (3 - 2 * q), m = j * n + i; near[m] += (h - H0[m]) * f; } }); };
   G.initWorld = scene => { terrain(scene); sky(scene); lights(scene); G.natur.vorher(scene); forest(scene); G.natur.bauen(scene); G.village(scene); snowfall(scene); };
 }
