@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.3 – 29.12.2026
+
+- Handy: Das Fenster zum Anmelden und Registrieren passt jetzt ganz ins Bild, ohne Scrollen. Quer stehen E-Mail und Passwort nebeneinander, darunter die Knöpfe
+- Handy: Die Tastatur geht erst auf, wenn du ein Feld antippst. Auch die anderen Konto-Fenster sind kleiner
+
 ## 8.2 – 29.12.2026
 
 - Lenkung bei allen Fahrzeugen neu. Geradeaus ist viel ruhiger: Der Daumen darf ein Stück neben der Mitte sein, ohne dass das Fahrzeug abdreht. Ein helles Feld oben am Stick zeigt, wo es gerade fährt
