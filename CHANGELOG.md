@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.8 – 29.12.2026
+
+- Menü auf dem Handy: Finanzen steht auf einer eigenen Zeile
+- Karte im Menü: Die Kasse liegt nicht mehr unter dem gelben Knopf, Meldungen scheinen nicht mehr durch
+
 ## 5.7 – 29.12.2026
 
 - Zwei neue Häuser weiter unten an der Hauptstrasse: ein Bauernhaus mit Stall und ein Wohnhaus, abends mit Licht in den Fenstern
