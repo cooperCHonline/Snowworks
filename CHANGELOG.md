@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.5 – 29.12.2026
+
+- Test-Menü: im Kartenmenü fünfmal auf die Versionsnummer tippen. Geld, Tageszeit, Wetter, Schnee, Gäste, Pannen, Ruf, Ausbau, Orte und Filme zum Ausprobieren
+- Test-Menü: Dein Spielstand wird vorher gesichert, «Alles rückgängig» holt ihn zurück, dazu drei Speicherpunkte
+- Versionsnummer steht jetzt auch im Kartenmenü
+
 ## 6.4 – 29.12.2026
 
 - Weiterspielen und Freispiel: kurzer Flug vom Berg zu dir, knapp drei Sekunden. Er beginnt meist beim neusten Lift, zeigt dich kurz von hinten und geht dann in deine Augen. Antippen oder eine Taste überspringt ihn
