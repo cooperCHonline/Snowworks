@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.4 – 29.12.2026
+
+- Der Titel heisst jetzt überall Snowworks, Cooper’s steht klein darüber
+- Stimmung der Leute: kleinere Gesichter, die weich aufspringen, lächeln oder den Kopf schütteln und wegschweben
+- Handy: Geld und Zeit stehen immer klein oben links
+- Handy: Menüs kompakter, das Kartenmenü passt ganz ins Bild und scrollt nicht mehr
+
 ## 5.3 – 28.12.2026
 
 - Baumenü und Kartenmenü jetzt auch auf iPhone und Tablet im gleichen Stil, hochkant und quer eigens angeordnet
