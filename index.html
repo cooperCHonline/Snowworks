@@ -106,7 +106,7 @@ kbd{font:700 15px/1 "Barlow Condensed",Arial,sans-serif;border:2px solid current
 #panel.pisten{width:min(620px,100%)}.pn{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pn li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 10px;border-radius:8px;background:#eef3f9}.pn input[type=text]{flex:1 1 150px;min-width:0;font:600 18px Barlow,Arial,sans-serif;padding:8px 10px;border:2px solid var(--navy);border-radius:6px;color:var(--navy);background:#fff}.pn .wahl{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer}.pn .wahl input{width:20px;height:20px;accent-color:var(--red)}.farben{display:flex;gap:6px}#panel .farben button{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px #12263f40}#panel .farben [aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}
 @media (max-width:520px){#panel{padding:16px}#panel h2{font-size:28px}.wares ul{grid-template-columns:1fr 1fr;gap:8px}.wares li>div{padding:8px 9px 2px}.wares button{margin:6px 9px 9px;font-size:16px}.wares h4{font-size:18px}.wares li p{font-size:13px}.dat{grid-template-columns:1fr auto;font-size:13px}.dat i{display:none}.ans button{font-size:18px}.ans kbd{display:none}}
 @media (pointer:coarse){.ans kbd{display:none}}
-#night{position:fixed;inset:0;background:#060d1d;color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .9s;z-index:8}#night.on{opacity:1}#night p{font:700 40px "Barlow Condensed",Arial,sans-serif;margin:0}
+
 </style>
 
 <style>
@@ -178,7 +178,7 @@ body[data-title] #leiste,body:has(#title:not([hidden])) #leiste,body:has(#load:n
 </style>
 <link rel="stylesheet" href="css/modus.css?v=5.5">
 <link rel="stylesheet" href="css/hud.css?v=5.5">
-<link rel="stylesheet" href="css/bau.css?v=5.5">
+<link rel="stylesheet" href="css/bau.css?v=5.5"><link rel="stylesheet" href="css/nacht.css?v=5.5">
 <div id="modal" hidden><div id="panel" role="dialog" aria-modal="true"></div></div>
 <div id="night"><p id="nightT"></p></div>
 
@@ -251,6 +251,7 @@ body[data-title] #leiste,body:has(#title:not([hidden])) #leiste,body:has(#load:n
 <script src="js/baumenu.js?v=5.5"></script>
 <script src="js/bergmenu.js?v=5.5"></script>
 <script src="js/freispiel.js?v=5.5"></script>
+<script src="js/nacht.js?v=5.5"></script>
 <script src="js/version.js?v=5.5"></script>
 <script src="js/lib/supabase.js?v=5.5"></script>
 <script src="js/konto.js?v=5.5"></script>
