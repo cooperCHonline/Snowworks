@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.6 – 29.12.2026
+
+- Link-Vorschau: Wer das Spiel in WhatsApp teilt, sieht das Titelbild und einen kurzen Satz
+- Neue kurze Adresse: snowworks.pages.dev
+
 ## 8.5 – 29.12.2026
 
 - Gipfelkiosk steht wieder auf festem Boden, die Gäste kommen hin und werden bedient
