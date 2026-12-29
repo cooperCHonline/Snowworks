@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.0 – 29.12.2026
+
+- Schlafen: Sonnenuntergang im Zeitraffer, dunkle Nacht mit Tausenden Sternen, Milchstrasse und Mond, am Morgen verschwinden die Sterne und die Sonne geht auf
+- Schlafen: Datum und Wetter stehen jetzt direkt am Sternenhimmel statt auf einer blauen Seite
+
 ## 5.9 – 29.12.2026
 
 - Gute Nacht: Über dem Wecker steht jetzt «Wann willst du aufstehen?», auch auf dem Handy im Querformat
