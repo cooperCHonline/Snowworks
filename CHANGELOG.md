@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.6 – 29.12.2026
+
+- Pistenschilder sehen aus wie echte: runde Blechtafeln am Metallpfosten, oben Farbe und Nummer, unten ein weisses Feld. Kein Holz mehr
+- «Nächste Piste» zeigt bis zu vier Pisten daneben übereinander und einen Pfeil, der von selbst talwärts zeigt
+- Eigener Text: eine Nummer wie 4a steht gross auf dem Schild, ein Name im weissen Feld
+- Wegweiser und Warntafeln stehen auf Metallpfosten
+- Inventar: Texte auf den Kärtchen sind nicht mehr abgeschnitten
+
 ## 7.5 – 29.12.2026
 
 - Veranda deiner Hütte: richtiges Geländer mit Sprossen rundum, offen nur vor der Tür

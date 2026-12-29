@@ -101,3 +101,7 @@ body.klein #money,body.klein #when{top:calc(max(8px,env(safe-area-inset-top)) + 
 @media (orientation:landscape){body.klein #toasts{width:min(300px,calc(100vw - 420px))}}
 @media (orientation:portrait) and (max-width:480px){.ecke.stand{height:40px;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 2px}.ecke.stand button{height:18px;gap:4px}.ecke.stand button::before{inset:-2px 0}.ecke.stand button+button{border-left:0}.ecke.stand b{font-size:13px}.ecke.stand svg{width:14px;height:14px}body.klein #money,body.klein #when{top:calc(max(8px,env(safe-area-inset-top)) + 48px)}.ecke.r{gap:6px}}
 body.klein #hud #money,body.klein #hud #when{left:max(8px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 38px)}@media (orientation:portrait) and (max-width:480px){body.klein #hud #money,body.klein #hud #when{top:calc(max(8px,env(safe-area-inset-top)) + 48px)}}
+/* Inventar: Kärtchen wachsen mit dem Text, nichts wird abgeschnitten */
+.kach{grid-auto-rows:max-content}#panel .kach button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto}.kach b{overflow-wrap:anywhere;hyphens:auto}.kach img{flex:none}
+body.klein .kach b{font-size:13px;letter-spacing:-.01em;padding-inline:6px}body.klein .kach small{padding-inline:6px}
+@media(max-height:520px) and (min-width:560px){body.klein #panel.inventar .wahlR:has(.txt) #vorsch{height:auto;aspect-ratio:4/1}}
