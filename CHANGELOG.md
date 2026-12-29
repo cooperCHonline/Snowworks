@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.6 – 29.12.2026
+
+- Menü: Weiterspielen gross in Gelb unten rechts, Beenden daneben. Gäste und Finanzen stehen nur noch im Menü, nicht mehr beim Bauen
+- Schlafen: neue Abendansicht mit Wetter der Nacht und von morgen, erwarteten Gästen und Wecker
+- Übergang Abend, Nacht mit Datum und Wetter, Sternenhimmel, Morgendämmerung, aufstehen. Antippen springt weiter
+- Eidg. Förderung bei Investitionen: 25 % vom Kaufpreis kommen am nächsten Morgen zurück
+- Handy: Gäste und Finanzen kleiner geschrieben, alle Bereiche passen ins Bild
+
 ## 5.5 – 29.12.2026
 
 - Grosser Pflug 5,2 m für CHF 500, mit Flügeln zum Hochklappen. Die dritte Stufe ist weg
