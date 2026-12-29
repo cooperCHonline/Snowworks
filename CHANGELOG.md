@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.9 – 29.12.2026
+
+- Pistenfahrzeug mit zwei Breiten: normal oder breit. Vorne fährt der Pflug aus, hinten klappt die Fräse auf. Umschalten beim Fahren mit dem Knopf «Normal» oder Taste T
+- Breit: Occasion P160 8,4 m, Gletscher 400 9,2 m, Steilhang W 10 m. Dazu mehr Tempo und mehr Kraft am Hang
+- Vor Masten und Bäumen zieht der Pflug auf dieser Seite von selbst ein und fährt danach wieder aus
+- Fahrzeuge bleiben nicht mehr hängen, wenn man genau auf einen Masten oder Baum zufährt
+
 ## 6.8 – 29.12.2026
 
 - Titelbild ruhiger: keine Skifahrer mehr, und auf Bully und Schneetöff sitzt niemand
