@@ -2,6 +2,22 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.2 – 29.12.2026
+
+- Lenkung bei allen Fahrzeugen neu. Geradeaus ist viel ruhiger: Der Daumen darf ein Stück neben der Mitte sein, ohne dass das Fahrzeug abdreht. Ein helles Feld oben am Stick zeigt, wo es gerade fährt
+- Enge Kurven: Stick ganz zur Seite heisst voll einschlagen. Das Fahrzeug wird von selbst langsamer und wendet etwa in der halben Zeit. Das Pistenfahrzeug dreht auf der Stelle
+- Stick: Die Mitte ist dort, wo du den Daumen aufsetzt, und du triffst ihn auch knapp daneben. Von links nach rechts umlenken geht sofort
+- Tastatur: kurz antippen lenkt feiner, halten lenkt enger
+- Ski: geradeaus auch ruhiger
+
+## 8.1 – 29.12.2026
+
+- Die Liftsteuerung an der Wand der Zentrale sieht jetzt aus wie die graue Nahansicht: gleiche Farben, gleiche Anordnung, runde Knöpfe. Lampen und Anzeige zeigen, ob der Lift läuft
+
+## 8.0 – 29.12.2026
+
+- Karriere: kurze Einleitung am Morgen von Tag 1 und Tag 2, mit einem Satz Geschichte und den vier Schritten für heute. Sie ersetzt das lange Fenster «So geht es» beim ersten Start. Die Steuerung ist dort und im Menü zu finden
+
 ## 7.9 – 29.12.2026
 
 - Das Blinklicht der Schneetöffs geht nur noch an, wenn du mit dem Rettungsschlitten fährst. Am Tag ist es halb so hell, in der Nacht gleich wie vorher
