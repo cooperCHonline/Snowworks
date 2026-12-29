@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.7 – 29.12.2026
+
+- Kein Ruckeln mehr in der ersten Minute: Die Vorschaubilder in den Menüs liegen jetzt fertig bei, statt dass das Handy sie während dem Spielen rechnet
+- Warmlauf: Gebäude, Lifte und Bäume werden gleich nach dem Start in kleinen Häppchen geladen, Umschauen ruckelt nicht mehr
+- Die Grafik wird erst einfacher, wenn das Gerät auf Dauer zu langsam ist, nicht schon beim Laden. Schatten und Schärfe bleiben so eher erhalten
+- Bessere Vorschaubilder für Chalet, Restaurant und Flutlicht
+- Für Entwickler: Bilder in img/vorschau. Wer ein Modell sichtbar ändert, löscht die passende Datei oder legt sie neu ab (siehe js/vorbild.js)
+
 ## 8.6 – 29.12.2026
 
 - Link-Vorschau: Wer das Spiel in WhatsApp teilt, sieht das Titelbild und einen kurzen Satz
