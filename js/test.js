@@ -57,6 +57,6 @@
   // ---------- Einschalten: fünfmal tippen
   // pointerup statt click: Safari meldet schnelle Tipps auf reinen Text sonst nicht
   let n = 0, t0 = 0, zr = 0; const text = () => `Version ${G.version}`, tipp = e => { const o = e.target.closest?.('#version, #berg header h2, #berg .ver'); if (!o) { n = 0; return; } const t = e.timeStamp || performance.now(); if (t - t0 > 2500) n = 0; t0 = t; n++; const z = o.id === 'version' ? o : document.querySelector('#berg .ver'); clearTimeout(zr);
-    if (n < 5) { if (n > 1 && z) { z.textContent = `Noch ${5 - n} ×`; zr = setTimeout(() => { z.textContent = text(); n = 0; }, 2600); } return; }
+    if (n < 5) { if (n > 1 && z) { z.style.minWidth ||= Math.ceil(z.offsetWidth) + 'px'; z.style.boxSizing = 'border-box'; z.style.textAlign = o.id === 'version' ? 'right' : 'left'; z.textContent = `Noch ${5 - n} ×`; zr = setTimeout(() => { z.textContent = text(); n = 0; }, 2600); } return; }
     n = 0; if (o.id === 'version') { G.testAn = !G.testAn; schreib(L, AN, G.testAn ? 1 : null); o.textContent = `Test-Menü ist ${G.testAn ? 'ein' : 'aus'}`; return; } G.testAn = true; schreib(L, AN, 1); if (z) z.textContent = text(); setTimeout(() => { if (ui.open === 'menu') ui.test(); }, 60); }; document.addEventListener('pointerup', tipp);
 }
