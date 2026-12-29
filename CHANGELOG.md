@@ -2,6 +2,16 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.2 – 29.12.2026
+
+- Neu: Wer etwas kauft oder baut, sieht es in einem kurzen Film. Die Kamera zeigt zuerst den leeren Platz mit gelber Markierung. Dann fällt das Neue vom Himmel, schlägt im Schnee ein, und es staubt. Danach kommt «Gekauft!», und du siehst es aus drei Ansichten
+- Der Film dauert unter 10 Sekunden. Antippen, klicken oder eine Taste überspringt ihn
+- Im Film steht immer, wo das Neue ist, zum Beispiel «In der Garage, Tor 3»
+- Neue Fahrzeuge landen vor der Garage und rollen dann durch ihr Tor hinein
+- Was man nicht direkt sieht, zum Beispiel ein stärkerer Motor oder Fangnetze, kommt als Paket
+- Die Uhr steht während dem Film still
+- Schuhe, Ski und anderes für dich: Hinweis, dass du es ab jetzt dabei hast
+
 ## 6.1 – 29.12.2026
 
 - Neue Karriere: Vorspann von zehn Sekunden, Flug auf den Berg zu, dem Lift entlang und hinunter zu dir. Antippen überspringt ihn
