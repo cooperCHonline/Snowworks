@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.0 – 29.12.2026
+
+- Laden: Das Bild im Hintergrund steht jetzt still und stockt nicht mehr. Erst wenn alles bereit ist, beginnt es sich sanft zu bewegen
+- Laden: Der gelbe Balken gleitet statt zu springen
+
 ## 6.9 – 29.12.2026
 
 - Pistenfahrzeug mit zwei Breiten: normal oder breit. Vorne fährt der Pflug aus, hinten klappt die Fräse auf. Umschalten beim Fahren mit dem Knopf «Normal» oder Taste T
