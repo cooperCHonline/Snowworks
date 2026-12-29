@@ -12,7 +12,7 @@
 
   // L: [Ort, Text, Art, Höhe über dem Ort, Abstand zur Kamera]
   G.zieleZeichnen = L => {
-    if (!gl) { gl = G.ren.getContext(); v = new THREE.Vector3(); w = new THREE.Vector3(); G.cam.layers.enable(EBENE); } const W = innerWidth, H = innerHeight, P = G.player.pos, t = G.U.uTime.value, zahl = {}, klein = document.body.classList.contains('klein'), R = $('right').getClientRects()[0];
+    if (!gl) { gl = G.ren.getContext(); v = new THREE.Vector3(); w = new THREE.Vector3(); G.cam.layers.enable(EBENE); } const W = innerWidth, H = G.bildH || innerHeight, P = G.player.pos, t = G.U.uTime.value, zahl = {}, klein = document.body.classList.contains('klein'), R = $('right').getClientRects()[0];
     for (let i = 0; i < Math.max(L.length, pins.length); i++) {
       let e = pins[i]; if (!e) { e = document.createElement('span'); e.className = 'pin'; $('pins').append(e); pins.push(e); } const m = L[i]; if (!m) { e.hidden = true; continue; }
       const nh = m[2] === 'nah', d = m[0].distanceTo(P); if (!nh && d < 2.6) { e.hidden = true; continue; }

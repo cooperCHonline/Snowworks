@@ -31,3 +31,5 @@ body.kino #hud,body.kino #modal,body.kino #ecken{visibility:hidden!important}bod
 /* Vorspann beim ersten Start: nur der Berg, unten rechts klein der Hinweis */
 body.vorspann #night #nBl{display:none}body.vorspann #night.on:not(.zu)::before{content:"Überspringen";position:absolute;z-index:3;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font:700 15px/1 var(--bc);text-transform:uppercase;letter-spacing:.03em;color:#fff;opacity:.72;text-shadow:0 1px 6px #0008}
 #drehen{z-index:60!important}
+html.voll,html.voll body{height:calc(100% + env(safe-area-inset-top));background:#0c1522}
+#dot{top:calc(var(--bh,100vh) / 2)}
