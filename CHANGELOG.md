@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.7 – 29.12.2026
+
+- Test-Menü: neuer Zugang
+
 ## 6.6 – 29.12.2026
 
 - Neues Titelbild: strahlender Tag, grüner Bully und Schneetöff auf der Piste zwischen Sesselbahn und Gondel. Die Bahnen und Skifahrer fahren, Wolken ziehen, der Schnee glitzert
