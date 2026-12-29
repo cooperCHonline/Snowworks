@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.5 – 29.12.2026
+
+- Gipfelkiosk steht wieder auf festem Boden, die Gäste kommen hin und werden bedient
+- Gipfelbeiz: ebener Platz rundherum
+
 ## 8.4 – 29.12.2026
 
 - Neuer Gipfel: Der Berg ist 150 m höher, steil und oben schmal, mit Felsgraten auf beiden Seiten und dem Gipfelkreuz zuoberst
