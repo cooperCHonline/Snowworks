@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.9 – 29.12.2026
+
+- Das Blinklicht der Schneetöffs geht nur noch an, wenn du mit dem Rettungsschlitten fährst. Am Tag ist es halb so hell, in der Nacht gleich wie vorher
+
 ## 7.8 – 29.12.2026
 
 - Blinklicht der Schneetöffs viel heller, am Tag und in der Nacht. Der orange Schein spiegelt sich im Schnee rund um den Töff
