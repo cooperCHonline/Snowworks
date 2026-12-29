@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.2 – 29.12.2026
+
+- Deine Hütte ist jetzt heimelig: gedimmtes, warmes Licht, helle Inseln unter den Lampen, dunkle Ecken und Glut vom Ofen
+- iPhone: Der Hinweis auf eine neue Version verdeckt keine Knöpfe mehr
+- iPhone hochkant: Das Bild reicht bis ganz unten, kein leerer Streifen mehr
+
 ## 7.1 – 29.12.2026
 
 - Neue moderne Antriebe für alle Bahnen, jede Anlage sieht anders aus: Seillift mit Direktantrieb und Solarmast, Tellerlift unter dem Solardach mit Batterien, Bügellift in der Technikkabine mit Glasfront, Zweiersesselbahn unter der Glashaube, Vierersesselbahn mit grossem Ringmotor, Gondelbahn mit zwei Ringmotoren, Trafo und Kühlung
