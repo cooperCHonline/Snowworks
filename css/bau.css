@@ -178,3 +178,9 @@ body.bergan #drehen,body.bau #drehen{display:none!important}
 @media (orientation:portrait) and (max-width:1100px){#berg .leg{top:calc(var(--mh) - 48px)}body.kvoll #berg .leg{top:auto;bottom:var(--u)}body.bergan #legende{top:auto!important}}
 @media (orientation:portrait) and (min-width:600px) and (max-width:1100px){#berg .leg{top:calc(var(--mh) - 62px)}}
 #berg .unten .ende{align-self:auto!important}@media (orientation:portrait) and (max-width:1100px){#berg .unten .ende{align-self:stretch!important}}
+/* Kartenmenü quer: nichts scheint durch, die Kasse bleibt über dem gelben Knopf frei */
+@media (orientation:landscape) and (max-height:520px){#berg .bk{background:linear-gradient(90deg,#0b1728 40.2%,#0b1728c4 45%,#0b172800 57%),linear-gradient(180deg,#0b1728b0,#0b172800 34%)}#berg .bsp{width:39vw}#berg .gr span{padding-right:12px}#berg .auf{padding-right:10px}body.bergan #toasts{visibility:hidden!important}}
+@media (orientation:portrait) and (max-width:1100px){body.bergan #toasts{visibility:hidden!important}}
+/* Kartenmenü auf dem Handy: jeder Punkt auf eigener Zeile, auch Finanzen */
+@media (orientation:landscape) and (max-height:520px),(orientation:portrait) and (max-width:599px){#berg .gr{grid-template-columns:minmax(0,1fr)!important}#berg .gr button,#berg .gr .gg{grid-column:1!important}#berg .gr [data-a=geldM] span{display:block}#berg .gr span{margin-left:0}}
+@media (orientation:portrait) and (max-width:599px){#berg .gr{gap:2px 0}#berg .gr button{min-height:37px}#berg .gr .gg{min-height:50px}#berg .gr span{margin-left:auto}}
