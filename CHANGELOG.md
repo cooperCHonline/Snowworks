@@ -2,6 +2,15 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.5 – 29.12.2026
+
+- Grosser Pflug 5,2 m für CHF 500, mit Flügeln zum Hochklappen. Die dritte Stufe ist weg
+- Garage: Ein Klick genügt, das andere Fahrzeug wird von selbst versorgt, kostenlos
+- Beim Ausfahren siehst du zuerst das Fahrzeug, dann dreht die Kamera dahinter. Sie bleibt nie mehr über dem Dach hängen
+- Garage und Arbeitswahl im neuen Stil
+- Anstossen: Fahrzeuge gleiten weiter, ein Hinweis kommt nur, wenn es wirklich nicht mehr geht
+- Handy: Geldfeld wird nicht mehr verdeckt, Startbild passt im Querformat
+
 ## 5.4 – 29.12.2026
 
 - Der Titel heisst jetzt überall Snowworks, Cooper’s steht klein darüber
