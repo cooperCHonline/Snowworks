@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.1 – 29.12.2026
+
+- Die Liftsteuerung an der Wand der Zentrale sieht jetzt aus wie die graue Nahansicht: gleiche Farben, gleiche Anordnung, runde Knöpfe. Lampen und Anzeige zeigen, ob der Lift läuft
+
 ## 8.0 – 29.12.2026
 
 - Karriere: kurze Einleitung am Morgen von Tag 1 und Tag 2, mit einem Satz Geschichte und den vier Schritten für heute. Sie ersetzt das lange Fenster «So geht es» beim ersten Start. Die Steuerung ist dort und im Menü zu finden
