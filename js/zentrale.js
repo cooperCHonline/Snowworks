@@ -44,7 +44,7 @@
   };
   // ---------- Pistenplan zum Schalten: das Bild vom Berg, darauf jede Piste und jeder Lift zum Antippen
   let url = '', stufe = null, box = [0, 0, 1600, 1000];
-  const grund = l => { const P = G.pistes[l.i]; if (!P.ok) return 'keine Piste'; if (!l.spurOk) return 'Liftspur fehlt'; if (G.phase === 'morgen' && l.checks.some(c => !c.done)) return 'Motor prüfen'; if (G.liftDefs[l.i].mitte && G.zu.l[0]) return 'Lift unten ist zu'; if (!G.zu.l[l.i] && !G.wege(P).length) return 'alle Pisten zu'; return ''; };
+  const grund = l => { const P = G.pistes[l.i]; if (!P.ok) return 'keine Piste'; if (!l.spurOk) return 'Liftspur fehlt'; if (G.phase === 'morgen' && l.checks.some(c => !c.done)) return 'Antrieb einstellen'; if (G.liftDefs[l.i].mitte && G.zu.l[0]) return 'Lift unten ist zu'; if (!G.zu.l[l.i] && !G.wege(P).length) return 'alle Pisten zu'; return ''; };
   // Stelle der Absperrung: dort, wo die Piste sich von den offenen Pisten trennt
   const anfang = s => { let k = Math.min(3, s.L.length - 2); const an = G.segs.filter(q => q !== s && !G.zu.p[q.nr]); while (k < s.L.length * .45 && an.some(q => q.L.some(p => Math.hypot(p[0] - s.L[k][0], p[1] - s.L[k][1]) < p[2] + 2.5))) k++; return k; };
   const svg = () => { const { p2 } = G.planKarte(), pf = A => 'M' + A.map(q => q.map(v => v.toFixed(0)).join(' ')).join('L'), f = box[2] / 1600; let bb = [1e9, 1e9, -1e9, -1e9]; const add = q => { bb = [Math.min(bb[0], q[0]), Math.min(bb[1], q[1]), Math.max(bb[2], q[0]), Math.max(bb[3], q[1])]; };
