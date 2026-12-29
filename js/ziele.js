@@ -33,7 +33,7 @@
   const mitte = L => L[Math.floor(L.length / 2)];
   G.aufgabenOrte = () => { const o = [], P = G.player, R = G.rett, add = (p, t, a = '') => o.push([p.x, p.z, t, a]); if (G.title) return o;
     if (G.injured) { if (R.tow?.g) add(R.ziel, 'Sanität', 'go'); else add(G.injured.pos, 'Verletzt', 'bad'); } for (const l of G.lifts) if (l.broken) add(l.repairPos, 'Störung', 'bad');
-    if (G.phase === 'morgen') { for (const l of G.lifts) if (l.owned) for (const c of l.checks) if (!c.done) add(c.at, c.ice ? 'Eis' : 'Motor'); for (const p of G.piles) if (p.hp > 0) add(p.m.position, 'Verwehung'); let zu = o.length;
+    if (G.phase === 'morgen') { for (const l of G.lifts) if (l.owned) for (const c of l.checks) if (!c.done) add(c.at, c.ice ? 'Eis' : 'Schaltschrank'); for (const p of G.piles) if (p.hp > 0) add(p.m.position, 'Verwehung'); let zu = o.length;
       G.lifts.forEach((l, i) => { if (!l.owned) return; const q = G.pistes[i]; if (!q.ok) { zu++; const T = (q.tipp || []).filter(a => !a[2]), a = q.miss > 45 ? null : T.length ? mitte(T) : null; if (a) o.push([a[0], a[1], 'Lücke', 'spur']); else o.push([l.b.x, l.b.z, 'Neue Piste', 'spur']); } if (l.t < 2 && !l.spurOk && l.spurGap?.length) { zu++; const a = mitte(l.spurGap); o.push([a[0], a[1], 'Liftspur', 'lift']); } }); if (!zu) add(G.panel, 'Lift einschalten', 'go'); }
     if (G.phase === 'betrieb') { if (G.lifts.some(l => l.owned && (l.sturz > 0 || l.not || l.aus) && !l.auto)) add(G.panel, 'Zentrale', 'bad'); if (G.kioskQ.length && !G.staff.beizer) o.push([...G.spots.kiosk, 'Kiosk', 'go']); }
     if (G.phase === 'abend') add(G.home, 'Hütte', 'go'); return o; };

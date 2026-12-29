@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.1 – 29.12.2026
+
+- Neue moderne Antriebe für alle Bahnen, jede Anlage sieht anders aus: Seillift mit Direktantrieb und Solarmast, Tellerlift unter dem Solardach mit Batterien, Bügellift in der Technikkabine mit Glasfront, Zweiersesselbahn unter der Glashaube, Vierersesselbahn mit grossem Ringmotor, Gondelbahn mit zwei Ringmotoren, Trafo und Kühlung
+- Unterhalt ohne Schrauben: Schaltschrank öffnen, einstellen, schliessen. Bei einer Störung gleich, dann schaltest du die Sicherung wieder ein
+- Leuchtleisten zeigen den Zustand: grün läuft, gelb einstellen, rot Störung
+- Ein stärkerer Motor aus dem Laden steht jetzt als Zusatzmodul sichtbar bei der Anlage
+
 ## 7.0 – 29.12.2026
 
 - Laden: Das Bild im Hintergrund steht jetzt still und stockt nicht mehr. Erst wenn alles bereit ist, beginnt es sich sanft zu bewegen
