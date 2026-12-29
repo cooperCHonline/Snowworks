@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.8 – 29.12.2026
+
+- Titelbild ruhiger: keine Skifahrer mehr, und auf Bully und Schneetöff sitzt niemand
+
 ## 6.7 – 29.12.2026
 
 - Test-Menü: neuer Zugang
