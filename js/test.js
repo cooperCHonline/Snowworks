@@ -1,0 +1,62 @@
+// Test-Menü: fünfmal auf die Versionsnummer tippen (Titelbild) oder fünfmal auf «Dein Berg» (Kartenmenü). Danach steht im Kartenmenü der Punkt «Test».
+// Vor der ersten Änderung wird der Spielstand gesichert, «Alles rückgängig» holt genau diesen Stand zurück
+{
+  const $ = id => document.getElementById(id), ui = G.ui, AN = 'cooper.test', SICH = 'cooper.test.vorher', PKT = 'cooper.test.punkt', SCHR = 'cooper.test.schritte', WEITER = 'cooper.test.weiter', MARKE = 'snowworks.sync', PI = Math.PI;
+  const lies = (s, k) => { try { return JSON.parse(s.getItem(k)); } catch { return null; } }, schreib = (s, k, v) => { try { v == null ? s.removeItem(k) : s.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }, L = localStorage, S = sessionStorage;
+  G.testAn = lies(L, AN) === 1; const key = () => G.frei ? 'cooper.frei.v1' : 'buegellift.v1', vorher = () => lies(L, SICH + (G.frei ? '.frei' : '')), uhr = h => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h % 1 * 6) * 10).padStart(2, '0')}`;
+  const foto = () => { G.save(); return { t: `${G.datum(G.day)}, ${uhr(G.hour)}${G.frei ? '' : `, ${G.chf(G.cash)}`}`, s: L.getItem(key()) }; };
+  // Stand zurückholen: schreiben, dem Konto sagen, dass dieser Stand gilt, neu laden und gleich weiterspielen
+  const lade = s => { G.save = () => lies(L, key()); G.stop = true; try { L.setItem(key(), s); } catch { } const m = lies(L, MARKE); if (m) schreib(L, MARKE, { ...m, offen: true }); schreib(S, WEITER, G.frei ? 'frei' : 'cont'); location.reload(); };
+  const s0 = ui.start; ui.start = sv => { s0(sv); const w = lies(S, WEITER); if (!w) return; schreib(S, WEITER, null); if (w === 'cont' && !sv) return; setTimeout(() => $(w)?.onclick?.(), 30); };
+  const sichern = () => { const f = foto(); if (!vorher() && !schreib(L, SICH + (G.frei ? '.frei' : ''), f)) return false; const Q = lies(S, SCHR) || []; Q.push({ ...f, k: key() }); while (Q.length && !schreib(S, SCHR, Q.slice(-4))) Q.shift(); G.testBenutzt = true; return true; };
+  const schritte = () => (lies(S, SCHR) || []).filter(q => q.k === key());
+
+  // ---------- Was man testen kann
+  const P = () => G.player, meld = (t, c = 'good') => { G.toast(t, c); return t; }, fertig = () => { ui.top(); ui.clock(); ui.pist(); ui.tools(); ui.tasks(true); };
+  const film = f => { const k = G.kinoNacht; G.kinoNacht = go => go(); try { f(); } finally { G.kinoNacht = k; } }, absteigen = () => { const p = P(); if (p.mode !== 'walk') G.zuFuss(p.pos.x + (p.veh[p.mode] ? 2 : 0), p.pos.z, p.yaw); };
+  const zu = () => { G.fast = true; try { G.closeDay(); } finally { G.fast = false; } G.guests = []; G.injured = null; }, morgen = () => { absteigen(); if (G.phase === 'betrieb') zu(); G.injured = null; G.rett.reset(); film(() => G.sleep()); };
+  const offen = () => { if (G.phase === 'abend' || G.schluss) morgen(); if (G.phase === 'morgen') { G.hour = 9; G.oeffnen(); G.piles.forEach(p => { p.hp = 0; p.m.visible = false; }); } }, spring = h => { offen(); G.t = (h - 9) / 7; G.hour = h; if (G.t > G.breakAt) G.broke = true; };
+  const pflegen = () => { for (const [i, p] of G.pistes.entries()) { const l = G.lifts[i]; if (!l.owned) continue; l.owned = false; p.linien.forEach(q => G.snow.set(q, p.w - 1, .97)); l.owned = true; if (l.t < 2) { const o = l.t ? l.o : l.o + .42; for (let s = 0; s < l.L; s += .8) G.snow.spur(l.a.x + l.dir.x * s + l.side.x * o, l.a.z + l.dir.z * s + l.side.z * o, l.dir.x, l.dir.z, 1.05, .8); } } G.nav.all(); G.nav.all(); };
+  const wetter = (k, n) => () => { G.wx = k; const w = G.werte.WX[k]; Object.assign(G.weatherT, { cloud: w.cloud, fog: w.fog, snow: w.snow }); Object.assign(G.weather, G.weatherT); fertig(); return `Wetter: ${n}`; }, geld = n => () => { G.cash = n ? G.cash + n : 0; fertig(); return `Jetzt hast du ${G.chf(G.cash)}`; }, sterne = n => () => { G.rep = n; fertig(); return `Ruf: ${n} ${n === 1 ? 'Stern' : 'Sterne'}`; };
+  const lift = () => G.lifts.find(l => l.owned && l.running) || null, ort = (x, z, a) => () => { G.zuFuss(x, z, a); };
+  // [Titel, Knopf, was, z = danach ins Spiel, o = ändert nichts am Stand]
+  const GR = () => [
+    ['Geld', G.frei ? [] : [['+ 1’000', geld(1e3)], ['+ 10’000', geld(1e4)], ['+ 100’000', geld(1e5)], ['Auf 0', geld(0)]]],
+    ['Tageszeit', [['Nächster Morgen', morgen, 'z'], ['9 Uhr, Lift auf', () => { offen(); }, 'z'], ['Mittag', () => spring(12), 'z'], ['Kurz vor 16 Uhr', () => spring(15.85), 'z'], ['Feierabend', () => { offen(); G.t = 1; G.closeDay(); }, 'z'], ['Nacht', () => { if (G.phase !== 'abend') { offen(); zu(); } G.hour = 20.5; }, 'z']]],
+    ['Wetter', [['Sonnig', wetter('sonnig', 'sonnig')], ['Bewölkt', wetter('wolkig', 'bewölkt')], ['Schneefall', wetter('schnee', 'Schneefall')], ['Nebel', wetter('nebel', 'Nebel')]]],
+    ['Schnee', [['20 cm Neuschnee', () => { G.snow.fall(.24, 108); G.nav.all(); fertig(); return '20 cm Neuschnee liegen überall'; }], ['Pisten präparieren', () => { pflegen(); fertig(); return 'Pisten und Liftspuren sind frisch präpariert'; }], ['Pisten zerfahren', () => { G.snow.zerfahren(.9); fertig(); return 'Die Pisten sind zerfahren'; }], ['Verwehungen', () => { G.verwehungen(4); fertig(); return 'Schnee liegt im Weg'; }], ['Platz räumen', () => { G.verwehungen(0); fertig(); return 'Der Platz ist frei'; }]]],
+    ['Gäste und Pannen', [['20 Gäste mehr', () => { offen(); let n = 0; while (n < 20) { const g = G.spawnGroup(); n += g.n; } G.came += n; G.want = Math.max(G.want, G.came); fertig(); return `${n} Gäste kommen auf den Parkplatz`; }], ['Unfall', () => { if (G.injured) return 'Es ist schon jemand verletzt'; const q = G.guests.filter(g => g.state === 'ski'); if (G.phase !== 'betrieb' || !q.length) return 'Geht erst, wenn Gäste am Skifahren sind'; const g = G.pick(q); g.state = 'fall'; g.t = 0; g.hurt = true; G.injured = g; G.event('unfall', g); }, 'z'], ['Lift-Störung', () => { const l = lift(); if (!l) return 'Zuerst muss ein Lift laufen'; l.broken = true; l.bt = 0; G.broke = true; G.audio.alarm(); G.toast(`Störung! ${l.name} steht still.`, 'bad'); }, 'z'], ['Sturz am Lift', () => { const l = lift(); if (!l) return 'Zuerst muss ein Lift laufen'; l.sturz = 45; G.audio.alarm(); G.toast(`${l.name}: Jemand ist beim Einsteigen gestürzt! Drück in der Zentrale den Not-Aus.`, 'bad'); }, 'z']]],
+    ['Ruf', [['1 Stern', sterne(1)], ['3 Sterne', sterne(3)], ['5 Sterne', sterne(5)]]],
+    ['Ausbau', G.frei ? [] : [['Alles kaufen', () => { const v = G.vollBerg(); Object.assign(G.up, v.up); Object.assign(G.staff, v.staff); G.neuKind(); G.lifts.forEach(l => { l.checks.forEach(c => { c.done = true; }); if (G.phase === 'betrieb') l.running = l.owned; }); G.tafeln.depot(); G.garage.ordnen(); pflegen(); fertig(); return 'Alles ist gekauft, das ganze Personal ist da'; }], ['Nur Personal', () => { Object.assign(G.staff, G.vollBerg().staff); fertig(); return 'Das ganze Personal ist da'; }], ['Alles wegnehmen', () => { const o = G.save(); Object.assign(o, { up: { kasse1: true }, staff: {}, phase: 'morgen', los: null, kit: [0, 0, -1] }); delete o.jetzt; lade(JSON.stringify(o)); }]]],
+    ['Hingehen', [['Dorfplatz', ort(-35, 34.4, 2.32), 'zo'], ['Garage', ort(-68, 3, 0), 'zo'], ['Lift unten', ort(-58, 2, -2.6), 'zo'], ['Mittelstation', ort(-47, -160, 2.6), 'zo'], ['Gipfel', () => { const q = G.oben(G.lifts[3], 1, 0); G.zuFuss(q.x, q.z, q.a); }, 'zo'], ['Kinderland', ort(34, 14, PI), 'zo'], ['Kleines Dorf', ort(38, 74, .62), 'zo']]],
+    ['Ansehen', [['Vorspann', () => { G.zuFuss(-35, 34.4, 2.32); G.vorspann(() => { }); }, 'zo'], ['Nacht-Film', () => { absteigen(); G.kinoNacht(() => { }); }, 'zo'], [`Bilder pro Sekunde: ${fps ? 'ein' : 'aus'}`, () => { fps ? fpsAus() : fpsAn(); return fps ? 'Die Zahl steht oben in der Mitte' : 'Anzeige ist aus'; }, 'o']]]
+  ].filter(g => g[1].length);
+
+  // ---------- Bilder pro Sekunde
+  let fps = null; const fpsAus = () => { fps.remove(); fps = null; }, fpsAn = () => { fps = document.createElement('div'); fps.id = 'fps'; document.body.append(fps); const e = fps; let n = 0, t0 = performance.now(), lang = 0, l = t0; const f = t => { if (fps !== e) return; n++; lang = Math.max(lang, t - l); l = t; if (t - t0 > 1000) { e.textContent = `${Math.round(n * 1000 / (t - t0))} Bilder/s, längstes ${Math.round(lang)} ms`; n = 0; t0 = t; lang = 0; } requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
+  // ---------- Seite
+  let sicher = 0, stand = ''; ui.test = () => { G.freeze = true; sicher = 0; stand = ''; ui.panel('test', ''); male(); };
+  const male = () => { const p = $('panel'), y = p.querySelector('.tl')?.scrollTop || 0, v = vorher(), n = schritte().length, K = [1, 2, 3].map(i => [i, lies(L, PKT + i + (G.frei ? 'f' : ''))]);
+    p.innerHTML = `<header><h2>Test</h2><p>${G.frei ? 'Freispiel' : G.chf(G.cash)}<small>${G.datum()}, ${uhr(G.hour)}</small></p></header>
+      <div class="tl"><div class="tsp"><section class="ru"><h3>Rückgängig</h3><p>${v ? `Gesichert: ${v.t}` : 'Vor dem ersten Test wird dein Spielstand gesichert.'}</p><div><button data-r="alles" class="${v ? 'gelb' : ''}" ${v ? '' : 'disabled'}>${sicher ? 'Sicher? Nochmals tippen' : 'Alles rückgängig'}</button><button data-r="eins" ${n ? '' : 'disabled'}>Einen Schritt zurück</button><button data-r="behalten" ${v ? '' : 'disabled'}>Änderungen behalten</button></div></section>
+      <section class="pu"><h3>Speicherpunkte</h3><ul>${K.map(([i, q]) => `<li><span>${i}. ${q ? q.t : 'leer'}</span><button data-ps="${i}">Setzen</button><button data-pl="${i}" ${q ? '' : 'disabled'}>Laden</button></li>`).join('')}</ul></section>
+      ${GR().map(([t, B], g) => `<section><h3>${t}</h3><div>${B.map(([b], i) => `<button data-g="${g}" data-i="${i}">${b}</button>`).join('')}</div></section>`).join('')}</div></div>
+      <footer><button data-x>Zurück</button><em>${stand}</em><button data-aus>Test-Menü ausschalten</button></footer>`; p.querySelector('.tl').scrollTop = y; p.onclick = klick; };
+  const raus = () => { if (G.imMenu) G.modus(false); else ui.close(); };
+  const klick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; G.audio.click(); const d = b.dataset; if (d.r !== 'alles') sicher = 0;
+    if ('x' in d) return ui.close(); if ('aus' in d) { G.testAn = false; schreib(L, AN, null); if (fps) fpsAus(); return ui.close(); }
+    if (d.r === 'alles') { if (!sicher) { sicher = 1; return male(); } const v = vorher(); schreib(L, SICH + (G.frei ? '.frei' : ''), null); schreib(S, SCHR, null); return lade(v.s); }
+    if (d.r === 'eins') { const Q = lies(S, SCHR) || [], i = Q.findLastIndex(q => q.k === key()), q = Q[i]; Q.splice(i, 1); schreib(S, SCHR, Q); return lade(q.s); }
+    if (d.r === 'behalten') { schreib(L, SICH + (G.frei ? '.frei' : ''), null); schreib(S, SCHR, null); stand = 'So bleibt es. Ab jetzt wird neu gesichert'; return male(); }
+    if (d.ps) { stand = schreib(L, PKT + d.ps + (G.frei ? 'f' : ''), foto()) ? `Punkt ${d.ps} ist gespeichert` : 'Kein Platz mehr auf diesem Gerät'; return male(); }
+    if (d.pl) { const q = lies(L, PKT + d.pl + (G.frei ? 'f' : '')); if (!q) return; if (!sichern()) { stand = 'Kein Platz zum Sichern'; return male(); } return lade(q.s); }
+    const [, f, art = ''] = GR()[d.g][1][d.i]; if (!art.includes('o') && !sichern()) { stand = 'Kein Platz zum Sichern, darum nicht ausgeführt'; return male(); }
+    if (art.includes('z')) { raus(); const t = f(); fertig(); if (typeof t === 'string') G.toast(t, 'bad'); } else { stand = f() || ''; if (ui.open === 'test') male(); } };
+
+  // ---------- Einschalten: fünfmal tippen
+  // pointerup statt click: Safari meldet schnelle Tipps auf reinen Text sonst nicht
+  let n = 0, t0 = 0, zr = 0; const text = () => `Version ${G.version}`, tipp = e => { const o = e.target.closest?.('#version, #berg header h2, #berg .ver'); if (!o) { n = 0; return; } const t = e.timeStamp || performance.now(); if (t - t0 > 2500) n = 0; t0 = t; n++; const z = o.id === 'version' ? o : document.querySelector('#berg .ver'); clearTimeout(zr);
+    if (n < 5) { if (n > 1 && z) { z.textContent = `Noch ${5 - n} ×`; zr = setTimeout(() => { z.textContent = text(); n = 0; }, 2600); } return; }
+    n = 0; if (o.id === 'version') { G.testAn = !G.testAn; schreib(L, AN, G.testAn ? 1 : null); o.textContent = `Test-Menü ist ${G.testAn ? 'ein' : 'aus'}`; return; } G.testAn = true; schreib(L, AN, 1); if (z) z.textContent = text(); setTimeout(() => { if (ui.open === 'menu') ui.test(); }, 60); }; document.addEventListener('pointerup', tipp);
+}
