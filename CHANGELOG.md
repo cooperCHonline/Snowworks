@@ -2,7 +2,7 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
-## 6.2 – 29.12.2026
+## 6.3 – 29.12.2026
 
 - Kleines Dorf hinter dem Parkplatz: Gasse mit zehn Häusern und Ställen, Kirche mit Turmuhr, Laternen und Bäumen
 
