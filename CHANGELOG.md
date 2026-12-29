@@ -2,6 +2,15 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.3 – 29.12.2026
+
+- Knöpfe unten: bei jedem Fahrzeug am gleichen Ort und mit Symbol, auf PC, Tablet und Handy. Von links nach rechts: Inventar, Kuppeln, Wechseln (Anhänger, Pflugbreite, Auswurf), Arbeiten (unten und oben, Schnecke, Pfosten), Aussteigen. Das Tempo steht darüber
+- Dunkel heisst: an. Was gerade nicht geht, ist blass, und beim Antippen steht, warum
+- Taste T wechselt jetzt überall, auch den Auswurf der Schneefräse. 4 geht weiterhin
+- Hilfe: Die Knöpfe sind mit Symbol erklärt
+- Beim Setzen von Pfosten und Tafeln haben die Knöpfe auch Symbole
+- Handy: Beim Aussteigen zieht man nicht mehr aus Versehen gleich die Ski an
+
 ## 7.2 – 29.12.2026
 
 - Deine Hütte ist jetzt heimelig: gedimmtes, warmes Licht, helle Inseln unter den Lampen, dunkle Ecken und Glut vom Ofen

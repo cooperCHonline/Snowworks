@@ -1,0 +1,32 @@
+/* Knöpfe unten: feste Plätze für alle Fahrzeuge, Symbol über dem Text. Logik in js/knoepfe.js */
+#dock.kn{--k:86px;--b:72px;--a:124px;--s:30px;--f:13px;--l:7px;gap:var(--l)}
+.sym{display:block;flex:none;width:var(--s,24px);height:var(--s,24px)}.sym svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.sym .f{fill:var(--akz,#ffc721)}.sym .a{stroke:var(--akz,currentColor)}.sym .k{stroke-width:2.8}.sym .p{fill:#fff}.sym .w{stroke:#fff;stroke-width:2.3}
+body #dock.kn #tools button,body #dock.kn #setz button,body[data-fz] #dock.kn #act{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:var(--k);height:var(--b);min-height:0;max-width:none;margin:0;padding:4px 3px;border-radius:14px;font:600 var(--f)/1.08 var(--schild);text-align:center;white-space:pre-line}
+body #dock.kn #tools button[hidden],body #dock.kn #act[hidden],body #dock.kn #speed[hidden]{display:none}
+body #dock.kn #tools button kbd,body #dock.kn #setz button kbd,body[data-fz] #dock.kn #act kbd{position:absolute;left:5px;top:5px;margin:0;padding:2px 5px;border:0;border-radius:6px;font:700 11px/1.1 var(--schild)}body #dock.kn #setz button kbd{background:#edeff2;color:var(--grau)}body #dock.kn #setz p{background:var(--papier);color:var(--tinte);height:auto;min-height:38px;box-shadow:var(--fall)}
+body #dock.kn #tools button,body #dock.kn #tools button.main,body #dock.kn #setz button{background:var(--papier);color:var(--tinte)}body #dock.kn #tools button:hover,body #dock.kn #setz button:hover{background:#f1f3f5}
+/* dunkel heisst: an */
+body #dock.kn #tools button[aria-pressed=true]{background:var(--tinte);color:#fff}body #dock.kn #tools button[aria-pressed=true] .a{stroke:var(--sonne)}body #dock.kn #tools button[aria-pressed=true] .f{fill:var(--sonne)}body #dock.kn #tools button[aria-pressed=true] kbd{background:#ffffff26;color:#fff}
+#dock.kn #tBlade,#dock.kn #tSki{--akz:currentColor}#dock.kn #tHitch,#dock.kn #tForm,#dock.kn #tKit:not([style*="--akz: "]){--akz:#cfe3f7}#dock.kn #tPut{--akz:#efd9b4}body[data-fz=cat] #dock.kn #tKit{--akz:#cfe3f7}#dock.kn #act{--akz:#fff}
+/* geht gerade nicht */
+body #dock.kn #tools button.geist{background:#ffffff8c;color:#1c1f2373;box-shadow:none}body #dock.kn #tools button.geist .sym{opacity:.55}body #dock.kn #tools button.geist kbd{opacity:.5}
+#dock.kn #act{gap:9px}#dock.kn #act .sym{--s:23px}#actK{display:none}body[data-fz] #actT{display:none}body[data-fz] #actK{display:block}body[data-fz] #act.hold #actK::after{content:" (halten)"}body[data-fz] #act.hold kbd::after{content:none}
+body[data-fz] #dock.kn #act{width:var(--a);font-weight:700;font-size:calc(var(--f) + 2px)}body[data-fz] #dock.kn #act .sym{width:var(--s);height:var(--s)}body[data-fz] #dock.kn #act.lang{font-size:calc(var(--f) - .5px)}
+#dock.kn #speed{display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;height:calc(var(--f) + 17px);padding:0 11px;border-radius:11px;font:700 calc(var(--f) + 3px)/1 var(--schild);white-space:nowrap}#dock.kn #speed::before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;opacity:.75;-webkit-mask:var(--uhr) center/contain no-repeat;mask:var(--uhr) center/contain no-repeat;--uhr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4.500 19a10 10 0 1 1 15 0M12 13l4-5'/%3E%3C/svg%3E")}
+/* Im Fahrzeug: ein Raster mit festen Spalten */
+body[data-fz] #dock.kn{display:grid;grid-template-columns:repeat(4,var(--k)) var(--a);grid-template-rows:auto auto;align-items:end;width:max-content;max-width:none}body[data-fz] #dock.kn #tools{display:contents}
+body[data-fz] #dock.kn #speed{grid-area:1/5}body[data-fz] #dock.kn #tPut{grid-area:2/1}body[data-fz] #dock.kn #tHitch{grid-area:2/2}body[data-fz] #dock.kn #tKit,body[data-fz] #dock.kn #tForm{grid-area:2/3}body[data-fz] #dock.kn #tBlade{grid-area:2/4}body[data-fz] #dock.kn #act{grid-area:2/5}
+body[data-menu] #dock.kn{display:none!important}
+/* Zu Fuss und auf Ski: Handlung oben, darunter Tempo und Ski */
+body:not([data-fz]) #dock.kn #tools{flex-direction:column;align-items:center;gap:var(--l)}
+/* Tablet und Handy */
+body.klein #dock.kn{--k:84px;--b:74px;--a:118px;--s:31px;--f:13.5px;max-width:none}
+body.klein:not([data-fz]) #dock.kn{flex-direction:column;align-items:flex-end}body.klein:not([data-fz]) #dock.kn #tools{align-items:flex-end;flex-wrap:nowrap;max-width:none}body.klein:not([data-fz]) #dock.kn #act{min-height:48px;max-width:min(236px,60vw);padding:8px 15px 8px 12px;text-align:left}body.klein #dock.kn #setz{justify-content:flex-end;max-width:min(520px,72vw)}
+@media(max-height:480px){body.klein #dock.kn{--k:68px;--b:63px;--a:94px;--s:27px;--f:11.5px;--l:6px}}
+@media(max-width:560px){body.klein #dock.kn{--k:65px;--b:63px;--a:92px;--s:27px;--f:11.5px;--l:6px}body.klein[data-fz] #dock.kn{grid-template-columns:repeat(2,var(--k)) var(--a)}body.klein[data-fz] #dock.kn #speed{grid-area:1/3}body.klein[data-fz] #dock.kn #tPut{grid-area:1/1}body.klein[data-fz] #dock.kn #tHitch{grid-area:1/2}body.klein[data-fz] #dock.kn #tKit,body.klein[data-fz] #dock.kn #tForm{grid-area:2/1}body.klein[data-fz] #dock.kn #tBlade{grid-area:2/2}body.klein[data-fz] #dock.kn #act{grid-area:2/3}}
+@media(max-width:374px){body.klein #dock.kn{--k:56px;--a:82px;--f:11px}}
+/* Hilfe */
+.knH{list-style:none;margin:0;padding:0;display:grid;gap:7px}.knH li{display:flex;align-items:center;gap:11px}.knH .sym{--s:44px;--akz:#ffc721;box-sizing:border-box;padding:8px;border-radius:11px;background:#fff;color:var(--tinte);box-shadow:0 0 0 1px #1015201a}.knH b{display:block;font-size:15px}.knH span{display:block;font-size:13.5px;line-height:1.25;color:var(--grau)}
+#panel .knH kbd{padding:1px 7px;border:0;border-radius:6px;background:#dfe3e7;color:var(--tinte);font:700 12px/1.35 var(--schild);margin-left:3px;vertical-align:1px}
+/* Schmales Fenster am PC: der Hinweis rechts unten macht Platz */
+@media(max-width:1060px){body[data-fz] #hinweis,body.setzt #hinweis{visibility:hidden}}
