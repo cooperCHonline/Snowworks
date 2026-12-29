@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.7 – 29.12.2026
+
+- Alle Schneetöffs haben hinten ein kleines oranges Blinklicht an einer dünnen Stange. Es blinkt dezent, solange du fährst, und geht im Stand aus
+
 ## 7.6 – 29.12.2026
 
 - Pistenschilder sehen aus wie echte: runde Blechtafeln am Metallpfosten, oben Farbe und Nummer, unten ein weisses Feld. Kein Holz mehr
