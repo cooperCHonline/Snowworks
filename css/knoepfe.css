@@ -30,3 +30,6 @@ body.klein:not([data-fz]) #dock.kn{flex-direction:column;align-items:flex-end}bo
 #panel .knH kbd{padding:1px 7px;border:0;border-radius:6px;background:#dfe3e7;color:var(--tinte);font:700 12px/1.35 var(--schild);margin-left:3px;vertical-align:1px}
 /* Schmales Fenster am PC: der Hinweis rechts unten macht Platz */
 @media(max-width:1060px){body[data-fz] #hinweis,body.setzt #hinweis{visibility:hidden}}
+/* Stick: grösser zum Treffen als er aussieht. Im Fahrzeug zeigt das helle Feld oben, wo es ganz gerade fährt */
+#stick::before{content:"";position:absolute;inset:-24px;border-radius:50%}
+body[data-fz] #stick::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from -11deg,#ffffff8c 0 22deg,#0000 22deg);-webkit-mask:radial-gradient(closest-side,#0000 60%,#000 61%);mask:radial-gradient(closest-side,#0000 60%,#000 61%)}#stick i{z-index:1}
