@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.7 – 29.12.2026
+
+- Zwei neue Häuser weiter unten an der Hauptstrasse: ein Bauernhaus mit Stall und ein Wohnhaus, abends mit Licht in den Fenstern
+- Hauptstrasse: Der Schneestreifen quer über der Fahrbahn ist weg
+
 ## 5.6 – 29.12.2026
 
 - Menü: Weiterspielen gross in Gelb unten rechts, Beenden daneben. Gäste und Finanzen stehen nur noch im Menü, nicht mehr beim Bauen
