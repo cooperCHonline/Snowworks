@@ -4,6 +4,10 @@ Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc)
 
 ## 6.2 – 29.12.2026
 
+- Kleines Dorf hinter dem Parkplatz: Gasse mit zehn Häusern und Ställen, Kirche mit Turmuhr, Laternen und Bäumen
+
+## 6.2 – 29.12.2026
+
 - Neu: Wer etwas kauft oder baut, sieht es in einem kurzen Film. Die Kamera zeigt zuerst den leeren Platz mit gelber Markierung. Dann fällt das Neue vom Himmel, schlägt im Schnee ein, und es staubt. Danach kommt «Gekauft!», und du siehst es aus drei Ansichten
 - Der Film dauert unter 10 Sekunden. Antippen, klicken oder eine Taste überspringt ihn
 - Im Film steht immer, wo das Neue ist, zum Beispiel «In der Garage, Tor 3»
