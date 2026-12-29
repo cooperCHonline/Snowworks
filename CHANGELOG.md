@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 6.6 – 29.12.2026
+
+- Neues Titelbild: strahlender Tag, grüner Bully und Schneetöff auf der Piste zwischen Sesselbahn und Gondel. Die Bahnen und Skifahrer fahren, Wolken ziehen, der Schnee glitzert
+- Eigene Fassung für das Handy hochkant
+- Das Titelbild steht schon beim Laden da
+- Weniger Leistung und Akku: Die 3D-Welt ruht, bis du startest
+
 ## 6.5 – 29.12.2026
 
 - Test-Menü: im Kartenmenü fünfmal auf die Versionsnummer tippen. Geld, Tageszeit, Wetter, Schnee, Gäste, Pannen, Ruf, Ausbau, Orte und Filme zum Ausprobieren
