@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 7.4 – 29.12.2026
+
+- Inventar: Die Farben sind wieder farbig statt weiss, auf PC und Handy, auch im Funpark
+- Inventar: Was gewählt ist, leuchtet wieder gelb. Der Farbstreifen bei «Nächste Piste» ist zurück
+- Handy quer: Vorschau, Farben und «Nehmen und setzen» bleiben immer im Bild, nur die Liste links scrollt
+
 ## 7.3 – 29.12.2026
 
 - Knöpfe unten: bei jedem Fahrzeug am gleichen Ort und mit Symbol, auf PC, Tablet und Handy. Von links nach rechts: Inventar, Kuppeln, Wechseln (Anhänger, Pflugbreite, Auswurf), Arbeiten (unten und oben, Schnecke, Pfosten), Aussteigen. Das Tempo steht darüber
