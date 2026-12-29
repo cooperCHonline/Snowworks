@@ -108,3 +108,26 @@ body.bergan #drehen,body.bau #drehen{display:none!important}
 #bau h2,#bau h3,#bau .stufen b{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media (orientation:portrait) and (min-width:600px) and (max-width:1100px){#bau .k3 .ka h3,#bau .k4 .ka h3{font-size:clamp(23px,4vw,40px)}}
 #bau.b .geld b,#bau.b .geld span{text-shadow:0 0 12px #0b1728,0 0 4px #0b1728}
+
+/* ---- Handy: kompakter, das Kartenmenü passt immer ganz ins Bild und scrollt nicht. dvh zählt nur, was der Browser wirklich zeigt */
+#bau main,#bau section,#bau .stufen,#bau nav{overscroll-behavior:contain}#bau main,#bau section{touch-action:pan-y}#berg,#berg *{touch-action:manipulation}
+@media (orientation:portrait) and (max-width:1100px){#bau nav,#bau .stufen{touch-action:pan-x}
+#berg .bsp{overflow:hidden}#berg .auf{flex:0 1 auto;min-height:0;overflow:hidden}}
+@media (orientation:portrait) and (max-width:599px){
+#bau header,#berg header{top:var(--o)}#bau h2,#berg h2{font-size:clamp(34px,10vw,46px)}#bau h2::after,#berg h2::after{margin-top:.13em}#bau .geld,#berg .geld{top:var(--o)}#bau .geld b,#berg .geld b{font-size:22px}#bau .geld span,#berg .geld span{font-size:13px;margin-top:4px}
+#berg{--mh:min(43dvh,calc(100dvh - 356px - env(safe-area-inset-bottom)))}body.bergan #map.big{height:calc(min(43dvh,100dvh - 356px - env(safe-area-inset-bottom)) + 4px)!important}
+#berg .bsp{gap:8px;padding-top:2px}#berg .gr{display:grid;grid-template-columns:1fr 1fr;gap:4px 0}#berg .gr button{min-height:40px;padding-left:13px;gap:8px;flex-wrap:nowrap;white-space:nowrap}#berg .gr b{font-size:24px}#berg .gr .gg{grid-column:1/-1;min-height:52px;padding-left:13px}#berg .gr .gg b{font-size:46px}#berg .gr span{font-size:13px;margin-left:auto;padding:0 8px 0 0}#berg .gr .gg span{padding-right:0;font-size:14px}#berg .gr [data-a=zu]:not(:has(+[data-a=arbeit])){grid-column:1/-1}#berg .gr [data-a=geldM] span{display:none}
+#berg .kl{padding-left:17px;gap:0 22px}#berg .kl b{font-size:18px}#berg .kl button{min-height:36px}#berg .auf{padding-left:17px}#berg .auf h3{font-size:17px;margin-bottom:5px}#berg .auf li{font-size:13.5px;line-height:1.3}#berg .ende{margin-left:17px;min-height:38px;font-size:18px!important}
+#berg .leg{top:calc(var(--mh) - 48px);gap:6px}#berg .leg button{font-size:15px!important;min-height:34px!important;padding:0 11px!important}body.kvoll #berg .leg{top:auto}
+#bau nav{top:calc(var(--o) + 56px);height:44px;gap:18px}#bau nav button{height:44px;min-height:44px;border-bottom-width:3px}#bau nav b,#bau nav [aria-pressed=true] b{font-size:22px!important}#bau nav span{font-size:13px}
+#bau main{top:calc(var(--o) + 110px);bottom:calc(var(--u) + 40px)}#bau .kacheln{gap:8px;grid-auto-rows:minmax(126px,1fr)}#bau .ka h3,#bau .k4 h3{font-size:20px}#bau .ka div{padding:9px 10px}#bau .ka p{font-size:12.5px;margin-top:5px;gap:1px}#bau .ka i{margin-top:6px}#bau .ka u{height:4px}#bau .ka em{font-size:13px;padding:4px 7px}
+#bau .raus{bottom:calc(var(--u) - 10px);padding:0!important;min-height:44px}#bau .raus b{font-size:21px}
+#bau .held{height:40dvh}#bau.b .bk{background:linear-gradient(180deg,#0b1728c4,#0b172800 15dvh,#0b172800 20dvh,#0b1728c9 35dvh,#0b1728 40dvh)}#bau.b header{bottom:calc(60dvh - 2px)}#bau.b h2{font-size:clamp(30px,8.6vw,42px)}#bau .weg{font-size:15px}
+#bau section{top:calc(40dvh + 10px);bottom:calc(var(--u) + 126px)}#bau .text{font-size:15px;line-height:1.35}#bau section dl{margin-top:9px;gap:5px}#bau section dl div{font-size:14px}#bau .kauf,#bau .zust{font-size:25px;min-height:46px;padding-block:7px}#bau .zust{font-size:20px}#bau .team{margin-top:10px;grid-template-columns:52px auto 52px}#bau .team button{height:48px;font-size:30px}#bau .team strong{font-size:28px}
+#bau .stufen{height:116px;gap:8px}#bau .stufen li{flex-basis:118px}#bau .stufen li img{height:56px!important}#bau .stufen b{font-size:15.5px!important;padding:6px 8px 0!important;line-height:1.05!important}#bau .stufen small{font-size:12.5px!important;padding:3px 8px 6px!important}#bau .stufen .nr{font-size:15px;padding:3px 7px}
+#bau .blatt{padding:14px}#bau .blatt .reihe_{gap:20px}
+}
+@media (orientation:landscape) and (max-height:520px){#bau nav{touch-action:pan-y}#bau .stufen{touch-action:pan-y}
+#berg .bsp{overflow:hidden;gap:4px;top:calc(var(--o) + 46px)}#berg .auf{flex:0 1 auto;min-height:0;overflow:hidden}#berg .gr{display:grid;grid-template-columns:auto 1fr;gap:2px 0}#berg .gr button{min-height:34px;white-space:nowrap}#berg .gr .gg{grid-column:1/-1;min-height:42px}#berg .gr .gg b{font-size:38px}#berg .gr b{font-size:22px}#berg .gr [data-a=zu]:not(:has(+[data-a=arbeit])){grid-column:1/-1}#berg .gr [data-a=geldM] span{display:none}#berg .kl button{min-height:32px}#berg .kl b{font-size:17px}#berg .ende{min-height:32px;margin-top:auto}#berg .leg button{font-size:15px!important;min-height:34px!important;padding:0 11px!important}
+#bau h2,#berg h2{font-size:clamp(28px,8.8vh,38px)}#bau nav{top:calc(var(--o) + 46px)}#bau main{top:calc(var(--o) + 46px)}#bau nav button{height:36px;min-height:36px}#bau .kacheln{grid-auto-rows:minmax(118px,1fr)}}
+@media (orientation:portrait) and (max-width:599px),(orientation:landscape) and (max-height:520px){#berg .auf{-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent);padding-bottom:12px}}

@@ -73,6 +73,6 @@
     B.use('gummi').rbox(DK, .46, .32, .016, 0, .385, -1.60, .006, .30); B.use('metall').rbox(GR, .09, .06, .20, 0, .43, -1.50, .012).cyl(ZNK, .018, .018, .11, 0, .46, -1.56, 0, 0, 0, 10);
     lenker(B, g, { hoch: -.015, pol: DK }); B.use('matt').tube(0x1a1d21, [[-.24, 1.045, .145], [-.15, 1.0, .205], [0, .975, .235], [.15, 1.0, .205], [.24, 1.045, .145]], .034, 26, 12); for (const s of [-1, 1]) { B.use('matt').loft(0x1a1d21, [[.15, s * .405, .875, .055, .038, 4], [.18, s * .405, .875, .068, .050, 4], [.215, s * .400, .875, .030, .020, 3]], { axis: 'z', seg: 16 }); B.tube(DK, [[s * .345, .80, .22], [s * .385, .84, .20]], .012, 5, 6); }
     for (const s of [-1, 1]) { const x = s * .47; vorderski(B, x, { bu: DK, laenge: 1.0, breit: .088, z: .96 }); vorderlenk(B, s, x, .96, { arm: 0x1d2126, sp: 0x1d2126, fe: 0x2b3036 }); }
-    fahrwerk(B, .42, -1.24, .028, { sch: 0x9aa3aa, arm: 0x59636c }); raupe(g, .42, .028, -1.24, 36); for (const s of [-1, 1]) { const t = schrift(g, 'COOPER SNOW', '#f1f3f4', .34, .062, [s * .2095, .745, -.80], s); t.rotateX(0); }
+    fahrwerk(B, .42, -1.24, .028, { sch: 0x9aa3aa, arm: 0x59636c }); raupe(g, .42, .028, -1.24, 36); for (const s of [-1, 1]) { const t = schrift(g, 'SNOWWORKS', '#f1f3f4', .34, .062, [s * .2095, .745, -.80], s); t.rotateX(0); }
     g.add(B.mesh(G.mat.klein), Lg.mesh(G.mat.glow, false)); g.exhaust = [.24, .33, .55]; return g; };
 }
