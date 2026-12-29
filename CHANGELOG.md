@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 5.9 – 29.12.2026
+
+- Gute Nacht: Über dem Wecker steht jetzt «Wann willst du aufstehen?», auch auf dem Handy im Querformat
+- Gute Nacht: Schrift kleiner, die Zeiten brechen nicht mehr um, nichts scheint durch
+
 ## 5.8 – 29.12.2026
 
 - Menü auf dem Handy: Finanzen steht auf einer eigenen Zeile
