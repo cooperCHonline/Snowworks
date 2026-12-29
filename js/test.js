@@ -1,4 +1,4 @@
-// Test-Menü: fünfmal auf die Versionsnummer tippen (Titelbild) oder fünfmal auf «Dein Berg» (Kartenmenü). Danach steht im Kartenmenü der Punkt «Test».
+// Test-Menü: im Kartenmenü fünfmal auf die Versionsnummer tippen, dann auf «Beenden». Danach steht im Kartenmenü der Punkt «Test», bis man ihn im Test-Menü wieder ausschaltet.
 // Vor der ersten Änderung wird der Spielstand gesichert, «Alles rückgängig» holt genau diesen Stand zurück
 {
   const $ = id => document.getElementById(id), ui = G.ui, AN = 'cooper.test', SICH = 'cooper.test.vorher', PKT = 'cooper.test.punkt', SCHR = 'cooper.test.schritte', WEITER = 'cooper.test.weiter', MARKE = 'snowworks.sync', PI = Math.PI;
@@ -54,9 +54,9 @@
     const [, f, art = ''] = GR()[d.g][1][d.i]; if (!art.includes('o') && !sichern()) { stand = 'Kein Platz zum Sichern, darum nicht ausgeführt'; return male(); }
     if (art.includes('z')) { raus(); const t = f(); fertig(); if (typeof t === 'string') G.toast(t, 'bad'); } else { stand = f() || ''; if (ui.open === 'test') male(); } };
 
-  // ---------- Einschalten: fünfmal tippen
+  // ---------- Einschalten: im Kartenmenü fünfmal auf die Version (sie wird gelb), dann innert zehn Sekunden auf «Beenden»
   // pointerup statt click: Safari meldet schnelle Tipps auf reinen Text sonst nicht
-  let n = 0, t0 = 0, zr = 0; const text = () => `Version ${G.version}`, tipp = e => { const o = e.target.closest?.('#version, #berg header h2, #berg .ver'); if (!o) { n = 0; return; } const t = e.timeStamp || performance.now(); if (t - t0 > 2500) n = 0; t0 = t; n++; const z = o.id === 'version' ? o : document.querySelector('#berg .ver'); clearTimeout(zr);
-    if (n < 5) { if (n > 1 && z) { z.style.minWidth ||= Math.ceil(z.offsetWidth) + 'px'; z.style.boxSizing = 'border-box'; z.style.textAlign = o.id === 'version' ? 'right' : 'left'; z.textContent = `Noch ${5 - n} ×`; zr = setTimeout(() => { z.textContent = text(); n = 0; }, 2600); } return; }
-    n = 0; if (o.id === 'version') { G.testAn = !G.testAn; schreib(L, AN, G.testAn ? 1 : null); o.textContent = `Test-Menü ist ${G.testAn ? 'ein' : 'aus'}`; return; } G.testAn = true; schreib(L, AN, 1); if (z) z.textContent = text(); setTimeout(() => { if (ui.open === 'menu') ui.test(); }, 60); }; document.addEventListener('pointerup', tipp);
+  let n = 0, t0 = 0, bis = 0, zr = 0; const scharf = an => { bis = an ? performance.now() + 10000 : 0; clearTimeout(zr); if (an) zr = setTimeout(() => scharf(false), 10000); document.querySelector('#berg .ver')?.classList.toggle('an', an); };
+  document.addEventListener('pointerup', e => { if (!e.target.closest?.('#berg .ver')) { n = 0; return; } const t = e.timeStamp || performance.now(); if (t - t0 > 2500) n = 0; t0 = t; if (++n >= 5) { n = 0; scharf(true); } });
+  document.addEventListener('click', e => { if (!bis || performance.now() > bis || !e.target.closest?.('#berg .ende')) return; e.preventDefault(); e.stopImmediatePropagation(); scharf(false); G.testAn = true; schreib(L, AN, 1); G.audio.click(); ui.test(); }, true);
 }
