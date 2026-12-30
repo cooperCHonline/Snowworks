@@ -23,10 +23,12 @@
   G.nachfrage = (p = G.preis) => clamp(p < 1 ? p ** -.45 : p ** -(1.9 - .14 * G.rep), .35, 1.4);
 
   // ---------- Gezählte und sichtbare Gäste
-  const SICHT = [75, 150, 230, 320]; // mehr passen je nach Ausbau nicht bequem an die Lifte
-  G.sichtbar = n => { const v = Math.min(n, SICHT[G.stage - 1], G.low ? 210 : 320); return [Math.round(v), Math.max(1, n / Math.max(1, v))]; };
+  const SICHT = [75, 110, 125, 140]; // so viele Leute sieht man höchstens an einem Tag, sonst wird es zu voll. Bezahlt wird für alle (G.kopf)
+  G.sichtbar = n => { const v = Math.min(n, SICHT[G.stage - 1], G.low ? 115 : 140); return [Math.round(v), Math.max(1, n / Math.max(1, v))]; };
   // Bessere Bahnen und grosse Gebäude ziehen mehr Leute an
   G.ausbauFaktor = () => 1 + (G.kindOf(0) === 'buegel' ? .04 : 0) + (G.up.lift1 && G.kindOf(1) === 'buegel' ? .04 : 0) + (G.up.lift2 && G.kindOf(2) === 'sessel4' ? .14 : 0) + (G.up.kasse4 ? .08 : 0) + (G.up.lodge ? .08 : 0);
+  // Am Kiosk stehen bei weniger Figuren weniger Leute an, darum zählt ein Gast dort nicht ganz so viel wie an der Kasse. So bleiben die Einnahmen gleich
+  G.kioskKopf = () => { const n = G.want || 1, a = Math.max(1, n / Math.min(n, [75, 150, 230, 320][G.stage - 1], G.low ? 210 : 320)); return a + .3 * Math.max(0, G.kopf - a); };
   G.gaesteDa = () => Math.round(G.guests.length * G.kopf);
 
   // ---------- Vorschlag vor dem Tagesstart
