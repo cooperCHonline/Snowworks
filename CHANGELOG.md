@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.4 – 30.12.2026
+
+- Vor den Liften steht man wieder an: Wie lange, hängt davon ab, wie viele Leute deine Lifte befördern können
+- Mehr Leute auf den Pisten und in den Bahnen, schon ab dem Vormittag
+- Finanzen zeigen, wie viele Gäste deine Lifte am Tag schaffen
+
 ## 11.3 – 30.12.2026
 
 - Karte im Menü übersichtlicher: Die Schilder stehen links und rechts neben dem Skigebiet, eine feine Linie zeigt zum Ort. Nichts liegt mehr übereinander oder hinter Knöpfen
