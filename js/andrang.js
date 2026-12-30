@@ -30,5 +30,5 @@
   G.andrangTick = dt => { if (!gross()) return; if ((sT -= dt) < 0) { sT = 1; last = G.auslastung(); T = stehen(); }
     if ((zT -= dt) > 0 || G.kopf < 1.25 || G.hour < 9.12 || G.hour > 15.1 || !G.liftOpen || G.guests.length >= G.sicht * .9 * kurve(DA, G.hour)) return; zT = .7;
     const c = G.cam.position, L = G.lifts.filter(l => G.liftOffen(l) && G.wege(G.pistes[l.i]).length && Math.hypot(l.b.x - c.x, l.b.z - c.z) > 75); if (!L.length) return; let r = Math.random() * L.reduce((a, l) => a + wo[l.i], 0), i = 0; while ((r -= wo[L[i].i]) > 0 && i < L.length - 1) i++;
-    const l = L[i], g = G.spawnGroup(); g.bezahlt = true; g.fahrten = 1 + (Math.random() * 3 | 0); g.m.forEach((o, n) => { o.runs = g.fahrten; o.skis = true; o.fed = Math.random() < .2; o.pos.set(l.b.x + (n % 2) * .9 - .4, 0, l.b.z - .8 * (n >> 1)); o.pos.y = G.surf(o.pos.x, o.pos.z); o.yaw = l.yaw + Math.PI; o.abfahrt(G.pistes[l.i]); }); };
+    const l = L[i], g = G.spawnGroup(); g.bezahlt = true; g.fahrten = 1 + (Math.random() * 3 | 0); g.m.forEach((o, n) => { o.runs = g.fahrten; o.skis = true; o.fed = Math.random() < .2; const q = 3 + n * 1.1; o.pos.set(l.b.x + l.side.x * l.o - l.dir.x * q, 0, l.b.z + l.side.z * l.o - l.dir.z * q); o.pos.y = G.surf(o.pos.x, o.pos.z); o.yaw = l.yaw + Math.PI; o.abfahrt(G.pistes[l.i]); G.ausstieg(o, l); }); };
 }
