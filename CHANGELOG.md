@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.6 – 30.12.2026
+
+- Preise in echten Verhältnissen: Die Gondelbahn ist mit Abstand das Teuerste und das grosse Fernziel. Danach kommen Gipfelbeiz, Talstation, Vierersesselbahn und Bergrestaurant. Fahrzeuge kosten immer weniger als eine Sesselbahn
+- Bessere Lifte und grosse Gebäude ziehen mehr Gäste an: Wer in den Berg investiert, hat die Gondel schneller als wer nur spart
+
 ## 10.5 – 30.12.2026
 
 - Schneller Anfang: Die ersten Geräte, der Kiosk und die ersten Lifte sind viel günstiger, und vom ersten Tag an kommen mehr Gäste. Der zweite Lift steht schon nach rund 45 Minuten

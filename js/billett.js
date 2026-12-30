@@ -25,6 +25,8 @@
   // ---------- Gezählte und sichtbare Gäste
   const SICHT = [75, 150, 230, 320]; // mehr passen je nach Ausbau nicht bequem an die Lifte
   G.sichtbar = n => { const v = Math.min(n, SICHT[G.stage - 1], G.low ? 210 : 320); return [Math.round(v), Math.max(1, n / Math.max(1, v))]; };
+  // Bessere Bahnen und grosse Gebäude ziehen mehr Leute an
+  G.ausbauFaktor = () => 1 + (G.kindOf(0) === 'buegel' ? .04 : 0) + (G.up.lift1 && G.kindOf(1) === 'buegel' ? .04 : 0) + (G.up.lift2 && G.kindOf(2) === 'sessel4' ? .14 : 0) + (G.up.kasse4 ? .08 : 0) + (G.up.lodge ? .08 : 0);
   G.gaesteDa = () => Math.round(G.guests.length * G.kopf);
 
   // ---------- Vorschlag vor dem Tagesstart
