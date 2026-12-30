@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.3 – 30.12.2026
+
+- Zufriedenheit zählt jetzt: Wer zufrieden ist, kommt wieder und bringt Freunde mit. Wer verärgert ist, bleibt weg. Das gilt in der Karriere ab Tag 4
+- Neuer Feierabend: links die Gäste mit den Gründen, rechts die Finanzen mit allen Einnahmen und Ausgaben, darunter die Vorschau für morgen
+
 ## 9.2 – 30.12.2026
 
 - Dunst im Tal: Hinter dem Dorf gehen Talboden und Berge weich ineinander über, statt an einer harten weissen Kante zu enden
