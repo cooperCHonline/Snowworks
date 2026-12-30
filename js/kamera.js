@@ -18,7 +18,7 @@
   const abstand = () => { const l = P.lift; return (P.mode === 'ride' ? l.kind === 'gondel' ? 8.5 : l.t === 2 ? 5.6 : 4.6 : 3.9) * zoom * (innerWidth < innerHeight ? 1.12 : 1); };
 
   const u0 = G.updatePlayer; G.updatePlayer = dt => {
-    u0(dt); const c = P.cam, p = P.pos; if (!c || G.title) return; if (!base) { base = V3(); o = V3(); w = V3(); letzt = V3(); q = new THREE.Quaternion(); e = new THREE.Euler(); }
+    u0(dt); if (P.mode === 'walk' && dt > 0) { /* weiches Tempo, Sprung und Neigung in der Kurve für die eigene Figur */ const t = P.gang ||= { v: 0, h: 0, r: 0, y: P.yaw }, y = gier ?? P.yaw, d = G.angDiff(t.y, y) / dt; t.y = y; t.v = G.damp(t.v, P.vel ? Math.hypot(...P.vel) : 0, 9, dt); t.h = G.damp(t.h, P.air > .05 ? 1 : 0, 16, dt); t.r = G.damp(t.r, G.clamp(-d * t.v * .009, -.13, .13), 5, dt); } const c = P.cam, p = P.pos; if (!c || G.title) return; if (!base) { base = V3(); o = V3(); w = V3(); letzt = V3(); q = new THREE.Quaternion(); e = new THREE.Euler(); }
     // Umschalten zwischen Laufen, Fahren und Ansichten: kurz weich hinüber statt hart geschnitten
     if (modus !== P.mode && P.mode === 'ride' && art === 'third' && P.lift.t === 2) P.yaw = P.lift.yaw + (P.seat < P.lift.cap / 2 ? -1.05 : 1.05); /* im Sessel schräg von der Seite, sonst verdeckt ihn die Lehne */
     if (modus !== P.mode || wahl !== art) { if (!sofort && modus && letzt.distanceTo(p) < 30) ueb = { t: 0, o: letzt.clone().sub(p), q: q.clone() }; modus = P.mode; wahl = art; }
@@ -48,7 +48,7 @@
 
   // Eigene Figur beim Laufen, Warten und Mitfahren
   const g0 = G.playerFigure; G.playerFigure = () => { const f = g0(); if (f && !fig && !kino() && !fuss()) return null; if (f || kino() || G.title || !fig || !fuss()) return f; const b = { pos: P.pos, yaw: gier ?? P.yaw, look: P.look, size: 1.03, nah: true, id: 3, pose: 0, amp: 0, phase: G.U.uTime.value }, v = P.vel ? Math.hypot(...P.vel) : 0;
-    if (P.mode === 'walk') { b.phase = P.bob || 0; b.amp = Math.min(1, v / 2.4); b.rennt = G.clamp((v - 2.4) / 2.6, 0, 1); b.hoch = P.air > .05; b.greift = v < .4 && (G.keys.KeyE || G.keys.Act) && !document.getElementById('act').hidden; return b; }
+    if (P.mode === 'walk') { const t = P.gang || { v, h: 0, r: 0 }; b.phase = P.bob || 0; b.geht = t.v; b.amp = .55 * G.ss(.12, 1.1, t.v); b.hoch = t.h > .02 ? t.h : 0; b.roll = t.r; b.greift = v < .4 && (G.keys.KeyE || G.keys.Act) && !document.getElementById('act').hidden; return b; }
     if (P.mode === 'wait') return { ...b, pose: 1 }; const l = P.lift; return { ...b, yaw: l.yaw + (l.kind === 'gondel' && P.seat >= 4 ? PI : 0), pose: l.t === 2 ? 3 : 4, seil: l.t === 0, seat: P.seat, pitch: l.t === 2 ? 0 : -.05 }; };
 
   G.kamera = { get art() { return art; }, get name() { return ART[art]; }, get third() { return art === 'third'; }, sofort: () => { sofort = true; ueb = null; },
