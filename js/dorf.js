@@ -13,9 +13,21 @@
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I);
     const m = new THREE.Mesh(g, G.share(new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide }), s => { s.uniforms.uN = { value: G.noiseTex }; s.uniforms.uAs = G.asphalt ||= { value: G.noiseTex }; s.uniforms.uAk = G.asphaltK ||= { value: 0 }; s.vertexShader = 'varying vec3 vRW; varying vec2 vRU;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRW = position; vRU = uv;');
       s.fragmentShader = 'varying vec3 vRW; varying vec2 vRU; uniform sampler2D uN, uAs; uniform float uAk;\n' + s.fragmentShader.replace('#include <map_fragment>', `
-        vec2 p = vRW.xz; float n1 = texture2D(uN, p * .045).b, n2 = texture2D(uN, p * .21).b, n3 = texture2D(uN, p * 1.3).a, ed = min(${(w / 2).toFixed(2)} - abs(vRU.x), vRU.y + .2);
-        ${kind === 2 ? `float tr = smoothstep(.42, .66, n1 * .55 + n2 * .45); vec3 c = mix(vec3(.86, .885, .92), vec3(.66, .68, .71), tr * .75); c *= .93 + .11 * n2; c = mix(c, vec3(.42, .36, .30), smoothstep(.70, .96, n3) * .30 * (.35 + tr)); c = mix(c, vec3(.94, .955, .98), smoothstep(.60, .80, texture2D(uN, p * .11 + 3.7).b) * .55); diffuseColor = vec4(c, smoothstep(.0, 2.4, ed + (n2 - .5) * 1.8) * .93);` : kind ? `vec3 c = mix(vec3(.38, .33, .28), vec3(.60, .58, .56), smoothstep(.34, .62, n2 * .6 + n1 * .4)); c *= .88 + .2 * n2; c = mix(c, vec3(.18, .15, .13), step(.88, n3) * .7); diffuseColor = vec4(c, smoothstep(.0, .5, ed + (n2 - .5) * .7) * .94);`
-        : `float tr = ${w < 8 ? 'smoothstep(.55, .15, abs(abs(abs(vRU.x) - 1.25) - .72))' : 'smoothstep(.40, .58, n1)'}; vec3 c = vec3(.125, .130, .142) * (.80 + .4 * n2) + step(.93, n3) * .03; vec3 af = texture2D(uAs, p * .24).rgb; c = mix(c, af * af * (.70 + .5 * n1), uAk); float sl = smoothstep(.50, .66, n2 * .55 + n1 * .55 - tr * .10 + smoothstep(1.1, .0, ed) * .22); c = mix(c, vec3(.50, .53, .58), sl * .55); c = mix(c, vec3(.10, .105, .118), tr * .35); diffuseColor = vec4(c, smoothstep(.0, .55, ed + (n2 - .5) * .9));`}`); }));
+        // Längs der Strasse gezogene Schlieren statt runder Flecken: o quer, vRU.y längs
+        vec2 p = vRW.xz; float o = vRU.x, n1 = texture2D(uN, p * .045).b, n2 = texture2D(uN, p * .21).b, n3 = texture2D(uN, p * .9).b, ed = min(${(w / 2).toFixed(2)} - abs(o), vRU.y + .2);
+        vec2 lq = ${w < 8 ? 'vec2(o, vRU.y)' : 'vec2(p.y, p.x)'}; float s1 = texture2D(uN, lq * vec2(.30, .065)).b, s2 = texture2D(uN, lq * vec2(.95, .20) + .37).b, fern = 1. - smoothstep(12., 45., length(cameraPosition - vRW));
+        ${kind ? `// Festgetretener Schnee: hell, in den Spuren glatter und etwas grauer, nur wenig Splitt
+          float tr = ${kind === 2 || w > 8 ? 'smoothstep(.36, .62, s1 * .6 + n1 * .4)' : w > 5 ? 'smoothstep(.62, .12, abs(abs(o) - 1.15))' : 'smoothstep(1.05, .15, abs(o))'};
+          vec3 c = mix(vec3(.80, .82, .85), vec3(.50, .505, .515), tr * (.45 + .75 * s1)); c *= .90 + .10 * n2 + .13 * s2;
+          float dr = smoothstep(.50, .74, s2 * .55 + s1 * .45) * (.25 + .75 * tr); c = mix(c, vec3(.40, .35, .30), dr * .60);
+          c = mix(c, vec3(.27, .23, .20), smoothstep(.62, .74, n3) * (.15 + .5 * tr) * .40 * fern); // Splitt, nur nah
+          diffuseColor = vec4(c, smoothstep(.0, ${kind === 2 ? '2.4' : '.9'}, ed + (n2 - .5) * ${kind === 2 ? '1.8' : '.8'}) * .95);`
+        : `// Asphalt: Fahrspuren nass und dunkel, dazwischen Matsch, am Rand und in der Mitte liegt Schnee
+          float tr = ${w < 8 ? 'smoothstep(.62, .16, abs(abs(abs(o) - 1.25) - .72))' : 'smoothstep(.40, .60, s1 * .6 + n1 * .4)'};
+          vec3 af = texture2D(uAs, p * .24).rgb; float ag = mix(.40, dot(af, vec3(.34)), uAk); vec3 c = vec3(.198, .201, .186) * (.55 + ag * 1.05); c = mix(c, vec3(.113, .116, .107) * (.70 + ag * .75), tr * .75);
+          float sl = s1 * .50 + s2 * .34 + n1 * .20 + smoothstep(1.25, .05, ed) * .34${w < 8 ? ' + smoothstep(.50, .0, abs(o)) * .10' : ''} - tr * .17;
+          vec3 ma = mix(vec3(.27, .262, .258), vec3(.40, .40, .41), n3); c = mix(c, ma, smoothstep(.47, .58, sl) * .80); c = mix(c, vec3(.80, .835, .89) * (.88 + .18 * n3), smoothstep(.585, .70, sl) * .92);
+          diffuseColor = vec4(c, smoothstep(.0, .6, ed + (n2 - .5) * .9));`}`); }));
     m.receiveShadow = true; m.renderOrder = kind ? 1 : .5; return m;
   };
   // Schneemaden vom Pflug am Strassenrand

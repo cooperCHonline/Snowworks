@@ -22,6 +22,12 @@
     U.uSunDir.value = new THREE.Vector3(0, 1, 0); U.uBlink.value = new THREE.Vector4(0, 0, 0, 0); U.uFogSun.value = new THREE.Color(); U.uZen.value = new THREE.Color(); U.uHor.value = new THREE.Color(); U.uSunCol.value = new THREE.Color(); U.uPanoW.value = new THREE.Vector3(1, 0, 0); U.uPanoK.value = new THREE.Vector3(0, 0, 0);
     { const e = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); e.needsUpdate = true; for (const k of ['holz', 'asphalt']) { G[k] = { value: e }; G[k + 'K'] = { value: 0 }; } }
     const C = THREE.ShaderChunk;
+    // Farbstimmung ohne eigenen Durchgang (die hohe Grafik macht das in fx.js): etwas mehr Farbe und Kontrast, helle Töne warm
+    if (G.low) C.colorspace_fragment += `
+      #ifdef TONE_MAPPING
+      { vec3 c = clamp(gl_FragColor.rgb, 0., 1.); float l = dot(c, vec3(.30, .58, .12)); c = max(mix(vec3(l), c, mix(1.22, .86, clamp((c.b - c.r) * 5., 0., 1.))), 0.); // Blau nicht verstärken, sonst werden Schatten und Nacht violett
+        c = mix(c, c * c * (3. - 2. * c), .34); gl_FragColor.rgb = c * mix(vec3(1.), vec3(1.015, 1.004, .985), smoothstep(.2, .75, l)); }
+      #endif`;
     C.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
     C.fog_vertex = '#ifdef USE_FOG\nvFogW = mvPosition.xyz * mat3(viewMatrix);\n#endif';
     C.fog_pars_fragment = '#ifdef USE_FOG\nvarying vec3 vFogW; uniform vec3 fogColor; uniform float fogDensity; uniform vec3 uSunDir; uniform vec3 uFogSun; uniform float uFogH; uniform vec4 uBlink;\n#endif';
@@ -71,6 +77,9 @@
     // Höhen und Neigung für die Grafikkarte
     const hd = new Float32Array(401 * NZ * 4), hv = new THREE.Vector3(); for (let j = 0, k = 0; j < NZ; j++) for (let i = 0; i < 401; i++, k++) { G.normal((i - 200) * 2 + CX, j * 2 + ZN, hv, 2); hd[k * 4] = near[k]; hd[k * 4 + 1] = hv.x; hd[k * 4 + 2] = hv.y; hd[k * 4 + 3] = hv.z; }
     const hT = new THREE.DataTexture(hd, 401, NZ, THREE.RGBAFormat, THREE.FloatType); hT.minFilter = hT.magFilter = THREE.NearestFilter; hT.needsUpdate = true;
+    // Mulden und Kuppen: Höhe gegen den Durchschnitt der Umgebung (klein und gross), einmal beim Laden gerechnet
+    const muld = (() => { const W = 401, d = new Uint8Array(W * NZ), a = new Float32Array(W * NZ), weich = R => { const t = new Float32Array(W * NZ), o = new Float32Array(W * NZ), n = 2 * R + 1; for (let j = 0; j < NZ; j++) { let q = 0; for (let i = -R; i <= R; i++) q += near[j * W + Math.min(W - 1, Math.max(0, i))]; for (let i = 0; i < W; i++) { t[j * W + i] = q / n; q += near[j * W + Math.min(W - 1, i + R + 1)] - near[j * W + Math.max(0, i - R)]; } } for (let i = 0; i < W; i++) { let q = 0; for (let j = -R; j <= R; j++) q += t[Math.min(NZ - 1, Math.max(0, j)) * W + i]; for (let j = 0; j < NZ; j++) { o[j * W + i] = q / n; q += t[Math.min(NZ - 1, j + R + 1) * W + i] - t[Math.max(0, j - R) * W + i]; } } return o; };
+      for (const [R, k] of [[4, .55], [13, .16]]) { const b = weich(R); for (let i = 0; i < a.length; i++) a[i] += G.clamp((near[i] - b[i]) * k, -1, 1); } for (let i = 0; i < a.length; i++) d[i] = 128 + G.clamp(a[i], -1, 1) * 127; const t = new THREE.DataTexture(d, W, NZ, THREE.RedFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; })();
     // Tiefschnee: Höhe über dem festen Boden, aus der Schneekarte (Kanal A) und leichten Wellen
     const PH = G.mini ? 28 : G.low ? 40 : 60, DP = G.snow.deep.toFixed(3), PC = G.patchPos = { value: new THREE.Vector2(0, 0) }, FE = G.snow.fein, snowFn = `
       uniform sampler2D uFr; uniform vec4 uFw; uniform vec3 uPf;
@@ -83,7 +92,7 @@
       float snD(vec2 p){ float f = snF(p); vec2 e = 1. - smoothstep(vec2(370.), vec2(396.), abs(p - vec2(${CX}., ${(ZN + ZS) / 2}.)) - vec2(0., ${(ZS - ZN) / 2 - NEAR}.)); return f * (${DP} + ((texture2D(uN, p * .021).b - .44) * .55 + (texture2D(uN, p * .083).b - .44) * .16) * f * smoothstep(8., -14., p.y)) * e.x * e.y; }`;
     // Nahbereich in 8 x 8 Kacheln, um die Kamera herum ein feines Netz mit 0,5 m
     const step = G.low ? 2 : 1, per = 50, mk = fine => G.share(new THREE.MeshLambertMaterial({ color: 0xffffff }), s => {
-      s.uniforms.uN = { value: nt }; s.uniforms.uState = { value: st.tex }; s.uniforms.uLT = { value: st.ltTex }; s.uniforms.uSt = { value: new THREE.Vector4(st.x0, st.z0, st.w, st.h) }; s.uniforms.uSunCol = U.uSunCol; s.uniforms.uTime = U.uTime; s.uniforms.uApern = U.uApern; s.uniforms.uPc = PC; s.uniforms.uFr = FE.uFr; s.uniforms.uFw = FE.uFw; s.uniforms.uPf = FE.uPf; s.uniforms.uHT = { value: hT };
+      s.uniforms.uN = { value: nt }; s.uniforms.uState = { value: st.tex }; s.uniforms.uLT = { value: st.ltTex }; s.uniforms.uSt = { value: new THREE.Vector4(st.x0, st.z0, st.w, st.h) }; s.uniforms.uSunCol = U.uSunCol; s.uniforms.uTime = U.uTime; s.uniforms.uApern = U.uApern; s.uniforms.uPc = PC; s.uniforms.uFr = FE.uFr; s.uniforms.uFw = FE.uFw; s.uniforms.uPf = FE.uPf; s.uniforms.uHT = { value: hT }; s.uniforms.uMu = { value: muld };
       s.vertexShader = (fine === 2 ? 'varying float vHG;' : '') + 'varying vec3 vWP; uniform sampler2D uN, uState; uniform vec4 uSt; uniform vec2 uPc; uniform highp sampler2D uHT;' + snowFn + `
         vec4 hAt(vec2 p){ vec2 g = clamp((p - vec2(${CX - 400}., ${ZN}.)) * .5, vec2(0.), vec2(399.99, ${NZ - 2}.99)), f = fract(g); ivec2 i = ivec2(g); return mix(mix(texelFetch(uHT, i, 0), texelFetch(uHT, i + ivec2(1, 0), 0), f.x), mix(texelFetch(uHT, i + ivec2(0, 1), 0), texelFetch(uHT, i + ivec2(1, 1), 0), f.x), f.y); }\n` + s.vertexShader
         .replace('#include <beginnormal_vertex>', fine === 2 ? 'vec4 hN = hAt(position.xz + uPf.xy); vec3 objectNormal = normalize(hN.yzw);' : fine ? 'vec4 hN = hAt(position.xz + uPc); vec3 objectNormal = normalize(hN.yzw);' : '#include <beginnormal_vertex>')
@@ -94,7 +103,7 @@
                 float d = snD(p); transformed = vec3(p.x, hAt(p).x + (s < 0. ? min(d, ${FE.BO}) : d) + snB(p), p.y); vHG = transformed.y - hAt(p).x; } } vWP = transformed;`
           : fine ? 'vec3 transformed = vec3(position.x + uPc.x, hN.x, position.z + uPc.y); transformed.y += snK(snD(transformed.xz), snS(transformed.xz), .22) + snB(transformed.xz); vWP = transformed;'
           : `vec3 transformed = position; { float o = ${step * 1.1}; vec2 q = position.xz; transformed.y += min(min(snD(q), snD(q + vec2(o, 0.))), min(snD(q - vec2(o, 0.)), min(snD(q + vec2(0., o)), snD(q - vec2(0., o))))) + snB(q); } vWP = transformed;`);
-      s.fragmentShader = (fine === 2 ? 'varying float vHG;' : '') + 'varying vec3 vWP; uniform float uApern; uniform sampler2D uN, uState, uLT; uniform vec4 uSt; uniform vec3 uSunCol; uniform vec2 uPc;' + snowFn + '\nvec3 snDn; float snSp;\n' + s.fragmentShader
+      s.fragmentShader = (fine === 2 ? 'varying float vHG;' : '') + 'varying vec3 vWP; uniform float uApern; uniform sampler2D uN, uState, uLT, uMu; uniform vec4 uSt; uniform vec3 uSunCol; uniform vec2 uPc;' + snowFn + '\nvec3 snDn; float snSp;\n' + s.fragmentShader
         .replace('#include <map_fragment>', `${fine === 1 ? `if (uPf.z > .5 && all(lessThan(abs(vWP.xz - uPf.xy), vec2(${FE.R.toFixed(2)})))) discard;` : fine ? '' : `if (all(lessThan(abs(vWP.xz - uPc), vec2(${PH - 2}.)))) discard;`}
           vec2 sp = vWP.xz, suv = (sp - uSt.xy) / uSt.zw;
           vec2 sb = smoothstep(vec2(0.), vec2(.01), suv) * smoothstep(vec2(0.), vec2(.01), 1. - suv); float sin_ = sb.x * sb.y;
@@ -142,7 +151,12 @@
             float hw = clamp(vHG / max(snQ(sp), .15), 0., 1.), ly = vWP.y * 21. + n1.b * 2.2; vec3 wc = mix(vec3(.60, .71, .89), vec3(.93, .955, .99), .15 + .85 * hw); vec2 wp = vec2((sp.x + sp.y) * .9, vWP.y * 1.6); float wk = texture2D(uN, wp * 1.7).b, wg = texture2D(uN, wp * .45 + .3).b; wc *= 1. + .06 * sin(ly) + .035 * sin(ly * 2.7 + 1.) + (wk - .44) * .34 + (wg - .44) * .30; wn = normalize(wn + vec3(0., 1., 0.) * (cos(ly) * .10 + (texture2D(uN, wp * 1.7).g - .5) * .8) + vec3(-wn.z, 0., wn.x) * (texture2D(uN, wp * 1.7).r - .5) * .9); diffuseColor.rgb = mix(diffuseColor.rgb, wc, wand); }` : ''}
           snSp = step(.965, g1) * step(.8, g2) * (1. - smoothstep(14., 40., cd));`)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal - mat3(viewMatrix) * snDn * -1.);' + (fine === 2 ? 'if (wand > .001) normal = normalize(mix(normal, mat3(viewMatrix) * wn, wand));' : ''))
-        .replace('#include <opaque_fragment>', 'outgoingLight += uSunCol * snSp * .8 * step(.12, dot(directLight.color, vec3(.33)));\n#include <opaque_fragment>');
+        .replace('#include <opaque_fragment>', 'outgoingLight += uSunCol * snSp * .8 * step(.12, dot(directLight.color, vec3(.33)));\n#include <opaque_fragment>')
+        .replace('#include <fog_fragment>', `{ // Relief: Hänge zur Sonne warm und hell, abgewandte und Mulden kühl und dunkler. Nach der Belichtung, die sonst alles Helle gleich weiss macht
+            float sH = dot(normal, normalize(mat3(viewMatrix) * uSunDir)), sW = clamp(dot(uSunCol, vec3(.33)) * 1.3, 0., 1.), sM = texture2D(uMu, (vWP.xz - vec2(${CX - 401}., ${ZN - 1}.)) / vec2(802., ${NZ * 2}.)).r * 2. - 1.;
+            float sT = clamp((sH - mix(uSunDir.y, .85, .36)) * 1.05 + sM * .6, -1., 1.); vec3 sN = vec3(.945, .965, .985);
+            gl_FragColor.rgb *= mix(vec3(1.), sT < 0. ? mix(sN, vec3(.64, .755, .915), min(1., -sT * 1.25)) : mix(sN, vec3(1.075, 1.045, .99), sT), sW); }
+          #include <fog_fragment>`);
     }), mat = mk(0);
     { const m = PH * 4 + 1, P = new Float32Array(m * m * 3), I = new Uint32Array((m - 1) * (m - 1) * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * .5 - PH; P[k * 3 + 2] = j * .5 - PH; if (i < m - 1 && j < m - 1) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = new THREE.Mesh(g, mk(1)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; scene.add(o); }
     { const n = Math.round(FE.R * 2 / FE.H), m = n + 1, P = new Float32Array(m * m * 3), I = new Uint32Array(n * n * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * FE.H - FE.R; P[k * 3 + 2] = j * FE.H - FE.R; if (i < n && j < n) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = FE.netz = new THREE.Mesh(g, mk(2)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; o.visible = false; scene.add(o); }
@@ -201,7 +215,10 @@
           }
           pPre = gl_FragColor.rgb;
           #include <fog_fragment>
-          gl_FragColor.rgb = mix(gl_FragColor.rgb, pPre, pK * uPanoK.z);`);
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, pPre, pK * uPanoK.z);
+          { // Taldunst: legt sich am Ende des Tals über den Boden und den Fuss der Berge, damit keine harte Kante bleibt
+            float hD = length(vFogW), hE = vFogW.y / max(hD, 1.); float hK = smoothstep(330., 1150., hD) * smoothstep(.115, -.012, hE) * smoothstep(210., 20., vWP.y) * .80;
+            vec3 hC = mix(fogColor * vec3(.90, .945, 1.), uFogSun, pow(max(dot(vFogW / max(hD, 1.), uSunDir), 0.), 5.) * .55); gl_FragColor.rgb = mix(gl_FragColor.rgb, hC, hK); }`);
     });
     G.loadPano = async (base = 'img/') => {
       const get = async (n, i) => { const im = await new Promise((ok, no) => { const q = new Image(); q.onload = () => ok(q); q.onerror = no; q.src = base + n; }); const mx = Math.min(G.mini ? G.spar > 1 ? 1024 : 2048 : G.low ? 4096 : 6144, G.ren.capabilities.maxTextureSize), k = Math.min(1, mx / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height); c.voll = true; const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.onUpdate = () => { c.width = c.height = 1; t.onUpdate = null; }; PT[i].value = t; };

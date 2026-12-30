@@ -2,6 +2,22 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.2 – 30.12.2026
+
+- Dunst im Tal: Hinter dem Dorf gehen Talboden und Berge weich ineinander über, statt an einer harten weissen Kante zu enden
+
+## 9.1 – 30.12.2026
+
+- Schönere Strassen: grauer Asphalt mit freien Fahrspuren, Schnee und Matsch liegen längs in der Mitte und am Rand. Die Wege sind festgefahrener Schnee mit Spuren statt brauner Flecken
+
+## 9.0 – 30.12.2026
+
+- Kräftigere Farben auf dem Handy: Holz, Bäume und Fahnen haben mehr Farbe und Kontrast, der Schnee und die Nacht bleiben sauber
+
+## 8.9 – 30.12.2026
+
+- Schnee mit mehr Tiefe: Bei Sonne sind Kuppen warm und hell, Mulden und abgewandte Hänge kühl und bläulich. Man sieht das Gelände viel besser
+
 ## 8.8 – 30.12.2026
 
 - Kein Stocken mehr beim Präparieren: Die Wege für die Gäste werden jetzt in kleinen Häppchen berechnet statt alle 1,8 Sekunden auf einmal, und doppelt so schnell. Am Ergebnis ändert sich nichts
