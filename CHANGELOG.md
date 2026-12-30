@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.9 – 31.12.2026
+
+- Baumenü: 21 neue Bilder für Kassen, Kinderland, Kioske, Restaurants, Schirmbar, Ambulanz, Flutlicht, Schneekanone, Unterkünfte und die Speisen
+- Seite eines Objekts: Text und Werte links sind vor hellen Bildern besser lesbar
+
 ## 11.8 – 30.12.2026
 
 - Baumenü: 22 neue, gestochen scharfe Bilder für alle Lifte, Antriebe und Fahrzeuge
