@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.1 – 30.12.2026
+
+- Schnellerer Start: Das Handy lädt beim ersten Mal weniger und behält die Dateien danach. Auch nach einer neuen Version muss es nur noch das Neue holen
+- Nach dem ersten Laden startet das Spiel auch ohne Internet
+
 ## 10.0 – 30.12.2026
 
 - Schöner Schnee am Abend: Ohne Sonne wirft der Tiefschnee keine dunkelblauen Zackenschatten mehr, Dämmerung und Nacht sind weniger blau, kleine Wellen machen den Schnee nicht mehr fleckig, und der Scheinwerfer blendet nicht mehr weiss
