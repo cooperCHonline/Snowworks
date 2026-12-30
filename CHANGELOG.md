@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.5 – 30.12.2026
+
+- Pistenspur auch bei trübem Licht gut sichtbar: Bei Schneefall, Nebel, Wolken und in der Dämmerung haben die Rillen jetzt eigene Tiefe, die Piste hebt sich vom Neuschnee ab und hat einen klaren Rand, auch von weitem. Bei Sonne bleibt alles wie vorher
+
 ## 11.4 – 30.12.2026
 
 - Vor den Liften steht man wieder an: Wie lange, hängt davon ab, wie viele Leute deine Lifte befördern können

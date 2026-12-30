@@ -113,7 +113,7 @@
                 float d = snD(p); transformed = vec3(p.x, hAt(p).x + (s < 0. ? min(d, ${FE.BO}) : d) + snB(p), p.y); vHG = transformed.y - hAt(p).x; } } vWP = transformed;`
           : fine ? 'vec3 transformed = vec3(position.x + uPc.x, hN.x, position.z + uPc.y); transformed.y += snK(snD(transformed.xz), snS(transformed.xz), .22) + snB(transformed.xz); vWP = transformed;'
           : `vec3 transformed = position; { float o = ${step * 1.1}; vec2 q = position.xz; transformed.y += min(min(snD(q), snD(q + vec2(o, 0.))), min(snD(q - vec2(o, 0.)), min(snD(q + vec2(0., o)), snD(q - vec2(0., o))))) + snB(q); } vWP = transformed;`);
-      s.fragmentShader = (fine === 2 ? 'varying float vHG;' : '') + 'varying vec3 vWP; uniform float uApern; uniform sampler2D uN, uState, uLT, uMu; uniform vec4 uSt; uniform vec3 uSunCol; uniform vec2 uPc;' + snowFn + '\nvec3 snDn; float snSp;\n' + s.fragmentShader
+      s.fragmentShader = (fine === 2 ? 'varying float vHG;' : '') + 'varying vec3 vWP; uniform float uApern; uniform sampler2D uN, uState, uLT, uMu; uniform vec4 uSt; uniform vec3 uSunCol; uniform vec2 uPc;' + snowFn + `\nvec2 snQr(vec2 p){ vec2 q = (p - uSt.xy) / uSt.zw; if (any(lessThan(q, vec2(0.))) || any(greaterThan(q, vec2(1.)))) return vec2(${DP}, 0.); vec4 t = texture2D(uState, q); return vec2(dot(t.ba, vec2(${G.snow.parkH.toFixed(2)}, ${DP})), t.r); }\nvec3 snDn; float snSp;\n` + s.fragmentShader
         .replace('#include <map_fragment>', `${fine === 1 ? `if (uPf.z > .5 && all(lessThan(abs(vWP.xz - uPf.xy), vec2(${FE.R.toFixed(2)})))) discard;` : fine ? '' : `if (all(lessThan(abs(vWP.xz - uPc), vec2(${PH - 2}.)))) discard;`}
           vec2 sp = vWP.xz, suv = (sp - uSt.xy) / uSt.zw;
           vec2 sb = smoothstep(vec2(0.), vec2(.01), suv) * smoothstep(vec2(0.), vec2(.01), 1. - suv); float sin_ = sb.x * sb.y;
@@ -129,7 +129,7 @@
           float flt = smoothstep(4., -10., vWP.z) * .55 + .45; snDn.xz += ((n1.xy - .5) * 1.15 + (n3.xy - .5) * .6) * chop * flt;
           snDn.xz += (n2.xy - .5) * fresh * .45 + (n1.xy - .5) * fresh * .12;
           snDn.xz += pd * cos(u * 6.2832) * .5 * gr;
-          float d0 = snQ(sp), dL = snQ(sp - vec2(.55, 0.)), dR = snQ(sp + vec2(.55, 0.)), dU = snQ(sp - vec2(0., .55)), dV = snQ(sp + vec2(0., .55)); // Neigung und Schatten der Schneewände
+          vec2 qL = snQr(sp - vec2(.55, 0.)), qR = snQr(sp + vec2(.55, 0.)), qU = snQr(sp - vec2(0., .55)), qV = snQr(sp + vec2(0., .55)); float d0 = snQ(sp), dL = qL.x, dR = qR.x, dU = qU.x, dV = qV.x; // Neigung und Schatten der Schneewände
           snDn.xz -= clamp(vec2(dR - dL, dV - dU) / 1.1, -1.6, 1.6); float ks = snS(sp), kF = 1. - smoothstep(-.012, .012, ks); if (uFw.w > .5) { snDn.xz *= 1. - kF; d0 = snM(sp); dL = snM(sp - vec2(.4, 0.)); dR = snM(sp + vec2(.4, 0.)); dU = snM(sp - vec2(0., .4)); dV = snM(sp + vec2(0., .4)); } float pit = clamp((dL + dR + dU + dV) * .25 - d0, 0., .4), wsh = 0.;
           { vec2 sd = uSunDir.xz / max(length(uSunDir.xz), .01); float sl = max(uSunDir.y, .12) / max(length(uSunDir.xz), .05); for (int i = 1; i <= ${G.low ? 2 : 3}; i++) { float t = float(i) * ${G.low ? '.75' : '.6'}; wsh = max(wsh, smoothstep(.02, .34, snQ(sp + sd * t) - d0 - sl * t)); } if (uPf.z > .5 && kF > .01) { wsh = 0.; for (int i = 1; i <= ${G.low ? 6 : 14}; i++) { float t = float(i) * ${G.low ? '.24' : '.11'}; wsh = max(wsh, smoothstep(.0, .05, snM(sp + sd * t) - d0 - sl * t)); } } }
           vec3 alb = vec3(.905, .93, .975);
@@ -171,6 +171,11 @@
               float sf = smoothstep(${G.mini ? '24., 36.' : G.low ? '36., 50.' : '66., 90.'}, cd) * sW; if (sf > .01) sg = max(sg, max(texture2D(uMu, (vWP.xz + sd - mP) / mQ).g, texture2D(uMu, (vWP.xz + sd * 2. - mP) / mQ).g * .85) * sf * 1.1); gl_FragColor.rgb *= mix(vec3(1.), vec3(.60, .70, .86), min(sg, 1.)); }
             float sT = clamp((sH - mix(uSunDir.y, .85, .36)) * 1.05 + sM * .6, -1., 1.); vec3 sN = vec3(.965, .977, .99);
             gl_FragColor.rgb *= mix(vec3(1.), sT < 0. ? mix(sN, vec3(.735, .82, .93), min(1., -sT * 1.25)) : mix(sN, vec3(1.075, 1.045, .99), sT), sW); }
+          { // Trübes Licht (Wolken, Schneefall, Nebel, Dämmerung): ohne Sonne wirft die Rille keinen Schatten. Darum bekommt die präparierte Piste eigene Tiefe: bläuliche Rillentäler, in der Ferne ein ruhiges Band, dazu ein klarer Rand
+            float fl = (1. - smoothstep(.45, 1., sun)) * (1. - kF); if (fl > .01) { // Rand weich über die Kästchen der Schneekarte ziehen, sonst sieht man Treppen. Die Nachbarwerte sind oben schon geholt
+              float Qw = (Q * 2. + (qL.y + qR.y + qU.y + qV.y) * sin_) / 6. + (n3.b - .45) * .10;
+              float gQ = smoothstep(.22, .72, Qw), rt = mix(.5, .5 - .5 * wv, okp * (1. - smoothstep(.25, .7, fw)) * mix(.34, 1., smoothstep(4., 17., cd))) - .5 * uNight /* ganz nah feiner, sonst wird es ein Zebra */, rand = smoothstep(.10, .34, Qw) * (1. - smoothstep(.40, .74, Qw));
+              gl_FragColor.rgb *= mix(vec3(1.), vec3(.775, .825, .89), fl * (gQ * rt * .92 + rand * .30)); } }
           float kW = clamp(dot(uSunCol, vec3(.33)) * 1.3, 0., 1.); if (cd < 15. && kW > .35) { // Glitzern: einzelne Kristalle blitzen auf, je nach Blickwinkel. Nur nah und in der Sonne
             vec2 kg = vWP.xz * 21., kz = floor(kg), kf = fract(kg) - .5; vec3 kh = fract(mod(kz, 521.).xyx * vec3(.1031, .1030, .0973)); kh += dot(kh, kh.yxz + 33.33); kh = fract((kh.xxy + kh.yzz) * kh.zyx); vec3 kv = toC / cd;
             float kb = abs(fract(kh.x * 9. + dot(kv, vec3(5.3, 3.1, 4.7)) * (1. + kh.y)) - .5) * 2., kr = max(.055, cd * .042), kk = step(.62, kh.z) * smoothstep(.86, 1., kb) * smoothstep(kr, kr * .35, length(kf - (kh.xy - .5) * .5));
