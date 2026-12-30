@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.9 – 30.12.2026
+
+- Menü links aufgeräumt: eine klare Liste mit Bauen, Aufgaben, Gäste, Finanzen, Charakter und Einstellungen. Jede Zeile öffnet ein eigenes Fenster
+- Neues Fenster «Einstellungen»: Kamera, Ton, Vollbild, Grafik (am PC) und Steuerung zum Antippen
+- Neues Fenster «Aufgaben»: jede Aufgabe mit ganzer Erklärung, nichts mehr abgeschnitten
+- Behoben: «Zurück» im Fenster «Charakter» führt wieder ins Menü
+
 ## 10.8 – 30.12.2026
 
 - Charakter wählen: sieben Looks im Menü beim Knopf «Charakter», zum Beispiel Patrouille, Skischule Gelb und Rot, Pistendienst oder Pistenrettung. Die Wahl bleibt gespeichert, auch die Ärmel in First Person passen dazu
