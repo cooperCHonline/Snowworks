@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.9 – 30.12.2026
+
+- Schnee ruhiger: weniger Schatten und weniger Blau. Die Tiefe zeigt nur noch die grossen Formen im Gelände, Pistenrillen und Spuren sind wieder fein. Der Rand vom Tiefschnee ist weicher
+
 ## 9.8 – 30.12.2026
 
 - Glitzern im Schnee: In der Sonne blitzen nahe Schneekristalle auf, je nachdem, wie du schaust
