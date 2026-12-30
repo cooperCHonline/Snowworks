@@ -52,6 +52,9 @@
       sa.set(kv[0], kv[1] + y + b, kv[2]); sb.set(kv[3], kv[4] + y + b, kv[5]); sv.subVectors(sa, sb).normalize(); sx.set(0, 1, .25).addScaledVector(sv, -sv.dot(sx)).normalize(); sm.makeBasis(M3.crossVectors(sv, sx), sv, sx); S.g.position.copy(sa); S.g.quaternion.setFromRotationMatrix(sm); S.g.rotateY(kv[6]); S.g.updateMatrix();
       const arm = (o, p, ex, ey, ez) => { p.applyMatrix4(S.g.matrix); o.position.copy(p); sx.set(ex, ey, ez).sub(p).normalize(); o.quaternion.setFromUnitVectors(UP, sx); o.translateY(.045); }; arm(S.ar, sb.set(0, 0, .02), .52, -.62 + y, .42); arm(S.al, sb.set(0, -.52, .02), -.46, -.66 + y, .22); const v = w > .5 && t > .40 && t < .775 ? G.ss(.40, .50, t) : 0; S.load.visible = v > .02; S.load.scale.setScalar(Math.max(.02, v)); }, M3 = V3(0, 0, 0), UP = V3(0, 1, 0);
     T.tip = v => { S.g.updateWorldMatrix(true, false); return v.set(0, -1.07, .08).applyMatrix4(S.g.matrixWorld); };
+    // Ärmel und Handschuhe umfärben, passend zum gewählten Charakter
+    { const teile = []; for (const w of [T.hammer, T.wrench, T.left, S.g, S.ar, S.al]) w.traverse(o => { const c = o.geometry?.attributes.color; if (!c) return; [COAT, GLOVE].forEach((h, k) => { const q = new THREE.Color(h), L = []; for (let i = 0; i < c.count; i++) if (Math.abs(c.getX(i) - q.r) < .006 && Math.abs(c.getY(i) - q.g) < .006 && Math.abs(c.getZ(i) - q.b) < .006) L.push(i); if (L.length) teile.push([c, L, k]); }); });
+      T.farbe = (...f) => { const C = f.map(h => new THREE.Color(h)); for (const [c, L, k] of teile) { for (const i of L) c.setXYZ(i, C[k].r, C[k].g, C[k].b); c.needsUpdate = true; } }; }
     let show = 0, cur = 'hammer', hitS = 0; T.hitAt = { hammer: .60, wrench: .60, shovel: .44 }; T.wurf = .765; T.period = { hammer: .72, wrench: .85, shovel: 1.25 };
     T.kick = (v = 1) => { hitS = v; };
     T.update = (dt, want, t, busy, bob, run) => { // want = Werkzeug, t = Lage im Schlag 0..1

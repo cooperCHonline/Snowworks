@@ -19,7 +19,7 @@
     P.pos = new THREE.Vector3(-35, 0, 34.4); P.yaw = 2.32; P.pos.y = G.height(P.pos.x, P.pos.z); P.look = G.uniform(0xe8701a, 0x1d2430, 0x1d2430, 0xf4f4f2, 1); G.stiebtInit(scene);
     P.veh = { alt: { m: G.makeAlt(), x: -59, z: 19.5, yaw: Math.PI, hitch: -1.48, half: 1.2, vmax: 10.5, acc: 6, turn: 1.6, r: .8, cam: [10.6, 5.6] }, toeff: { m: G.makeToeff(), x: -63.6, z: 19.5, yaw: Math.PI, hitch: -1.55, half: 1.65, vmax: 15, acc: 9, turn: 1.7, r: .8, cam: [11.0, 5.8] }, raupe: { m: G.makeRaupe(), x: -68.6, z: 19.5, yaw: Math.PI, hitch: -1.78, kit: -1, half: 1.65, vmax: 13, acc: 7, turn: 1.35, r: 1.2, deep: .35, winde: 1, cam: [12.0, 6.2] }, cat: { m: G.makeCat(), x: -76, z: 20.5, yaw: Math.PI, half: 2.7, back: 3.6, len: .75, vmax: 7.6, acc: 5, turn: 1.15, r: 2, cam: [16, 8.4] }, fraese: { m: G.makeFraese(), x: -55, z: 19, yaw: 3.14, vmax: 2.5, acc: 4, turn: 1.25, r: .5, cam: [4.7, 2.3] } }; G.fraese.init(scene);
     for (const k in P.veh) { const v = P.veh[k]; v.m.visible = false; v.v = 0; v.rise = 0; v.lift = 0; scene.add(v.m); if (v.hitch) { v.dy = v.yaw; G.setDrag(v, 0); } G.rest(v); }
-    scene.add(cam); P.tools = G.makeTools(cam); G.initChips(scene);
+    scene.add(cam); P.tools = G.makeTools(cam); G.charakter?.zieh(); G.initChips(scene);
     P.lamp = new THREE.SpotLight(0xfff0d0, 0, 75, .62, .55, 1.1); scene.add(P.lamp, P.lamp.target); P.cam = cam;
   };
   G.setVeh = (v, m) => { const vis = v.m.visible; G.scene.remove(v.m); v.m = m; m.visible = vis; G.scene.add(m); if (v.drag) { v.drag = null; v.wide = -1; } G.rest(v); };

@@ -1,0 +1,9 @@
+/* Charakter wählen: hohe Karten nebeneinander, die ganze Figur ist zu sehen */
+#modal.arbeit #panel.arbeit .jobs.charak{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(5px,.8vw,14px);max-height:min(74vh,820px)}
+#modal.arbeit #panel.arbeit .jobs.charak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;aspect-ratio:auto}
+#modal.arbeit #panel.arbeit .jobs.charak b{left:6px;right:6px;bottom:clamp(8px,1.6vh,18px);text-align:center;font-size:clamp(14px,1.75vw,29px)!important;line-height:1!important}
+#modal.arbeit #panel.arbeit .jobs.charak button::before{background:linear-gradient(0deg,#091220e6,#09122000 26%)}
+@media (orientation:portrait) and (max-width:1100px){#modal.arbeit #panel.arbeit .jobs.charak{grid-template-columns:repeat(4,minmax(0,1fr));max-height:none}#modal.arbeit #panel.arbeit .jobs.charak b{font-size:clamp(13px,3.4vw,30px)!important}}
+#modal.arbeit #panel.arbeit .jobs.charak button{background:#0f1f36!important}
+#modal.arbeit #panel.arbeit .jobs.charak img{height:calc(100% - clamp(26px,5.2vh,54px))!important}
+#modal.arbeit #panel.arbeit .jobs.charak button::before{display:none}
