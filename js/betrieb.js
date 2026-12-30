@@ -3,7 +3,7 @@
   const { BASE, COST, WX, WD } = G.werte, clamp = G.clamp; G.feed = []; G.verlauf = []; G.buch = null;
   // Karte vom Kiosk: [Name, Preis, Bild]
   const FEST = [['Tee', 5, 'e_tee'], ['Suppe', 8, 'e_suppe'], ['Wurst', 9, 'e_wurst'], ['Schoggi', 5, 'e_schoggi']];
-  G.karte = () => [...FEST, ...G.SHOP.filter(s => s.essen && G.up[s.id]).map(s => [s.essen[0], s.essen[1], s.pic])];
+  G.karte = () => [...FEST, ...Object.entries(G.SPEISE).filter(([k]) => G.up['e_' + k]).map(([k, [n, p]]) => [n, p, 'e_' + k])];
   G.bestellung = q => { const K = G.karte().sort(() => Math.random() - .5), n = Math.random() < .55 ? 1 : Math.random() < .75 ? 2 : 3; return q.best = K.slice(0, Math.min(n, K.length)); };
   // Rückmeldungen: Thema mit der stärksten Wirkung bestimmt den Satz
   const TXT = {
@@ -24,7 +24,7 @@
   const proGast = () => { const P = G.tageskarte(); return (1.65 * P + 1.05 * P * .6) / 2.70; };
   // Vorschau für den laufenden oder den nächsten Tag
   G.vorschau = (morgen = G.phase === 'abend') => { const d = G.day + (morgen ? 1 : 0), wx = morgen ? G.fc || G.next : G.wx, we = (d - 1) % 7 >= 5, laeuft = G.phase === 'betrieb' && !morgen, offen = G.pistes.some((p, i) => G.lifts[i].owned && p.ok); let n = laeuft ? G.want : G.erwartet(d, wx); const b = G.buch && G.buch.ja && G.buch.tag === d ? G.buch : null; if (b && !laeuft) n += b.n;
-    const lohn = G.SHOP.reduce((a, s) => a + (s.w ? s.w * G.team(s.id) : 0), 0), bill = n * (proGast() + (G.up.teppich ? 2.3 : 0) + (G.up.schule ? 3 : 0)) + (b ? b.zahlt - b.n * proGast() : 0), kiosk = G.up.kiosk ? n * .42 * G.karte().reduce((a, k) => a + k[1], 0) / G.karte().length * 1.55 * G.kioskFaktor() * (G.staff.beizer ? 1 : .6) : 0, beiz = G.up.beiz ? Math.round(n * G.BEIZ) : 0, kosten = COST[G.stage - 1]; return { d, tag: G.datum(d, true), wx, we, n: Math.round(n), bill, kiosk, beiz, ein: bill + kiosk + beiz, kosten, lohn, aus: kosten + lohn, offen, b }; };
+    const lohn = G.SHOP.reduce((a, s) => a + (s.w ? G.lohn(s) : 0), 0), bill = n * (proGast() + (G.up.teppich ? 2.3 : 0) + (G.up.schule ? 3 : 0)) + (b ? b.zahlt - b.n * proGast() : 0), kiosk = G.up.kiosk ? n * .42 * G.karte().reduce((a, k) => a + k[1], 0) / G.karte().length * 1.55 * G.kioskFaktor() * (G.staff.beizer ? 1 : .6) : 0, beiz = G.up.beiz ? Math.round(n * G.BEIZ) : 0, kosten = COST[G.stage - 1]; return { d, tag: G.datum(d, true), wx, we, n: Math.round(n), bill, kiosk, beiz, ein: bill + kiosk + beiz, kosten, lohn, aus: kosten + lohn, offen, b }; };
   G.heute = () => { const s = G.stat; return { ein: s.bill + s.kiosk + s.tip + s.beiz + (s.foerd || 0), aus: G.phase === 'abend' ? s.kosten + s.lohn : 0 }; };
   G.tagesende = () => { const s = G.stat, e = s.bill + s.kiosk + s.tip + s.beiz + (s.foerd || 0), a = s.kosten + s.lohn; G.verlauf.push({ d: G.day, e: Math.round(e), a: Math.round(a), g: s.gaeste, s: +s.av.toFixed(2) }); G.verlauf = G.verlauf.slice(-14); if (G.day >= 2 && Math.random() < .55) angebot(); };
   // Gruppen, die sich für den nächsten Tag anmelden

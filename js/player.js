@@ -134,7 +134,7 @@
     // Gerät in der Hand
     const w = P.mode === 'walk' ? P.want : null; P.tools.update(dt, w, P.wt, P.busy, P.bob || 0, P.vel ? Math.min(1, Math.hypot(...P.vel) / 4) : 0);
     // Lampe
-    const nt = G.U.uNight.value, vv = P.veh[P.mode]; P.lamp.intensity = nt > .15 ? nt * (vv ? (G.up.tune3 ? 150 : 60) : G.up.lampe ? 42 : 14) : 0; const Y = P.mode === 'walk' ? P.yaw : P.yaw, L = P.lamp, lh = P.mode === 'cat' ? 2.9 : vv ? 1.1 : 1.75; L.position.set(p.x + Math.sin(Y) * (vv ? 1.6 : .2), p.y + lh, p.z + Math.cos(Y) * (vv ? 1.6 : .2)); const td = vv ? 13 : 8, x = p.x + Math.sin(Y) * td, z = p.z + Math.cos(Y) * td; L.target.position.set(x, P.mode === 'walk' ? p.y + 1.6 + Math.tan(G.clamp(P.pitch, -1, .6)) * td : G.surf(x, z) + .3, z); L.target.updateMatrixWorld();
+    const nt = G.U.uNight.value, vv = P.veh[P.mode]; P.lamp.intensity = nt > .15 ? nt * (vv ? ((P.mode === 'cat' ? G.up.clicht : G.up.tune3) ? 150 : 60) : G.up.lampe ? 42 : 14) : 0; const Y = P.mode === 'walk' ? P.yaw : P.yaw, L = P.lamp, lh = P.mode === 'cat' ? 2.9 : vv ? 1.1 : 1.75; L.position.set(p.x + Math.sin(Y) * (vv ? 1.6 : .2), p.y + lh, p.z + Math.cos(Y) * (vv ? 1.6 : .2)); const td = vv ? 13 : 8, x = p.x + Math.sin(Y) * td, z = p.z + Math.cos(Y) * td; L.target.position.set(x, P.mode === 'walk' ? p.y + 1.6 + Math.tan(G.clamp(P.pitch, -1, .6)) * td : G.surf(x, z) + .3, z); L.target.updateMatrixWorld();
     G.fraese.tick(dt); G.signal.tick(dt); G.stiebt(dt); G.audio?.move(P, dt);
   };
   // Eigene Figur, wenn man sie von aussen sieht

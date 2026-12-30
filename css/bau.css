@@ -184,3 +184,4 @@ body.bergan #drehen,body.bau #drehen{display:none!important}
 /* Kartenmenü auf dem Handy: jeder Punkt auf eigener Zeile, auch Finanzen */
 @media (orientation:landscape) and (max-height:520px),(orientation:portrait) and (max-width:599px){#berg .gr{grid-template-columns:minmax(0,1fr)!important}#berg .gr button,#berg .gr .gg{grid-column:1!important}#berg .gr [data-a=geldM] span{display:block}#berg .gr span{margin-left:0}}
 @media (orientation:portrait) and (max-width:599px){#berg .gr{gap:2px 0}#berg .gr button{min-height:37px}#berg .gr .gg{min-height:50px}#berg .gr span{margin-left:auto}}
+#bau section.eng .text{font-size:clamp(15px,2.05vh,20px);line-height:1.3}#bau section.eng dl{margin-top:10px;gap:4px}#bau section.eng dl div{font-size:clamp(14px,1.9vh,18px)}#bau section.eng .kauf,#bau section.eng .zust{margin-top:12px;padding-block:6px}#bau section.eng .foe{margin-top:6px}

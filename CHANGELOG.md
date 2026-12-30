@@ -2,6 +2,17 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.0 – 30.12.2026
+
+- Personal kommt mit dem Bau: Kasse, Kiosk und alle anderen Gebäude haben ab dem Kauf ihre Leute. Der Lohn pro Tag steht gleich beim Preis und wächst mit jedem Ausbau. Selber an der Kasse stehen muss niemand mehr
+- Deine Helfer: Technik, Pistenbearbeitung und Pistenrettung sind eine freie Wahl. Du machst es selber, lässt dir helfen oder lässt alles machen
+- Pakete statt Kleinigkeiten: Kiosk Update 1 (Kaffee, Punsch, Nusstorte) und Kiosk Update 2 (Pommes, Raclette, Rösti, Crêpe, Älplermagronen), dazu Töff-Paket, Pistenfahrzeug-Paket, Sicherheits-Paket, Technik-Paket, Winter-Paket, Profi-Paket und Ski-Paket. Wer einzelne Teile schon hat, zahlt nur den Rest
+- Neu am Kiosk: Rösti mit Spiegelei, Crêpe und Älplermagronen
+- Pistenfahrzeug-Paket: Motortuning, starke Arbeitsscheinwerfer und eine feinere Fräse, mit der die Pisten länger halten
+- Neuer Tagesplan: Tag 3 stärkerer Motor, Tag 5 Tellerlift, Tag 7 Verlängerung, ab Tag 10 Bügellifte, ab Tag 15 Sesselbahn. Fahrzeuge gibt es alle paar Tage, die Gondel bleibt das grosse Ziel
+- Die ersten neun Skitage sind kürzer: Der erste dauert knapp drei Minuten, danach werden sie langsam länger
+- Baumenü am PC: Text und Kaufknopf verschwinden nicht mehr hinter den Karten. Die Nusstorte hat jetzt ein richtiges Tortenstück
+
 ## 10.9 – 30.12.2026
 
 - Menü links aufgeräumt: eine klare Liste mit Bauen, Aufgaben, Gäste, Finanzen, Charakter und Einstellungen. Jede Zeile öffnet ein eigenes Fenster

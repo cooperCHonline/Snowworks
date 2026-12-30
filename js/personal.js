@@ -1,6 +1,17 @@
 // Personal: mehrere Leute pro Beruf, sichtbare Pistenfahrer, Gipfelkiosk mit eigener Warteschlange
 {
   const PI = Math.PI, ui = G.ui, P = G.player; G.TEAM = { technik: ['Reto', 'Mara'], beizer: ['Luca', 'Anna'], patrouille: ['Nina', 'Marco'], fahrer: ['Sepp', 'Ruedi', 'Vreni'] };
+  // Personal in den Bauten (pers in shop.js) kommt mit dem Kauf und kostet jeden Tag seinen Lohn. Bei Kasse und Kiosk zählt die grösste Stufe
+  // Anstellen muss man nur die Helfer, die einem selber Arbeit abnehmen: Technik, Pistenbearbeitung und Pistenrettung
+  const REIHEN = [['kasse4', 'kasse3', 'kasse2', 'kasse1'], ['lodge', 'zelt', 'terrasse', 'kiosk']], BAU = G.SHOP.filter(q => q.pers), einzeln = BAU.filter(q => !REIHEN.flat().includes(q.id)), pers = id => G.SHOP.find(q => q.id === id).pers || 0;
+  for (const q of BAU) q.s = [...q.s, ['Personal', `${G.chf(q.pers)} pro Tag`, Math.sqrt(q.pers / 900)]];
+  G.bauLohn = () => REIHEN.reduce((a, R) => { const k = R.find(id => G.up[id]); return a + (k ? pers(k) : 0); }, 0) + einzeln.reduce((a, q) => a + (G.up[q.id] ? q.pers : 0), 0);
+  G.kioskTeam = () => { G.staff.beizer = G.up.gipfel ? 2 : G.up.kiosk ? 1 : 0; }; // Luca im Tal, Anna auf dem Gipfel
+  G.lohn = s => s.fix ? G.bauLohn() : s.w * G.team(s.id); // Lohn einer Gruppe pro Tag, der Eintrag mit fix steht für alle Bauten
+  G.helferText = s => { const N = G.TEAM[s.id].slice(0, G.team(s.id)); return !N.length ? 'Du machst es selber' : N.length === 1 ? `${N[0]} hilft dir` : `${N.slice(0, -1).join(', ')} und ${N.at(-1)} helfen dir`; };
+  // Nach dem passenden Bau: wer jetzt helfen kann
+  const HILFE = [[s => s.site === 0, 'technik', 'Reto kontrolliert jeden Morgen den Lift und behebt Störungen'], [s => s.site === 1, 'patrouille', 'Nina kümmert sich um Verletzte'], [s => s.id === 'cat', 'fahrer', 'Sepp präpariert in der Nacht deine Pisten']];
+  const kauf0 = G.buy; G.buy = (s, dir) => { const vor = s.w || G.has(s); kauf0(s, dir); if (vor || G.frei || G.fast || !G.has(s)) return; const h = HILFE.find(e => e[0](s)); if (s.id === 'kiosk') G.toast(`Luca steht schon im Kiosk und bedient die Gäste. Sein Lohn: ${G.chf(s.pers)} pro Tag.`, 'good'); else if (s.id === 'gipfel') G.toast(`Anna bedient auf dem Gipfel. Ihr Lohn: ${G.chf(s.pers)} pro Tag.`, 'good'); else if (h && !G.team(h[1])) G.toast(`Selber machen oder machen lassen? ${h[2]}. ${G.chf(G.SHOP.find(q => q.id === h[1]).w)} pro Tag, im Baumenü unter «Helfer».`, 'good'); };
   G.team = id => Math.min(G.TEAM[id]?.length || 1, Number(G.staff[id]) || 0);
   const LOOK = { technik: [() => G.uniform(0xe0a21c, 0x22262e, 0x1d3a5c, 0xe0a21c, 1, 2), () => G.uniform(0xe0a21c, 0x22262e, 0x1d3a5c, 0xe0a21c, 1, 5)], beizer: [() => G.uniform(0xf1f1ee, 0x2f6b52, 0x22262e, 0x2f6b52, 2, 1), () => G.uniform(0xf1f1ee, 0xb3261f, 0x22262e, 0xb3261f, 2, 5)], patrouille: [() => G.uniform(0xc62f28, 0xc62f28, 0x22262e, 0xf4f4f2, 1 + 16 + 32, 3), () => G.uniform(0xc62f28, 0x22262e, 0x22262e, 0xf4f4f2, 1 + 16 + 32, 1)], fahrer: [() => G.uniform(0x2c3850, 0xe0a21c, 0x22262e, 0x9c2b22, 2, 4), () => G.uniform(0x3f6b3a, 0x22262e, 0x22262e, 0xe0a21c, 2, 1), () => G.uniform(0x8a2b3f, 0xe8e6df, 0x22262e, 0x2c3850, 2, 5)] };
   const L = {}; const fig = (o, id, look, x, z, yaw, e = {}) => { const c = L[id] ||= { pos: new THREE.Vector3(), look: look(), id: 540 + Object.keys(L).length * 7, size: 1, phase: 0, amp: 0 }; c.pos.set(x, e.y ?? G.surf(x, z), z); Object.assign(c, { yaw, pose: 0 }, e); o.push(c); return c; };
@@ -33,5 +44,5 @@
     if (gk && (G.team('beizer') > 1 || G.frei)) { const [x, z] = front(-.1, -.55); fig(o, 'beizer1', LOOK.beizer[1], x, z, RY, { y: gk.position.y + .02, pose: 5 }); } return o; };
   let kT = 0; G.personalTick = dt => { fahren(dt); if (G.phase !== 'betrieb') { if (G.kioskQ2.length) { G.kioskQ2.forEach(weiter); G.kioskQ2.length = 0; } return; } const q = G.kioskQ2[0]; if (q && !q.best) G.bestellung(q); if (q && G.team('beizer') > 1 && q.wait > 1.8 && (kT += dt) > 2.2) { kT = 0; servieren(); } };
   // Laden: Plus und Minus statt nur An und Aus
-  G.personalKnopf = s => { const n = G.team(s.id), m = G.TEAM[s.id].length, N = G.TEAM[s.id].slice(0, n).join(', '); return `<div class="team_"><button data-b="${s.id}" data-w="-1" aria-label="Jemanden entlassen" ${n ? '' : 'disabled'}>−</button><strong>${n} von ${m}</strong><button data-b="${s.id}" data-w="1" aria-label="Jemanden anstellen" ${n < m ? '' : 'disabled'}>+</button><small>${N || 'Niemand'}<br>${G.chf(s.w)} pro Person und Tag</small></div>`; };
+  G.personalKnopf = s => { const n = G.team(s.id), m = G.TEAM[s.id].length; return `<div class="team_"><button data-b="${s.id}" data-w="-1" aria-label="Jemanden entlassen" ${n ? '' : 'disabled'}>−</button><strong>${n} von ${m}</strong><button data-b="${s.id}" data-w="1" aria-label="Jemanden anstellen" ${n < m ? '' : 'disabled'}>+</button><small>${G.helferText(s)}<br>${G.chf(s.w)} pro Person und Tag</small></div>`; };
 }
