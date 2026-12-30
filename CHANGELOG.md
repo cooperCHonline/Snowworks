@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.7 – 30.12.2026
+
+- Kamera wählen: «Third Person» (deine Figur immer in der Mitte), «First Person» (durch die eigenen Augen) oder «Dynamisch» (zu Fuss durch die Augen, unterwegs von hinten). Im Menü beim Knopf «Kamera» oder mit der Taste V
+- Third Person ist neu der Standard: Man sieht sich auch beim Laufen und Liftfahren, die Figur dreht sich in Laufrichtung und rennt richtig
+- In Häusern und beim genauen Arbeiten geht die Kamera von selbst nah heran und danach weich zurück
+- First Person gibt es jetzt auch auf Ski, im Schneetöff, im Raupenwagen und im Pistenfahrzeug
+
 ## 10.6 – 30.12.2026
 
 - Preise in echten Verhältnissen: Die Gondelbahn ist mit Abstand das Teuerste und das grosse Fernziel. Danach kommen Gipfelbeiz, Talstation, Vierersesselbahn und Bergrestaurant. Fahrzeuge kosten immer weniger als eine Sesselbahn
