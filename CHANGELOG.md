@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.1 – 31.12.2026
+
+- Neues Titelbild für Computer und Handy: Berg im Morgenlicht, Pistenfahrzeug und Schneetöff gestochen scharf
+- Es lebt: Gondeln fahren am Seil, die Sonne schimmert, der Schnee glitzert, am Töff blinkt das Drehlicht
+- Neues Vorschaubild, wenn du den Link zum Spiel verschickst
+
 ## 12.0 – 31.12.2026
 
 - Baumenü: 12 neue Bilder für Helfer, Anhänger, Pistenschaufeln, Snowpark, Ausrüstung und Ski. Damit sind alle 55 Bilder im Baumenü neu
