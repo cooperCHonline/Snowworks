@@ -10,7 +10,8 @@
   const STEP = 3, mitte = r => { const L = []; for (let s = 0; s <= r.len; s += STEP) { const [a, b] = r.lim(s), p = r.at(s, (a + b) / 2); L.push([p[0], p[1], Math.max(1, (b - a) / 2)]); } return L; };
   // Farbe nach Gefälle: blau, rot, schwarz. Kurze Stufen zählen nicht
   const farbe = L => { const h = L.map(p => G.height(p[0], p[1])), n = Math.min(15, L.length - 1), A = []; for (let i = 0; i + n < L.length; i++) A.push((h[i] - h[i + n]) / (n * STEP)); A.sort((a, b) => a - b); const m = A[Math.floor(.7 * (A.length - 1))] || 0; return m < .36 ? 0 : m < .465 ? 1 : 2; };
-  G.nummern = () => {
+  // spaeter = true: gibt die Folgearbeiten als Liste zurück, statt sie sofort zu machen (nav.js verteilt sie auf mehrere Bilder)
+  G.nummern = spaeter => {
     const neu = [], R = []; G.pistes.forEach((P, i) => { if (G.lifts[i].owned) for (const r of P.routes) R.push([r, i]); });
     for (const [r, lift] of R) { const L = mitte(r), n = L.length, C = L.map(p => { let b = null, m = 0; for (const s of neu) { const [d, i] = nah(s.L, p[0], p[1]), e = d - G.clamp(s.L[i][2] + 2.5, 6, 15); if (e < m) { m = e; b = s; } } return b; });
       // zu kurze eigene Stücke gehören zur Piste daneben
@@ -22,9 +23,9 @@
     alt = alt.filter(o => !o.weg && G.day - o.tag < 3); for (const s of neu) alt.push({ nr: s.nr, haupt: s.haupt, len: s.len, tag: G.day, m: [.1, .3, .5, .7, .9].map(t => s.L[Math.round(t * (s.L.length - 1))].slice(0, 2).map(v => Math.round(v))) });
     for (const [r] of R) { const Z = new Map(); for (const s of r.C) if (s) Z.set(s, (Z.get(s) || 0) + 1); r.C = null; const a = [...Z].sort((a, b) => b[1] - a[1]); r.nrs = a.filter(([, q], i) => !i || q >= 5).map(q => q[0].nr); r.nr = r.nrs[0]; }
     neu.sort((a, b) => a.nr.split('.')[0] - b.nr.split('.')[0] || (a.nr.split('.')[1] || 0) - (b.nr.split('.')[1] || 0)); G.segs = neu; G.pistes.forEach(P => { P.nrs = [...new Set(P.routes.flatMap(r => r.nrs || []))]; P.name = P.nrs.length ? (P.nrs.length > 1 ? 'Pisten ' : 'Piste ') + P.nrs.join(', ') : 'Noch keine Piste'; });
-    const k = JSON.stringify(neu.map(s => [s.nr, s.c, Math.round(s.len / 12), Math.round(s.L[s.L.length >> 1][0] / 8)])); if (k === key || G.title) return; key = k; const N = neu.filter(s => s.neu).map(s => s.nr); if (N.length && G.netzBereit && !G.fast) { G.toast(N.length > 1 ? `Neue Pisten: ${N.join(', ')}` : `Neue Piste: Nummer ${N[0]}`, 'good'); G.audio.done(); } G.pistenNeu();
+    const k = JSON.stringify(neu.map(s => [s.nr, s.c, Math.round(s.len / 12), Math.round(s.L[s.L.length >> 1][0] / 8)])); if (k === key || G.title) return; key = k; const N = neu.filter(s => s.neu).map(s => s.nr); if (N.length && G.netzBereit && !G.fast) { G.toast(N.length > 1 ? `Neue Pisten: ${N.join(', ')}` : `Neue Piste: Nummer ${N[0]}`, 'good'); G.audio.done(); } return G.pistenNeu(spaeter);
   };
-  G.pistenNeu = () => { G.signal.neu(); G.planNeu(); G.tafeln.draw(); G.tafeln.drawSchilder(); G.led?.neu(); G.sperrenNeu?.(); if (G.ui) { G.ui._p = ''; G.ui.pist(); G.ui.tasks(true); } };
+  G.pistenNeu = spaeter => { const A = [() => G.signal.neu(), () => G.planNeu(), () => G.tafeln.draw(), () => G.tafeln.drawSchilder(), () => { G.led?.neu(); G.sperrenNeu?.(); if (G.ui) { G.ui._p = ''; G.ui.pist(); G.ui.tasks(true); } }]; if (spaeter) return A; for (const f of A) f(); };
   G.netzPack = () => alt.map(o => [o.nr, o.haupt ? 1 : 0, o.len, o.tag, o.m]); G.netzLaden = a => { alt = (a || []).map(([nr, h, len, tag, m]) => ({ nr, haupt: !!h, len, tag, m })); key = ''; G.netzBereit = false; };
 
   // Fangnetz aus Abschnitten, folgt dem Schnee

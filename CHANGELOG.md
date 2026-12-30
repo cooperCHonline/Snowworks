@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.8 – 30.12.2026
+
+- Kein Stocken mehr beim Präparieren: Die Wege für die Gäste werden jetzt in kleinen Häppchen berechnet statt alle 1,8 Sekunden auf einmal, und doppelt so schnell. Am Ergebnis ändert sich nichts
+- Hat sich an den Pisten nichts geändert, rechnet das Spiel gar nicht erst neu
+- Der gemalte Pistenplan wartet, bis du anhältst, Schilder und Pfosten ziehen nacheinander nach
+- Ruhigerer Start: höchstens zwei neue Bilder pro Moment
+
 ## 8.7 – 29.12.2026
 
 - Kein Ruckeln mehr in der ersten Minute: Die Vorschaubilder in den Menüs liegen jetzt fertig bei, statt dass das Handy sie während dem Spielen rechnet
