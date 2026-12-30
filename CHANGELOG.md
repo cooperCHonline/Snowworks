@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.0 – 30.12.2026
+
+- Kräftigere Farben auf dem Handy: Holz, Bäume und Fahnen haben mehr Farbe und Kontrast, der Schnee und die Nacht bleiben sauber
+
 ## 8.9 – 30.12.2026
 
 - Schnee mit mehr Tiefe: Bei Sonne sind Kuppen warm und hell, Mulden und abgewandte Hänge kühl und bläulich. Man sieht das Gelände viel besser

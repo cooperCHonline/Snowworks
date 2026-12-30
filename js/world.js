@@ -22,6 +22,12 @@
     U.uSunDir.value = new THREE.Vector3(0, 1, 0); U.uBlink.value = new THREE.Vector4(0, 0, 0, 0); U.uFogSun.value = new THREE.Color(); U.uZen.value = new THREE.Color(); U.uHor.value = new THREE.Color(); U.uSunCol.value = new THREE.Color(); U.uPanoW.value = new THREE.Vector3(1, 0, 0); U.uPanoK.value = new THREE.Vector3(0, 0, 0);
     { const e = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); e.needsUpdate = true; for (const k of ['holz', 'asphalt']) { G[k] = { value: e }; G[k + 'K'] = { value: 0 }; } }
     const C = THREE.ShaderChunk;
+    // Farbstimmung ohne eigenen Durchgang (die hohe Grafik macht das in fx.js): etwas mehr Farbe und Kontrast, helle Töne warm
+    if (G.low) C.colorspace_fragment += `
+      #ifdef TONE_MAPPING
+      { vec3 c = clamp(gl_FragColor.rgb, 0., 1.); float l = dot(c, vec3(.30, .58, .12)); c = max(mix(vec3(l), c, mix(1.22, .86, clamp((c.b - c.r) * 5., 0., 1.))), 0.); // Blau nicht verstärken, sonst werden Schatten und Nacht violett
+        c = mix(c, c * c * (3. - 2. * c), .34); gl_FragColor.rgb = c * mix(vec3(1.), vec3(1.015, 1.004, .985), smoothstep(.2, .75, l)); }
+      #endif`;
     C.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
     C.fog_vertex = '#ifdef USE_FOG\nvFogW = mvPosition.xyz * mat3(viewMatrix);\n#endif';
     C.fog_pars_fragment = '#ifdef USE_FOG\nvarying vec3 vFogW; uniform vec3 fogColor; uniform float fogDensity; uniform vec3 uSunDir; uniform vec3 uFogSun; uniform float uFogH; uniform vec4 uBlink;\n#endif';
