@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.0 – 31.12.2026
+
+- Baumenü: 12 neue Bilder für Helfer, Anhänger, Pistenschaufeln, Snowpark, Ausrüstung und Ski. Damit sind alle 55 Bilder im Baumenü neu
+- Helfer: Der Kopf ist auf den Karten immer ganz zu sehen
+
 ## 11.9 – 31.12.2026
 
 - Baumenü: 21 neue Bilder für Kassen, Kinderland, Kioske, Restaurants, Schirmbar, Ambulanz, Flutlicht, Schneekanone, Unterkünfte und die Speisen
