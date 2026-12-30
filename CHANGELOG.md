@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.6 – 30.12.2026
+
+- Feierabend: nur noch ein Knopf «Weiter»
+- Will eine Gruppe kommen, sagst du direkt im Feierabend Ja oder Nein
+
 ## 9.5 – 30.12.2026
 
 - Lichtkreise in der Nacht: Laternen und Lichterketten beleuchten jetzt den Schnee und die Strasse unter sich
