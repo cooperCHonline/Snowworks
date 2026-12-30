@@ -1,0 +1,25 @@
+/* Feierabend: links Gäste, rechts Finanzen, beide gleich breit */
+#panel.sum:has(.fa){width:min(820px,100%);gap:12px;color:#16202b}
+.fa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.fa section{min-width:0}
+#panel .fa h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font:700 21px/1.1 var(--schild,"Barlow Condensed",Arial,sans-serif);color:#16202b}
+.ges3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:7px}
+.ges3 div{background:#fff;border-radius:11px;padding:9px 3px 8px;text-align:center;display:grid;justify-items:center}
+.ges3 b{font:700 26px/1.1 var(--schild,"Barlow Condensed",Arial,sans-serif);margin-top:3px}.ges3 span{font-size:12.5px;line-height:1.2;color:#56616d}.ges3 .leer{opacity:.45}
+#panel .fa dl{margin:0;display:block}
+#panel .fa dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;border:0;border-top:1px solid #d5dae0;font-size:15px;line-height:1.25}
+#panel .fa dt{font-weight:600;color:#16202b}#panel .fa dt small{font-weight:500;font-size:13px;color:#56616d;margin-left:8px}
+#panel .fa dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#panel .fa .gr dd{font-size:18px;font-weight:700}
+#panel .fa h4{display:flex;justify-content:space-between;margin:0;padding:0 0 4px;font-size:13px;font-weight:700;color:#56616d;text-transform:none;letter-spacing:0}#panel .fa h4:not(:first-child){padding-top:9px}
+#panel .fa .tot{border-top:3px solid var(--gelb,#ffc721);margin-top:5px;padding-top:6px}#panel .fa .tot dt,#panel .fa .tot dd{font:700 22px/1.1 var(--schild,"Barlow Condensed",Arial,sans-serif)}
+#panel.sum .p{color:#16803f}#panel.sum .m,#panel .fa .tot dd.m{color:#c2321f}
+.mor{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;background:#16243a;color:#fff;border-radius:12px;padding:9px 16px}
+.mor>div{display:flex;gap:11px;align-items:center}.mor svg{flex:none}
+#panel.sum .mor p{margin:0;color:#fff;font-size:14.5px;line-height:1.25}#panel.sum .mor small{display:block;color:#c3cedb;font-size:12.5px}
+#panel.sum .mor strong{font:700 23px/1.1 var(--schild,"Barlow Condensed",Arial,sans-serif);color:#fff}.mor .es{text-align:right}
+#panel.sum .mor .p{color:#62e39b;font-size:18px}#panel.sum .mor .m{color:#ff9c86;font-size:18px}
+/* Handy quer: alles auf einen Blick */
+@media (max-height:480px){#panel.sum:has(.fa){gap:8px;padding:12px 18px}#panel.sum:has(.fa) header h2{font-size:21px}.fa{gap:22px}#panel .fa h3{font-size:17px;margin-bottom:4px}.ges3{gap:5px;margin-bottom:4px}.ges3 div{padding:5px 2px}.ges3 svg.ges{width:27px;height:27px}.ges3 b{font-size:20px;margin-top:1px}.ges3 span{font-size:11px}#panel .fa dl div{padding:2.5px 0;font-size:12.5px}#panel .fa dt small{font-size:11px;margin-left:6px}#panel .fa .gr dd{font-size:14px}#panel .fa h4{font-size:11px;padding-bottom:2px}#panel .fa h4:not(:first-child){padding-top:5px}#panel .fa .tot{margin-top:2px;padding-top:3px;border-top-width:2px}#panel .fa .tot dt,#panel .fa .tot dd{font-size:17px}.mor{padding:5px 13px;gap:14px;border-radius:9px}.mor svg{width:28px;height:28px}#panel.sum .mor p{font-size:12px}#panel.sum .mor small{font-size:10.5px}#panel.sum .mor strong{font-size:18px}#panel.sum .mor .p,#panel.sum .mor .m{font-size:15px}#panel.sum:has(.fa){position:relative}#panel.sum:has(.fa) header{min-height:36px;align-items:center}#panel.sum:has(.fa) .two{position:absolute;top:11px;right:18px;display:flex;flex-direction:row-reverse;gap:7px;margin:0}#panel.sum:has(.fa) .two button{padding:6px 16px;min-height:36px;font-size:14px;width:auto;flex:none}}
+/* Handy hochkant: Gäste oben, Finanzen darunter */
+@media (orientation:portrait) and (max-width:599px){.fa{grid-template-columns:minmax(0,1fr);gap:14px}#panel .fa dl div{font-size:14px;padding:4px 0}#panel .fa h3{font-size:19px;margin-bottom:6px}.ges3 svg.ges{width:32px;height:32px}.ges3 b{font-size:22px}.mor{grid-template-columns:1fr auto;gap:7px 12px}.mor>p:not(.es){grid-column:1/-1;grid-row:2}#panel.sum .mor strong{font-size:20px}}
