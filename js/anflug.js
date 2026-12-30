@@ -7,7 +7,7 @@
 
   // ---------- Planen: Endbild vom Spiel, Punkt hinter dir, Startpunkt am Berg
   const kasten = (o, x, z, m) => { const a = x - o.x, b = z - o.z; return Math.abs(a * o.c - b * o.s) < o.hw + m && Math.abs(a * o.s + b * o.c) < o.hd + m; }, haus = (x, z, m = .7) => (G.daecher || []).some(o => kasten(o, x, z, m)) || G.colliders.some(o => o.hw > 1.5 && o.hd > 1.5 && kasten(o, x, z, m));
-  const planen = () => { G.freeze = G.paused = false; P.was3 = false; for (let i = 0; i < 30; i++) G.updatePlayer(.03); G.freeze = G.paused = true;
+  const planen = () => { G.freeze = G.paused = false; P.was3 = false; G.kamera?.sofort(); for (let i = 0; i < 30; i++) G.updatePlayer(.03); G.freeze = G.paused = true;
     const c = G.cam, e = new THREE.Euler().setFromQuaternion(c.quaternion, 'YXZ'), p = P.pos, E = v.E = { o: c.position.toArray(), yaw: e.y + PI, pit: e.x, fov: c.fov }, f = [Math.sin(E.yaw), Math.cos(E.yaw)], fuss = v.fuss = P.mode === 'walk';
     v.innen = fuss && (G.boden(p.x, p.z) !== null || (G.daecher || []).some(o => kasten(o, p.x, p.z, 0)) || G.unterstandOrt && Math.abs(p.x - G.unterstandOrt.x) < G.unterstandOrt.w / 2 && Math.abs(p.z - G.unterstandOrt.z) < 3.6 || G.lifts.some(l => l.owned && /sessel4|gondel/.test(l.kind) && [l.a, l.b].some(q => Math.hypot(q.x - p.x, q.z - p.z) < 8)));
     // Hinter dir. Steht dort ein Haus, kommt die Kamera von oben
