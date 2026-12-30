@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.6 – 30.12.2026
+
+- Leute gehen beim Lift hinten durch den Eingang und bleiben zwischen den Seilen
+- An Viererbahn und Gondel hat jeder seine Spur durch die Schranken
+- Oben steigen alle geordnet aus und gehen um die Station herum auf die Piste
+
 ## 11.5 – 30.12.2026
 
 - Pistenspur auch bei trübem Licht gut sichtbar: Bei Schneefall, Nebel, Wolken und in der Dämmerung haben die Rillen jetzt eigene Tiefe, die Piste hebt sich vom Neuschnee ab und hat einen klaren Rand, auch von weitem. Bei Sonne bleibt alles wie vorher
