@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.0 – 30.12.2026
+
+- Schöner Schnee am Abend: Ohne Sonne wirft der Tiefschnee keine dunkelblauen Zackenschatten mehr, Dämmerung und Nacht sind weniger blau, kleine Wellen machen den Schnee nicht mehr fleckig, und der Scheinwerfer blendet nicht mehr weiss
+
 ## 9.9 – 30.12.2026
 
 - Schnee ruhiger: weniger Schatten und weniger Blau. Die Tiefe zeigt nur noch die grossen Formen im Gelände, Pistenrillen und Spuren sind wieder fein. Der Rand vom Tiefschnee ist weicher

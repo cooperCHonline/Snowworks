@@ -141,7 +141,9 @@
               alb = mix(alb, vec3(.93, .95, .985), lp * .8); alb *= 1. - lp * (rl * .30 + sch * .30); alb = mix(alb, vec3(1.02), lp * rd * .9); } }
           if (kF > .01) { // Boden der Schneise: hart geschürft, feine Riefen längs, Kufenspuren aussen, ein paar Krümel
             float q = texture2D(uFr, (sp - uFw.xy) / uFw.z).g * 2.13 - 1.07, aq = abs(q), fd = 1. - smoothstep(9., 26., cd); vec3 bo = vec3(.875, .905, .95) * (.96 + .08 * n1.b); bo *= 1. - (.035 * sin(q * 46.) + .02 * sin(q * 117. + 1.)) * fd; bo *= 1. - .16 * smoothstep(.07, .02, abs(aq - .90)) - .07 * smoothstep(.16, .06, abs(aq - .52)) * (.6 + .8 * n3.b); bo = mix(bo, vec3(1.), smoothstep(.60, .72, texture2D(uN, sp * 1.9).b) * .55 * fd); alb = mix(alb, bo, kF); }
-          alb *= 1. - pit * .40; alb = mix(alb, alb * vec3(.68, .77, .91), wsh * .70);
+          float sun = smoothstep(.03, .26, uSunDir.y) * clamp(dot(uSunCol, vec3(.33)) * 1.6, 0., 1.); wsh *= sun; // ohne Sonne kein Schatten der Schneewände
+          snDn *= mix(.42, 1., max(sun, kF)); // bei tiefer Sonne würde jede kleine Welle fleckig
+          alb *= 1. - pit * mix(.22, .40, sun); alb = mix(alb, alb * vec3(.68, .77, .91), wsh * .70);
           if (uApern > 0.) { // erster Tag: dünner Schnee, dazwischen schaut die Wiese heraus
             float ap = smoothstep(.47, .60, n2.b * .32 + n1.b * .26 + n3.b * .12 + texture2D(uN, sp * .0067 + .2).b * .30) * (1. - Q * .92) * (1. - smoothstep(60., 190., vWP.y)) * uApern; ap *= (1. - smoothstep(.55, .85, texture2D(uLT, suv).r) * sin_) * (1. - smoothstep(.16, .34, S.a * sin_));
             alb = mix(alb, mix(vec3(.33, .29, .17), vec3(.25, .28, .13), n1.b) * (.62 + .55 * n3.b) * (1. - wsh * .3), ap * .92); }
@@ -173,6 +175,7 @@
             vec2 kg = vWP.xz * 21., kz = floor(kg), kf = fract(kg) - .5; vec3 kh = fract(mod(kz, 521.).xyx * vec3(.1031, .1030, .0973)); kh += dot(kh, kh.yxz + 33.33); kh = fract((kh.xxy + kh.yzz) * kh.zyx); vec3 kv = toC / cd;
             float kb = abs(fract(kh.x * 9. + dot(kv, vec3(5.3, 3.1, 4.7)) * (1. + kh.y)) - .5) * 2., kr = max(.055, cd * .042), kk = step(.62, kh.z) * smoothstep(.86, 1., kb) * smoothstep(kr, kr * .35, length(kf - (kh.xy - .5) * .5));
             kk *= smoothstep(15., 7., cd) * kW * step(.12, dot(directLight.color, vec3(.33))) * smoothstep(.5, .75, min(gl_FragColor.r, gl_FragColor.b)); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.) , kk) + kk * .12; }
+          { float hl = dot(gl_FragColor.rgb, vec3(.35, .5, .15)); gl_FragColor.rgb *= mix(1., min(1., (.60 + (hl - .60) * .42) / max(hl, .01)), uNight); } // Scheinwerfer blenden den Schnee nicht mehr weiss
           #include <fog_fragment>`); G.kreisU(s);
     }), mat = mk(0);
     { const m = PH * 4 + 1, P = new Float32Array(m * m * 3), I = new Uint32Array((m - 1) * (m - 1) * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * .5 - PH; P[k * 3 + 2] = j * .5 - PH; if (i < m - 1 && j < m - 1) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = new THREE.Mesh(g, mk(1)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; scene.add(o); }
@@ -302,9 +305,9 @@
   const pal = (() => { // Sonnenhöhe -> Farben
     const c = h => { const n = parseInt(h, 16); return [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
     return [
-      { e: -.30, zen: c('060b1c'), hor: c('17233f'), sun: c('1d2c4c'), dir: c('8fb0ff'), di: .55, hs: c('3b538c'), hg: c('2a3a63'), hi: .75, ex: 1.05 },
-      { e: -.09, zen: c('16254f'), hor: c('5a5f8c'), sun: c('b5718a'), dir: c('9db4f0'), di: .45, hs: c('5f77b8'), hg: c('4b5580'), hi: 1.0, ex: 1.05 },
-      { e: .015, zen: c('3a5f9e'), hor: c('f0b69c'), sun: c('ffb070'), dir: c('ff9a62'), di: 1.7, hs: c('8ea6dc'), hg: c('8f86a8'), hi: 1.25, ex: 1.02 },
+      { e: -.30, zen: c('060b1c'), hor: c('17233f'), sun: c('1d2c4c'), dir: c('adc0ea'), di: .55, hs: c('455a88'), hg: c('333f60'), hi: .75, ex: 1.05 },
+      { e: -.09, zen: c('16254f'), hor: c('5a5f8c'), sun: c('b5718a'), dir: c('b4c0e0'), di: .45, hs: c('7082ae'), hg: c('5b678b'), hi: 1.08, ex: 1.05 },
+      { e: .015, zen: c('3a5f9e'), hor: c('f0b69c'), sun: c('ffb070'), dir: c('ff9a62'), di: 1.7, hs: c('a3b0cf'), hg: c('9c94ab'), hi: 1.25, ex: 1.02 },
       { e: .14, zen: c('3f7cc4'), hor: c('e6dcd6'), sun: c('ffe2b4'), dir: c('ffd09a'), di: 2.6, hs: c('a4c2ee'), hg: c('a9b2cc'), hi: 1.25, ex: 1.0 },
       { e: .38, zen: c('2f79cf'), hor: c('cfe4f6'), sun: c('fff3da'), dir: c('fff0d8'), di: 3.0, hs: c('b4d2f7'), hg: c('c3cede'), hi: 1.3, ex: .98 }
     ];
@@ -343,7 +346,7 @@
     L.sun.target.position.set(fx, fy, fz); L.sun.position.set(fx, fy, fz).addScaledVector(dir, 190); L.sun.target.updateMatrixWorld();
     renderer.toneMappingExposure = G.lerp(A.ex, B.ex, t) * (G.fx?.on ? .80 + .10 * U.uNight.value : .82 + .06 * U.uNight.value);
     L.scene.environmentIntensity = (.10 + .75 * lum) * (1 - cl * .3); G.sunY = y;
-    if (G.mini) { const e = L.scene.environmentIntensity * Math.PI, h = L.hemi, i = h.intensity; h.color.multiplyScalar(i); h.color.r += .40 * e; h.color.g += .54 * e; h.color.b += .80 * e; h.groundColor.multiplyScalar(i); h.groundColor.r += .78 * e; h.groundColor.g += .82 * e; h.groundColor.b += .90 * e; h.intensity = 1; } // statt des Himmelsbilds, das jedes Material einzeln abfragen müsste
+    if (G.mini) { const e = L.scene.environmentIntensity * Math.PI, h = L.hemi, i = h.intensity; h.color.multiplyScalar(i); const ab = 1 - lum; /* am Abend grauer */ h.color.r += (.40 + .06 * ab) * e; h.color.g += (.54 + .02 * ab) * e; h.color.b += (.80 - .06 * ab) * e; h.groundColor.multiplyScalar(i); h.groundColor.r += .78 * e; h.groundColor.g += .82 * e; h.groundColor.b += .90 * e; h.intensity = 1; } // statt des Himmelsbilds, das jedes Material einzeln abfragen müsste
   };
 
   // --- Bäume: gemalte Tannenäste mit Schnee, von weitem ein Bild desselben Baums
