@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.2 – 30.12.2026
+
+- Start nochmals schneller: Wichtige Dateien kommen zuerst, nichts wird doppelt geladen
+
 ## 10.1 – 30.12.2026
 
 - Schnellerer Start: Das Handy lädt beim ersten Mal weniger und behält die Dateien danach. Auch nach einer neuen Version muss es nur noch das Neue holen
