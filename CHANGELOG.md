@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.3 – 30.12.2026
+
+- Karte im Menü übersichtlicher: Die Schilder stehen links und rechts neben dem Skigebiet, eine feine Linie zeigt zum Ort. Nichts liegt mehr übereinander oder hinter Knöpfen
+- Pistennummern weichen einander besser aus
+
 ## 11.2 – 30.12.2026
 
 - Gäste laufen nicht mehr in Häuser: neue Wegsuche um alle Gebäude herum, mit mehr Abstand an den Ecken und verschiedenen Wegen
