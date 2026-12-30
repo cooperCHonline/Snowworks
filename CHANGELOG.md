@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.2 – 30.12.2026
+
+- Gäste laufen nicht mehr in Häuser: neue Wegsuche um alle Gebäude herum, mit mehr Abstand an den Ecken und verschiedenen Wegen
+- Leute besser verteilt: Sie kommen vom Parkplatz, vom Bus, vom Hotel und aus dem Dorf, nie mehr alle auf einmal
+- Im grossen Skigebiet sieht man weniger Leute und kürzere Schlangen, die Einnahmen bleiben gleich
+- Jede Gruppe bleibt verschieden lang: Die einen fahren einmal und gehen wieder, andere kommen später oder bleiben den ganzen Tag
+
 ## 11.1 – 30.12.2026
 
 - Mehr Zeit am Morgen: Die Uhr läuft bis zur Öffnung viel langsamer, und je grösser der Berg, desto länger ist der Morgen. So bleibt genug Zeit, um alles zu pflügen
