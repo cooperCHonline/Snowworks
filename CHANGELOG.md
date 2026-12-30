@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.7 – 30.12.2026
+
+- Weiche Schatten am Boden: Bäume und Häuser stehen richtig im Schnee und werfen auch in der Ferne einen Schatten
+
 ## 9.6 – 30.12.2026
 
 - Feierabend: nur noch ein Knopf «Weiter»
