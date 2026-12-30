@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 8.9 – 30.12.2026
+
+- Schnee mit mehr Tiefe: Bei Sonne sind Kuppen warm und hell, Mulden und abgewandte Hänge kühl und bläulich. Man sieht das Gelände viel besser
+
 ## 8.8 – 30.12.2026
 
 - Kein Stocken mehr beim Präparieren: Die Wege für die Gäste werden jetzt in kleinen Häppchen berechnet statt alle 1,8 Sekunden auf einmal, und doppelt so schnell. Am Ergebnis ändert sich nichts
