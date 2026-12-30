@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.7 – 30.12.2026
+
+- Beim Anstehen rückt jeder für sich nach, statt alle im gleichen Takt
+- Wer wartet, steht nicht mehr starr da: umschauen, Hände reiben, aufs Handy schauen
+- Gehen und Rennen neu: runder Schritt, das Trittgeräusch passt zum Fuss
+
 ## 11.6 – 30.12.2026
 
 - Leute gehen beim Lift hinten durch den Eingang und bleiben zwischen den Seilen
