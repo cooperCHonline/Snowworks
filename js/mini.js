@@ -6,7 +6,7 @@
   G.mobil = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1); // das iPad meldet sich als Mac mit Fingerbedienung
   const wahl = les('buegellift.gfx'); let s = G.mobil ? 'mini' : ['hoch', 'einfach', 'mini'].includes(wahl) ? wahl : matchMedia('(pointer:coarse)').matches ? 'mini' : (navigator.hardwareConcurrency || 8) <= 3 ? 'einfach' : 'hoch';
   if (Q.has('mini')) s = 'mini'; else if (Q.has('low')) s = 'einfach'; else if (Q.has('hi')) s = 'hoch';
-  G.stufe = s; G.low = s !== 'hoch'; G.mini = s === 'mini'; G.stufeWeiter = () => { setz('buegellift.gfx', { hoch: 'einfach', einfach: 'mini', mini: 'hoch' }[G.stufe]); };
+  G.stufe = s; G.low = s !== 'hoch'; G.mini = s === 'mini'; G.stufeSetzen = w => setz('buegellift.gfx', w); G.stufeWeiter = () => { setz('buegellift.gfx', { hoch: 'einfach', einfach: 'mini', mini: 'hoch' }[G.stufe]); };
   // Nach einem Absturz startet das Spiel von selbst neu und ist dann noch sparsamer (0 normal, 1 ohne Schatten, 2 kleinstes Bild)
   G.spar = 0;
   if (G.mini) {

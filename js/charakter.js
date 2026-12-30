@@ -20,5 +20,5 @@
   // Auswahl: sieben Bilder nebeneinander, fertig gerechnet (img/ch_0.webp bis ch_6.webp)
   G.charakterWahl = () => { const ui = G.ui; G.freeze = true; ui.panel('arbeit', `<header><h2>Charakter</h2><p>Antippen und weiterspielen.</p></header><ul class="jobs charak">${G.CHARAKTER.map((c, i) => `<li><button data-c="${i}" class="${i === nr ? 'an' : ''}" aria-pressed="${i === nr}"><img src="img/ch_${i}.webp" alt=""><b>${c.name}</b></button></li>`).join('')}</ul><footer><button data-x class="main">Zurück</button></footer>`);
     const an = () => document.querySelector('.charak .an')?.focus({ preventScroll: true }); an(); setTimeout(an, 60);
-    document.getElementById('panel').onclick = e => { const b = e.target.closest('button'); if (!b) return; G.audio.click(); if ('c' in b.dataset) { G.charakter.set(+b.dataset.c); if (G.imMenu) G.modus(false); else ui.close(); return G.toast(`Charakter: ${G.charakter.name}`, 'good'); } G.imMenu ? G.modus(true) : ui.close(); }; };
+    document.getElementById('panel').onclick = e => { const b = e.target.closest('button'); if (!b) return; G.audio.click(); if ('c' in b.dataset) { G.charakter.set(+b.dataset.c); if (G.imMenu) G.modus(false); else ui.close(); return G.toast(`Charakter: ${G.charakter.name}`, 'good'); } ui.close(); }; };
 }
