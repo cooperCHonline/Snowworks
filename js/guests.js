@@ -83,7 +83,7 @@
   G.meinung = {};
   G.spawnGroup = extra => { // Familie oder Einzelgast
     const st = G.stage, k = Math.random(), ad = k < .35 ? 1 : 2, ch = (k < .3 ? 0 : k < .6 ? 1 : (Math.random() * 3 | 0)) + (G.up.teppich && Math.random() < .3 ? 1 : 0), skill = G.clamp((ch ? .25 : .5) + (Math.random() - .5) * .7 + st * .08, 0, 1);
-    const g = { name: G.pick(names), ad, ch, n: ad + ch, skill, mood: 4.25, wait: 0, left: 0, m: [] }; if (extra) Object.assign(g, extra, { n: extra.ad + extra.ch }); { const p = (1 - (G.preis ?? 1)) * .9; g.mood += p; g.warum = { preis: p }; const m = G.meinung.preis ||= [0, 0]; m[0] += p; m[1]++; } for (let i = 0; i < g.n; i++) g.m.push(new G.Guest(g, i === 0, i >= ad)); G.guests.push(...g.m); return g;
+    const g = { name: G.pick(names), ad, ch, n: ad + ch, skill, mood: 4.25, wait: 0, left: 0, m: [] }; if (extra) Object.assign(g, extra, { n: extra.ad + extra.ch }); { const p = (1 - G.preis) * (G.preis < 1 ? .5 : 1.1); g.mood += p; g.warum = { preis: p }; const m = G.meinung.preis ||= [0, 0]; m[0] += p; m[1]++; } for (let i = 0; i < g.n; i++) g.m.push(new G.Guest(g, i === 0, i >= ad)); G.guests.push(...g.m); return g;
   };
   // Speichern und Weiterspielen: jede Gruppe mit ihren Leuten. Wer bezahlt hat, bleibt bezahlt
   const VOR = ['park', 'weg', 'kasse'], f1 = v => Math.round(v * 10) / 10;

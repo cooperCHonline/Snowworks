@@ -22,7 +22,7 @@
   const weiter = g => { g.state = 'toPiste'; g.skis = true; g.wait = 0; g.best = null; };
   // Zustand 'gipfel': anstehen, warten, danach auf die Piste
   G.gipfelSchritt = (g, dt) => { const i = G.kioskQ2.indexOf(g); if (i < 0 || !gk) return weiter(g); g.skis = false; const [x, z] = front(Math.sin(i * 2.1) * .2, 1.1 + i * 1.1); if (g.walk(x, z, dt)) { const f = front(0, -2); g.face(f[0], f[1], dt); g.wait += dt; if (g.wait > 55) { g.say(-.3, 'kiosk'); G.kioskQ2.splice(i, 1); weiter(g); } } };
-  const servieren = () => { const q = G.kioskQ2.shift(); if (!q) return; const b = q.best || G.bestellung(q); G.earn(Math.round(b.reduce((a, c) => a + c[1], 0) * 1.25), 'kiosk'); G.stat.portionen = (G.stat.portionen || 0) + b.length; q.say(.32, 'kiosk'); weiter(q); };
+  const servieren = () => { const q = G.kioskQ2.shift(); if (!q) return; const b = q.best || G.bestellung(q); const k = G.team('beizer') > 1 ? G.kopf : 1; G.earn(Math.round(b.reduce((a, c) => a + c[1], 0) * 1.25 * k), 'kiosk'); G.stat.portionen = Math.round((G.stat.portionen || 0) + b.length * k); q.say(.32, 'kiosk'); weiter(q); };
   G.gipfelAktion = add => { if (gk && G.phase === 'betrieb' && G.kioskQ2[0]?.wait > 0 && (G.team('beizer') < 2 || G.frei)) { const [x, z] = front(0, .4); add(x, z, 5, 'Gipfelkiosk bedienen', () => { servieren(); G.audio.kueche(); }, { hold: 1.1, pr: .1 }); } };
 
   // ---------- Leute, die man sieht

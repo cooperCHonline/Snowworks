@@ -65,7 +65,7 @@
     const schalt = (art, k) => { if (art === 'l') { const l = G.lifts[k], g = grund(l); if (!G.zu.l[k] && g && g !== 'alle Pisten zu' && g !== 'Lift unten ist zu') { /* darf trotzdem geschlossen werden */ } G.zu.l[k] = !G.zu.l[k]; } else G.zu.p[k] = !G.zu.p[k]; G.audio.knock(); G.freigabeSetzen(); mal(); };
     $('panel').onclick = e => { const b = e.target.closest('button, g[data-p], g[data-l]'); if (!b || b.disabled) return; const d = b.dataset; if ('x' in d) { G.audio.click(); return ui.close(); } if ('strom' in d) { G.audio.click(); return ui.pult(); }
       if (d.alle !== undefined) { const zu = d.alle === '0'; G.audio.schuetz(); for (const l of G.lifts) if (l.owned) G.zu.l[l.i] = zu; G.zu.p = {}; if (zu) for (const s of G.segs) G.zu.p[s.nr] = true; G.freigabeSetzen(); return mal(); }
-      if ('los' in d) { const f = G.steuer.fehlt(); if (f) { G.audio.bad(); return G.toast(f, 'bad'); } if (!G.lifts.some(l => G.liftOffen(l))) { G.audio.bad(); return G.toast('Mindestens ein Lift mit einer Piste muss offen sein.', 'bad'); } ui.close(); G.audio.schuetz(); G.openDay(); G.freigabeSetzen(); return; }
+      if ('los' in d) { const f = G.steuer.fehlt(); if (f) { G.audio.bad(); return G.toast(f, 'bad'); } if (!G.lifts.some(l => G.liftOffen(l))) { G.audio.bad(); return G.toast('Mindestens ein Lift mit einer Piste muss offen sein.', 'bad'); } ui.close(); G.audio.schuetz(); return G.preisfrage(() => { G.freeze = false; G.openDay(); G.freigabeSetzen(); }); }
       if (d.l !== undefined) schalt('l', +d.l); else if (d.p !== undefined) schalt('p', d.p); };
     $('planS').onkeydown = e => { const g = e.target.closest('g[data-p]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); schalt('p', g.dataset.p); } };
   };

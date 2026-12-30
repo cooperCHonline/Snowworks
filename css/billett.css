@@ -1,0 +1,16 @@
+/* Preisvorschlag vor dem Tagesstart: alter Preis, neuer Preis und warum */
+#panel.preisf{width:min(560px,100%);color:#16202b;display:grid;gap:12px}
+#panel.preisf h2{margin:0;font:700 34px/1.05 var(--schild,"Barlow Condensed",Arial,sans-serif)}
+#panel.preisf>p{margin:0;font-size:16px;line-height:1.35;color:#3d4853}
+.pf{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:20px;background:#16243a;color:#fff;border-radius:12px;padding:12px 20px}
+.pf small{display:block;font:600 13px/1.3 Barlow,Arial,sans-serif;color:#c3cedb}
+.pf span{font:600 34px/1 var(--schild,"Barlow Condensed",Arial,sans-serif);color:#dfe6ee}.pf i{font:400 40px/1 Arial,sans-serif;color:var(--gelb,#ffc721)}
+.pf strong{font:700 56px/1 var(--schild,"Barlow Condensed",Arial,sans-serif);color:var(--gelb,#ffc721)}
+#panel.preisf ul{list-style:none;margin:0;padding:0}#panel.preisf li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #d5dae0;padding:6px 0;font-size:16px;font-weight:600}#panel.preisf li:first-child{border-top:0}
+#panel.preisf li b,#panel.preisf .plus b{color:#16803f}#panel.preisf .plus{font-weight:600;color:#16202b}
+#panel.preisf .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin-top:2px}
+/* Im Büro bei den Finanzen */
+.preis .fair{margin:8px 0 6px;font-weight:600}.preis .fair button,#bau .blatt .preis .fair button{margin-left:8px;padding:8px 14px;min-height:36px;border:0;border-radius:9px;background:var(--g,#ffc933)!important;color:#12263f!important;font:700 16px/1 "Barlow Condensed",Arial,sans-serif;cursor:pointer}.preis .aus{margin:4px 0 0;font-size:14px;line-height:1.35;color:#56616d}
+/* Handy quer */
+@media (max-height:480px){#panel.preisf{gap:7px;padding:12px 18px;width:min(620px,100%)}#panel.preisf h2{font-size:25px}#panel.preisf>p{font-size:13.5px}.pf{padding:7px 16px;gap:16px}.pf span{font-size:25px}.pf strong{font-size:38px}.pf small{font-size:11px}.pf i{font-size:28px}#panel.preisf ul{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}#panel.preisf li{padding:3px 0;font-size:13.5px;border-top:0}#panel.preisf .two button{min-height:44px;font-size:15px;padding:6px 10px}}
+@media (orientation:portrait) and (max-width:599px){#panel.preisf h2{font-size:29px}#panel.preisf .two{grid-template-columns:1fr}.pf{gap:14px;padding:11px 15px}.pf strong{font-size:46px}}

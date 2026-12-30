@@ -2,6 +2,16 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.5 – 30.12.2026
+
+- Schneller Anfang: Die ersten Geräte, der Kiosk und die ersten Lifte sind viel günstiger, und vom ersten Tag an kommen mehr Gäste. Der zweite Lift steht schon nach rund 45 Minuten
+- Langes Ziel: Je grösser der Berg, desto teurer der nächste Ausbau. Talstation, Bergrestaurant und Gipfelbeiz sind jetzt echte Fernziele
+- Billettpreis wächst mit: Jeder Lift, jede Piste und viele Extras machen die Tageskarte mehr wert. Vor dem Tagesstart schlägt das Spiel den neuen Preis vor und zeigt, warum
+- Der faire Preis bringt am meisten ein. Billiger lockt etwas mehr Gäste, zu teuer verärgert sie. Im Büro bei den Finanzen steht, was fair ist
+- Mehr offene Pisten bringen mehr Gäste
+- Gäste werden unabhängig davon gezählt, wie viele man sieht: Auf dem Handy verdient man jetzt gleich viel wie am PC
+- Die Gipfelbeiz bringt CHF 10 pro Gast, die Schirmbar verdient an vollen Tagen mehr
+
 ## 10.4 – 30.12.2026
 
 - Schneestaub hat jetzt immer die Farbe vom liegenden Schnee, zu jeder Tageszeit: nachts dunkelblau, abends hellblau, am Tag weiss. Beim Pflug und bei der Schneefräse

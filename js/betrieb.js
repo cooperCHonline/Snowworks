@@ -1,6 +1,6 @@
 // Soziales und Wirtschaft: was die Gäste denken, Preise, Nachfrage, Buchungen, Vorschau und Abrechnung
 {
-  const { PRICE, BASE, COST, WX, WD } = G.werte, clamp = G.clamp; G.feed = []; G.verlauf = []; G.buch = null;
+  const { BASE, COST, WX, WD } = G.werte, clamp = G.clamp; G.feed = []; G.verlauf = []; G.buch = null;
   // Karte vom Kiosk: [Name, Preis, Bild]
   const FEST = [['Tee', 5, 'e_tee'], ['Suppe', 8, 'e_suppe'], ['Wurst', 9, 'e_wurst'], ['Schoggi', 5, 'e_schoggi']];
   G.karte = () => [...FEST, ...G.SHOP.filter(s => s.essen && G.up[s.id]).map(s => [s.essen[0], s.essen[1], s.pic])];
@@ -20,16 +20,15 @@
   G.THEMA = [['piste', 'Piste'], ['warten', 'Wartezeit'], ['preis', 'Preis'], ['kiosk', 'Kiosk'], ['sicher', 'Sicherheit'], ['spass', 'Spass']]; const GEW = { piste: 1.3, warten: 2.2, preis: 1.1, kiosk: 1.4, sicher: 1.1, spass: 3 };
   G.themen = () => G.THEMA.map(([k, n]) => { const m = G.meinung[k], v = m && m[1] ? clamp(.62 + m[0] / m[1] * GEW[k] * (k === 'preis' ? 1.6 : 1.2), .03, 1) : null; return [k, n, k === 'spass' && v !== null ? clamp(v + G.pistes.reduce((a, p) => a + (p.fun || 0) * .06, 0), 0, 1) : v]; });
   G.laune = () => { const G_ = new Set(G.guests.map(g => g.g)), a = [...G_].map(g => clamp(g.mood, 1, 5)).concat(G.stat.moods); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : G.rep; };
-  // Preis: teurer heisst weniger Gäste, billiger mehr. Guter Ruf erlaubt höhere Preise
-  G.nachfrage = (p = G.preis) => clamp(p ** -(1.45 - .12 * G.rep), .35, 1.7);
-  const proGast = () => { const P = PRICE[G.stage - 1] * G.preis; return (1.65 * P + 1.05 * P * .6) / 2.70; };
+  // Preis und Nachfrage: billett.js
+  const proGast = () => { const P = G.tageskarte(); return (1.65 * P + 1.05 * P * .6) / 2.70; };
   // Vorschau für den laufenden oder den nächsten Tag
   G.vorschau = (morgen = G.phase === 'abend') => { const d = G.day + (morgen ? 1 : 0), wx = morgen ? G.fc || G.next : G.wx, we = (d - 1) % 7 >= 5, laeuft = G.phase === 'betrieb' && !morgen, offen = G.pistes.some((p, i) => G.lifts[i].owned && p.ok); let n = laeuft ? G.want : G.erwartet(d, wx); const b = G.buch && G.buch.ja && G.buch.tag === d ? G.buch : null; if (b && !laeuft) n += b.n;
-    const lohn = G.SHOP.reduce((a, s) => a + (s.w ? s.w * G.team(s.id) : 0), 0), bill = n * (proGast() + (G.up.teppich ? 2.3 : 0) + (G.up.schule ? 3 : 0)) + (b ? b.zahlt - b.n * proGast() : 0), kiosk = G.up.kiosk ? n * .42 * G.karte().reduce((a, k) => a + k[1], 0) / G.karte().length * 1.55 * G.kioskFaktor() * (G.staff.beizer ? 1 : .6) : 0, beiz = G.up.beiz ? 1400 : 0, kosten = COST[G.stage - 1]; return { d, tag: G.datum(d, true), wx, we, n: Math.round(n), bill, kiosk, beiz, ein: bill + kiosk + beiz, kosten, lohn, aus: kosten + lohn, offen, b }; };
+    const lohn = G.SHOP.reduce((a, s) => a + (s.w ? s.w * G.team(s.id) : 0), 0), bill = n * (proGast() + (G.up.teppich ? 2.3 : 0) + (G.up.schule ? 3 : 0)) + (b ? b.zahlt - b.n * proGast() : 0), kiosk = G.up.kiosk ? n * .42 * G.karte().reduce((a, k) => a + k[1], 0) / G.karte().length * 1.55 * G.kioskFaktor() * (G.staff.beizer ? 1 : .6) : 0, beiz = G.up.beiz ? Math.round(n * G.BEIZ) : 0, kosten = COST[G.stage - 1]; return { d, tag: G.datum(d, true), wx, we, n: Math.round(n), bill, kiosk, beiz, ein: bill + kiosk + beiz, kosten, lohn, aus: kosten + lohn, offen, b }; };
   G.heute = () => { const s = G.stat; return { ein: s.bill + s.kiosk + s.tip + s.beiz + (s.foerd || 0), aus: G.phase === 'abend' ? s.kosten + s.lohn : 0 }; };
   G.tagesende = () => { const s = G.stat, e = s.bill + s.kiosk + s.tip + s.beiz + (s.foerd || 0), a = s.kosten + s.lohn; G.verlauf.push({ d: G.day, e: Math.round(e), a: Math.round(a), g: s.gaeste, s: +s.av.toFixed(2) }); G.verlauf = G.verlauf.slice(-14); if (G.day >= 2 && Math.random() < .55) angebot(); };
   // Gruppen, die sich für den nächsten Tag anmelden
   const ART = [['Schulklasse 5b', 0, 9, .18, .75, 'Neun Kinder und eine Lehrerin. Sie brauchen eine sanfte, gepflegte Piste.'], ['Skiclub Alpina', 8, 0, .85, 1.0, 'Acht schnelle Fahrer. Sie wollen wenig warten.'], ['Firma Brunner', 9, 0, .5, 1.45, 'Betriebsausflug. Zahlt gut, erwartet guten Service.'], ['Turnverein', 6, 4, .4, .95, 'Gemischte Gruppe mit Familien.'], ['Seniorengruppe', 7, 0, .45, 1.1, 'Gemütliche Fahrer. Sicherheit ist ihnen wichtig.']];
-  const angebot = () => { const [n, ad, ch, skill, f, d] = G.pick(ART), P = PRICE[G.stage - 1] * G.preis; G.buch = { verein: n, ad, ch, n: ad + ch, skill, d, zahlt: Math.round((ad + ch * .6) * P * f * 1.15), bonus: Math.round((ad + ch * .7) * PRICE[G.stage - 1] * .7), tag: G.day + 1, ja: false }; };
-  G.buchungStart = () => { const b = G.buch; if (!b) return; if (!b.ja || b.tag !== G.day) { G.buch = null; return; } const g = G.spawnGroup({ ad: b.ad, ch: b.ch, skill: b.skill, verein: b.verein, pauschal: b.zahlt, bonus: b.bonus, name: b.verein }); G.want += g.n; G.came += g.n; G.toast(`${b.verein} ist auf dem Parkplatz angekommen.`, 'good'); };
+  const angebot = () => { const [n, ad, ch, skill, f, d] = G.pick(ART), P = G.tageskarte(); G.buch = { verein: n, ad, ch, n: ad + ch, skill, d, zahlt: Math.round((ad + ch * .6) * P * f * 1.15), bonus: Math.round((ad + ch * .7) * G.wert() * .7), tag: G.day + 1, ja: false }; };
+  G.buchungStart = () => { const b = G.buch; if (!b) return; if (!b.ja || b.tag !== G.day) { G.buch = null; return; } const g = G.spawnGroup({ ad: b.ad, ch: b.ch, skill: b.skill, verein: b.verein, pauschal: b.zahlt, bonus: b.bonus, name: b.verein }); G.want += g.n; G.sicht += g.n; G.came += g.n; G.toast(`${b.verein} ist auf dem Parkplatz angekommen.`, 'good'); };
 }
