@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.4 – 30.12.2026
+
+- Lampen am Abend: Die Lämpchen sind auch auf dem Handy rund, und um Laternen und Lichterketten liegt ein weicher, warmer Schein. Holz im Lampenlicht wirkt nicht mehr so knallig
+
 ## 9.3 – 30.12.2026
 
 - Zufriedenheit zählt jetzt: Wer zufrieden ist, kommt wieder und bringt Freunde mit. Wer verärgert ist, bleibt weg. Das gilt in der Karriere ab Tag 4

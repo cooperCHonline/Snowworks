@@ -25,7 +25,7 @@
     // Farbstimmung ohne eigenen Durchgang (die hohe Grafik macht das in fx.js): etwas mehr Farbe und Kontrast, helle Töne warm
     if (G.low) C.colorspace_fragment += `
       #ifdef TONE_MAPPING
-      { vec3 c = clamp(gl_FragColor.rgb, 0., 1.); float l = dot(c, vec3(.30, .58, .12)); c = max(mix(vec3(l), c, mix(1.22, .86, clamp((c.b - c.r) * 5., 0., 1.))), 0.); // Blau nicht verstärken, sonst werden Schatten und Nacht violett
+      { vec3 c = clamp(gl_FragColor.rgb, 0., 1.); float l = dot(c, vec3(.30, .58, .12)); c = max(mix(vec3(l), c, mix(mix(1.22, .93, smoothstep(.22, .62, c.r - c.b)), .86, clamp((c.b - c.r) * 5., 0., 1.))), 0.); // Blau nicht verstärken, sonst werden Schatten und Nacht violett
         c = mix(c, c * c * (3. - 2. * c), .34); gl_FragColor.rgb = c * mix(vec3(1.), vec3(1.015, 1.004, .985), smoothstep(.2, .75, l)); }
       #endif`;
     C.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
