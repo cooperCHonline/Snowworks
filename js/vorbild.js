@@ -1,10 +1,13 @@
-// Fertige Vorschaubilder für Handy, Tablet und einfache Grafik.
-// Früher hat das Spiel jedes Menübild selbst gerechnet, während man schon spielte. Auf dem iPhone ruckelte darum die erste Minute.
-// Jetzt liegen sie als Dateien in img/vorschau (Name = Kürzel aus G.fotoArt, klein geschrieben). Fehlt eine Datei, rechnet das Spiel das Bild wie früher selbst.
-// Wer ein Modell sichtbar ändert, löscht einfach die passende Datei oder legt ein neues Bild ab. ?fotos zeigt immer die selbst gerechneten
+// Fertige Bilder fürs Baumenü.
+// img/katalog: gemalte Bilder für alle Geräte, klein 640x360 für die Karten und unter gross/ 1600x900 für die Seite eines Objekts. Kürzel stehen in KATALOG
+// img/vorschau: vom Spiel selbst gerechnete Bilder für Handy, Tablet und einfache Grafik, damit dort beim Spielen nichts gerechnet werden muss (Name = Kürzel aus G.fotoArt, klein geschrieben)
+// Fehlt eine Datei, nimmt das Spiel die nächste: Katalog, Vorschau, selbst rechnen. ?fotos zeigt immer die selbst gerechneten
 {
-  if (G.low && !new URLSearchParams(location.search).has('fotos')) {
-    for (const k in G.fotoArt) G.pics[k] = `img/vorschau/${k.toLowerCase()}.jpg`;
-    document.addEventListener('error', e => { const i = e.target, k = i?.dataset?.pic; if (!k || !G.pics[k]?.startsWith('img/')) return; delete G.pics[k]; i.removeAttribute('src'); }, true);
+  const KATALOG = 'alt toeff toeff2 raupe fraese fraese2 cat cat2 cat3 pak_toeff pak_cat lift_seil lift_teller lift_buegel lift_sessel2 lift_sessel4 lift_gondel motor_d motor_e motor_s motor_g pult'.split(' ');
+  G.katalog = {}; if (!new URLSearchParams(location.search).has('fotos')) {
+    const vor = k => `img/vorschau/${k.toLowerCase()}.jpg`;
+    if (G.low) for (const k in G.fotoArt) G.pics[k] = vor(k);
+    for (const k of KATALOG) { G.pics[k] = `img/katalog/${k}.jpg`; G.katalog[k] = `img/katalog/gross/${k}.jpg`; }
+    document.addEventListener('error', e => { const i = e.target, k = i?.dataset?.pic; if (!k || !G.pics[k]?.startsWith('img/')) return; if (G.low && G.pics[k].startsWith('img/katalog/')) { i.src = G.pics[k] = vor(k); return; } delete G.pics[k]; i.removeAttribute('src'); }, true);
   }
 }

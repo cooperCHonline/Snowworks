@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.8 – 30.12.2026
+
+- Baumenü: 22 neue, gestochen scharfe Bilder für alle Lifte, Antriebe und Fahrzeuge
+- Auf der Seite eines Objekts erscheint das grosse Bild direkt als Datei. Das Spiel muss es dort nicht mehr selbst rechnen
+- Karten im Baumenü: Das Bild sitzt höher und der dunkle Verlauf ist kleiner, so sieht man das Gerät besser
+
 ## 11.7 – 30.12.2026
 
 - Beim Anstehen rückt jeder für sich nach, statt alle im gleichen Takt
