@@ -97,7 +97,7 @@
     }
     board(k) {
       const s = this.seats[k], P = G.pistes[this.i]; if (this.rider && !s.length) { s.push(this.rider); this.rider.board(this, k, 0); this.rider = null; if (this.cap > 1 && this.queue[0]?.ready && P.n < P.cap) { P.n++; const g = this.queue.shift(); s.push(g); g.board(this, k, 1); } return; }
-      while (s.length < this.cap && this.queue.length && this.queue[0].ready) { if (P.n >= P.cap) { if (this.queue.length > 3) P.voll = 6; break; } P.n++; const g = this.queue.shift(); s.push(g); g.board(this, k, s.length - 1); }
+      const rein = G.einlass?.(this, k) ?? this.cap; /* siehe andrang.js */ while (s.length < rein && this.queue.length && this.queue[0].ready) { if (P.n >= P.cap) { if (this.queue.length > 3) P.voll = 6; break; } P.n++; const g = this.queue.shift(); s.push(g); g.board(this, k, s.length - 1); }
     }
     // Anlage abbauen, bevor eine andere Art am selben Ort entsteht
     remove() { this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isMesh) o.geometry.dispose(); }); for (const s of this.seats) { for (const g of s) g.unload(this); s.length = 0; } if (this.rider) G.unwait(); }

@@ -2,7 +2,7 @@
 {
   const names = ['Meier', 'Müller', 'Keller', 'Huber', 'Widmer', 'Frei', 'Baumann', 'Brunner', 'Gerber', 'Wyss', 'Zimmermann', 'Suter', 'Bachmann', 'Hofer', 'Lüthi', 'Ammann', 'Favre', 'Rossi', 'Caduff', 'Zgraggen'];
   // Höchstens so viele Gäste pro Liftschlange. Den Weg über den Platz sucht gehwege.js
-  const VORKASSE = () => [-24 + (Math.random() - .5) * 7, 28 + (Math.random() - .5) * 3], QMAX = [17, 15, 26, 40], qmax = i => G.stage > 2 ? [9, 8, 11, 12][i] : QMAX[i] /* im grossen Gebiet kurze Schlangen, der Rest verteilt sich */, ST4 = a => a[Math.min(a.length, G.stage) - 1];
+  const VORKASSE = () => [-24 + (Math.random() - .5) * 7, 28 + (Math.random() - .5) * 3], QMAX = [17, 15, 26, 40], qmax = i => G.stage > 2 ? [10, 8, 17, 22][i] : QMAX[i] /* wie lange man ansteht, regelt andrang.js */, ST4 = a => a[Math.min(a.length, G.stage) - 1];
   G.guests = []; G.kasse = []; G.kioskQ = []; let gid = 0;
   const KASSE = [-25, 21.6], KIOSK = [-10, 21.3];
   G.spots = { kasse: KASSE, kiosk: KIOSK };
@@ -32,14 +32,14 @@
       if (this.runs <= 0 || !open.length || G.phase !== 'betrieb') return this.leave();
       if (G.up.kiosk && !this.fed && Math.random() < .36 + .06 * G.kioskStufe() && G.kioskQ.length < 5 + G.kioskStufe()) { this.fed = true; this.state = 'kiosk'; G.kioskQ.push(this); this.t = 0; return; }
       const frei = open.filter(l => l.queue.length + (l.weg || 0) < qmax(l.i)); if (!frei.length) { if (this.state !== 'stau') { this.state = 'stau'; this.t = 0; [this.sx, this.sz] = G.wartePlatz(); } return; } open.length = 0; open.push(...frei);
-      const wgt = open.map(l => { const P = G.pistes[l.i], fit = 1.25 - Math.abs(this.skill - [.25, .4, .5, .7][l.i]) * 1.2; return Math.max(.12, fit) * [1, 1, 2.2, 3.4][l.i] * (.4 + P.q) * Math.min(1, .5 + P.width * .06) / (1 + (l.queue.length + (l.weg || 0)) * (G.stage > 2 ? .22 : .3 / l.cap)); }); let r = Math.random() * wgt.reduce((a, b) => a + b, 0), k = 0; while ((r -= wgt[k]) > 0 && k < open.length - 1) k++;
+      const wgt = open.map(l => { const P = G.pistes[l.i], fit = 1.25 - Math.abs(this.skill - [.25, .4, .5, .7][l.i]) * 1.2; return Math.max(.12, fit) * [1, 1, 2.2, 3.4][l.i] * (.4 + P.q) * Math.min(1, .5 + P.width * .06) / (1 + (l.queue.length + (l.weg || 0)) * (G.stage > 2 ? 2 / qmax(l.i) : .3 / l.cap)); }); let r = Math.random() * wgt.reduce((a, b) => a + b, 0), k = 0; while ((r -= wgt[k]) > 0 && k < open.length - 1) k++;
       this.lift = open[k]; this.state = 'toLift'; this.t = 0;
     }
     // Von der Mittelstation: nochmals mit dem oberen Lift hinauf oder die untere Piste hinunter
     weiter(p = .6) { const l = G.lifts[1]; this.wait = 0; if (l.owned && G.liftOpen && G.phase === 'betrieb' && G.liftOffen(l) && l.queue.length + (l.weg || 0) < qmax(1) && Math.random() < p) { this.lift = l; this.state = 'toLift'; this.t = 0; return; } this.abfahrt(G.pistes[0]); }
     abfahrt(P) { this.lift = null; this.P = P; this.skis = true; let R = G.wege(P); if (!R.length) R = P.routes; if (!R.length) return this.leave(); let q = Math.random() * R.reduce((a, r) => a + r.w, 0), k = 0; while ((q -= R[k].w) > 0 && k < R.length - 1) k++; this.R = R[k]; this.s = 0; this.lane = .2 + Math.random() * .6; this.state = 'toPiste'; }
     leave() { this.state = 'leave'; this.exit = G.ankunftOrt(this.g.her || 0); this.way = this.g.her ? [] : [[this.exit[0], 58.6]]; const k = G.kioskQ.indexOf(this); if (k >= 0) G.kioskQ.splice(k, 1); if (this.lift) { const q = this.lift.queue.indexOf(this); if (q >= 0) this.lift.queue.splice(q, 1); } }
-    board(l, k, s) { this.state = 'ride'; this.car = k; this.seat = s; this.ready = false; this.say(this.wait < 25 ? .06 : -Math.min(.5, (this.wait - 25) / 90), 'warten'); }
+    board(l, k, s) { this.state = 'ride'; this.car = k; this.seat = s; this.ready = false; const ok = G.stage > 2 ? 48 : 25; this.say(this.wait < ok ? .06 : -Math.min(.5, (this.wait - ok) / 90), 'warten'); }
     // Bei einem Unfall anhalten: im Halbkreis um die verletzte Person stehen, bis sie im Schlitten liegt
     beimUnfall(dt) { const h = this.hilft, o = G.injured, p = this.pos, R = this.R; if (!o || o !== h.o || o.state !== 'fall') { if ((h.weg = (h.weg ?? .4 + Math.random() * 2.2) - dt) > 0) return this.steht(o || h.o, dt); this.hilft = null; this.v = 1; this.wave = 0; this.say(o ? 0 : .04, 'sicher'); return false; }
       const ds = h.s - this.s, dl = h.l - this.lat, d = Math.hypot(ds, dl); if (d < .3) h.da = true; if (h.da) return this.steht(o, dt);
