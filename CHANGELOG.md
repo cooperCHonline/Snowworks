@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.8 – 30.12.2026
+
+- Charakter wählen: sieben Looks im Menü beim Knopf «Charakter», zum Beispiel Patrouille, Skischule Gelb und Rot, Pistendienst oder Pistenrettung. Die Wahl bleibt gespeichert, auch die Ärmel in First Person passen dazu
+- Schatten auf Handy und Tablet: Dein Schatten springt beim Laufen, Skifahren und im Fahrzeug nicht mehr, er bleibt in jedem Bild an dir
+
 ## 10.7 – 30.12.2026
 
 - Kamera wählen: «Third Person» (deine Figur immer in der Mitte), «First Person» (durch die eigenen Augen) oder «Dynamisch» (zu Fuss durch die Augen, unterwegs von hinten). Im Menü beim Knopf «Kamera» oder mit der Taste V
