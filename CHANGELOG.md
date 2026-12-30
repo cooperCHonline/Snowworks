@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.3 – 30.12.2026
+
+- Schneestaub beim Pflug und bei der Schneefräse ist am Abend und in der Nacht wieder hell wie Schnee, nicht mehr dunkel wie Rauch
+
 ## 10.2 – 30.12.2026
 
 - Start nochmals schneller: Wichtige Dateien kommen zuerst, nichts wird doppelt geladen
