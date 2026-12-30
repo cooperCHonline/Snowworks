@@ -215,7 +215,10 @@
           }
           pPre = gl_FragColor.rgb;
           #include <fog_fragment>
-          gl_FragColor.rgb = mix(gl_FragColor.rgb, pPre, pK * uPanoK.z);`);
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, pPre, pK * uPanoK.z);
+          { // Taldunst: legt sich am Ende des Tals über den Boden und den Fuss der Berge, damit keine harte Kante bleibt
+            float hD = length(vFogW), hE = vFogW.y / max(hD, 1.); float hK = smoothstep(330., 1150., hD) * smoothstep(.115, -.012, hE) * smoothstep(210., 20., vWP.y) * .80;
+            vec3 hC = mix(fogColor * vec3(.90, .945, 1.), uFogSun, pow(max(dot(vFogW / max(hD, 1.), uSunDir), 0.), 5.) * .55); gl_FragColor.rgb = mix(gl_FragColor.rgb, hC, hK); }`);
     });
     G.loadPano = async (base = 'img/') => {
       const get = async (n, i) => { const im = await new Promise((ok, no) => { const q = new Image(); q.onload = () => ok(q); q.onerror = no; q.src = base + n; }); const mx = Math.min(G.mini ? G.spar > 1 ? 1024 : 2048 : G.low ? 4096 : 6144, G.ren.capabilities.maxTextureSize), k = Math.min(1, mx / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height); c.voll = true; const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.onUpdate = () => { c.width = c.height = 1; t.onUpdate = null; }; PT[i].value = t; };

@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.2 – 30.12.2026
+
+- Dunst im Tal: Hinter dem Dorf gehen Talboden und Berge weich ineinander über, statt an einer harten weissen Kante zu enden
+
 ## 9.1 – 30.12.2026
 
 - Schönere Strassen: grauer Asphalt mit freien Fahrspuren, Schnee und Matsch liegen längs in der Mitte und am Rand. Die Wege sind festgefahrener Schnee mit Spuren statt brauner Flecken
