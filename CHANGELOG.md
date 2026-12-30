@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 10.4 – 30.12.2026
+
+- Schneestaub hat jetzt immer die Farbe vom liegenden Schnee, zu jeder Tageszeit: nachts dunkelblau, abends hellblau, am Tag weiss. Beim Pflug und bei der Schneefräse
+
 ## 10.3 – 30.12.2026
 
 - Schneestaub beim Pflug und bei der Schneefräse ist am Abend und in der Nacht wieder hell wie Schnee, nicht mehr dunkel wie Rauch
