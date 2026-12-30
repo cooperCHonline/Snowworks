@@ -18,14 +18,19 @@
     uZen: { value: null }, uHor: { value: null }, uCloud: { value: 0 }, uSunVis: { value: 1 }, uSunCol: { value: null }, uPanoW: { value: null }, uPanoK: { value: null }
   };
 
+  // Lichtkreise der Lampen am Boden: ein kleines Bild von oben (lampen.js), das nur in der Nacht gelesen wird. Für Schnee, Strassen und Schneemaden
+  U.uLi = { value: null }; U.uLb = { value: null };
+  G.kreisU = s => { s.uniforms.uLi = U.uLi; s.uniforms.uLb = U.uLb; s.uniforms.uNight = U.uNight; s.fragmentShader = 'uniform sampler2D uLi; uniform vec4 uLb; uniform float uNight;\n' + s.fragmentShader.replace('#include <fog_fragment>', `if (uNight > .02) { vec2 lq = ((cameraPosition + vFogW).xz - uLb.xy) * uLb.zw; if (lq.x > 0. && lq.y > 0. && lq.x < 1. && lq.y < 1.) { float lk = texture2D(uLi, lq).r * uNight, lh = dot(gl_FragColor.rgb, vec3(.3, .5, .2)); gl_FragColor.rgb = 1. - (1. - gl_FragColor.rgb) * (1. - vec3(.92, .60, .27) * lk * (.20 + min(lh, .6) * 1.9)); } }
+          #include <fog_fragment>`); };
   G.initMaterials = () => {
+    { const e = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); e.needsUpdate = true; U.uLi.value = e; U.uLb.value = new THREE.Vector4(1e6, 1e6, 1, 1); }
     U.uSunDir.value = new THREE.Vector3(0, 1, 0); U.uBlink.value = new THREE.Vector4(0, 0, 0, 0); U.uFogSun.value = new THREE.Color(); U.uZen.value = new THREE.Color(); U.uHor.value = new THREE.Color(); U.uSunCol.value = new THREE.Color(); U.uPanoW.value = new THREE.Vector3(1, 0, 0); U.uPanoK.value = new THREE.Vector3(0, 0, 0);
     { const e = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); e.needsUpdate = true; for (const k of ['holz', 'asphalt']) { G[k] = { value: e }; G[k + 'K'] = { value: 0 }; } }
     const C = THREE.ShaderChunk;
     // Farbstimmung ohne eigenen Durchgang (die hohe Grafik macht das in fx.js): etwas mehr Farbe und Kontrast, helle Töne warm
     if (G.low) C.colorspace_fragment += `
       #ifdef TONE_MAPPING
-      { vec3 c = clamp(gl_FragColor.rgb, 0., 1.); float l = dot(c, vec3(.30, .58, .12)); c = max(mix(vec3(l), c, mix(1.22, .86, clamp((c.b - c.r) * 5., 0., 1.))), 0.); // Blau nicht verstärken, sonst werden Schatten und Nacht violett
+      { vec3 c = clamp(gl_FragColor.rgb, 0., 1.); float l = dot(c, vec3(.30, .58, .12)); c = max(mix(vec3(l), c, mix(mix(1.22, .93, smoothstep(.22, .62, c.r - c.b)), .86, clamp((c.b - c.r) * 5., 0., 1.))), 0.); // Blau nicht verstärken, sonst werden Schatten und Nacht violett
         c = mix(c, c * c * (3. - 2. * c), .34); gl_FragColor.rgb = c * mix(vec3(1.), vec3(1.015, 1.004, .985), smoothstep(.2, .75, l)); }
       #endif`;
     C.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFogW;\n#endif';
@@ -156,7 +161,7 @@
             float sH = dot(normal, normalize(mat3(viewMatrix) * uSunDir)), sW = clamp(dot(uSunCol, vec3(.33)) * 1.3, 0., 1.), sM = texture2D(uMu, (vWP.xz - vec2(${CX - 401}., ${ZN - 1}.)) / vec2(802., ${NZ * 2}.)).r * 2. - 1.;
             float sT = clamp((sH - mix(uSunDir.y, .85, .36)) * 1.05 + sM * .6, -1., 1.); vec3 sN = vec3(.945, .965, .985);
             gl_FragColor.rgb *= mix(vec3(1.), sT < 0. ? mix(sN, vec3(.64, .755, .915), min(1., -sT * 1.25)) : mix(sN, vec3(1.075, 1.045, .99), sT), sW); }
-          #include <fog_fragment>`);
+          #include <fog_fragment>`); G.kreisU(s);
     }), mat = mk(0);
     { const m = PH * 4 + 1, P = new Float32Array(m * m * 3), I = new Uint32Array((m - 1) * (m - 1) * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * .5 - PH; P[k * 3 + 2] = j * .5 - PH; if (i < m - 1 && j < m - 1) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = new THREE.Mesh(g, mk(1)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; scene.add(o); }
     { const n = Math.round(FE.R * 2 / FE.H), m = n + 1, P = new Float32Array(m * m * 3), I = new Uint32Array(n * n * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * FE.H - FE.R; P[k * 3 + 2] = j * FE.H - FE.R; if (i < n && j < n) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = FE.netz = new THREE.Mesh(g, mk(2)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; o.visible = false; scene.add(o); }
