@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 11.1 – 30.12.2026
+
+- Mehr Zeit am Morgen: Die Uhr läuft bis zur Öffnung viel langsamer, und je grösser der Berg, desto länger ist der Morgen. So bleibt genug Zeit, um alles zu pflügen
+- Nur noch zwei Wecker: 05:00 früh (noch dunkel, doppelt so viel Zeit) und 07:00 normal (die Sonne geht beim Pflügen auf)
+- Neue Aufgabe «Starte den Tag (09:00): Öffne das Skigebiet». Ist alles bereit, öffnet man in der Zentrale, und die Uhr läuft im Zeitraffer auf 09:00. Niemand muss mehr warten
+- Neuer Abschluss um 16:00: Nach dem Liftschluss kommt die Schlusskontrolle. Einmal zum obersten Punkt, mit Lift, Töff oder Pistenfahrzeug, und als Letzter hinunter ins Dorf. Dann ist Feierabend, und man erfährt, welche Pisten morgen zuerst dran sind
+- Die Pistenrettung nimmt einem die Schlusskontrolle auf Wunsch ab: Nina fährt sie auf Ski, ausser man fährt selber
+
 ## 11.0 – 30.12.2026
 
 - Personal kommt mit dem Bau: Kasse, Kiosk und alle anderen Gebäude haben ab dem Kauf ihre Leute. Der Lohn pro Tag steht gleich beim Preis und wächst mit jedem Ausbau. Selber an der Kasse stehen muss niemand mehr
