@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 9.1 – 30.12.2026
+
+- Schönere Strassen: grauer Asphalt mit freien Fahrspuren, Schnee und Matsch liegen längs in der Mitte und am Rand. Die Wege sind festgefahrener Schnee mit Spuren statt brauner Flecken
+
 ## 9.0 – 30.12.2026
 
 - Kräftigere Farben auf dem Handy: Holz, Bäume und Fahnen haben mehr Farbe und Kontrast, der Schnee und die Nacht bleiben sauber
