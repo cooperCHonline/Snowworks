@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.3 – 31.12.2026
+
+- Neu im Dorf statt der alten Stadel: ein Käsehüsli mit Schaufenster und eine Fondue-Gondel mit Feuerschale
+- Holzstapel mit echtem, gespaltenem Brennholz statt runden Achtecken
+
 ## 15.2 – 31.12.2026
 
 - Kamera beim Verlassen deiner Hütte behoben: Unter dem Vordach schaust du durch die eigenen Augen, davor ist die Kamera gleich wieder hinter dir. Sie steckt nicht mehr im Haus oder im Dach fest
