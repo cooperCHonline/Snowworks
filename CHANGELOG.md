@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.5 – 31.12.2026
+
+- Gäste und Finanzen: Das Feld mit den Zahlen ist wieder weiss wie vorher
+
 ## 18.4 – 31.12.2026
 
 - Blaue Fenster, Schritt 4: Gäste, Finanzen und der Pistenplan sind jetzt auch dunkelblau statt weiss und grau
