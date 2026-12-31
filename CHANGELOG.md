@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.1 – 31.12.2026
+
+- Verletzte Personen liegen jetzt gerade am Boden, auf einer Matte und mit einer roten Wolldecke zugedeckt, ohne Ski an den Füssen. Die gekreuzten Ski davor bleiben
+
 ## 15.0 – 31.12.2026
 
 - Neue Strasse und neuer Parkplatz: geräumt, nass und dunkel, mit Mittellinie, Parkfeldern und echtem Schneerand
