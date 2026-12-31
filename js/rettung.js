@@ -45,7 +45,7 @@
   // Liegende Person: Füsse vorne, Kopf hinten
   const liegt = (s, g, h = .335, k = 1) => { M.e ||= new THREE.Euler(); M.e.setFromQuaternion(s.m.quaternion, 'YXZ'); g.pos.set(0, h * k, .84 * k).applyQuaternion(s.m.quaternion).add(s.m.position); g.yaw = M.e.y; g.pitch = M.e.x - PI / 2; g.roll = 0; g.pose = 6; g.skis = false; g.sturz = false; g.amp = 0; g.wave = 0; };
 
-  let kr, bt; const R = G.rett = { S: [], tow: null, pat: null, ruhe: 1, ziel: null,
+  let kr, bt; const R = G.rett = { bauLager: lager, legt: (m, g) => { const k = g.size || 1; m.scale.setScalar(k); liegt({ m }, g, .165, k); }, S: [], tow: null, pat: null, ruhe: 1, ziel: null,
     init(scene) { R.S = [0, 1].map(i => { const m = G.makeRettung(), w = wegweiser(); m.visible = w.visible = false; scene.add(m, w); return { i, m, w, x: 0, z: 0, yaw: 0, g: null, heim: true }; }); R.ziel = V(); kr = kreuz(); kr.visible = false; scene.add(kr); bt = { m: lager(), x: 0, z: 0, yaw: 0 }; bt.m.visible = false; scene.add(bt.m); R.ziel.set(VOR[0], G.height(...VOR) + .3, VOR[1]); R.san = { pos: V().set(-15.2, 0, 36.1), look: G.uniform(0xe4571b, 0xf2c21a, 0x22262e, 0xf4f4f2, 1 + 32, 1), id: 41, size: 1, yaw: -PI / 2, pose: 0, amp: 0 }; R.san.pos.y = G.height(R.san.pos.x, R.san.pos.z); },
     PLATZ: [-54.2, 30.4], // neben der Garage
     heim(s) { s.g = null; s.heim = true; s.an = null; decken(s.m, false); if (s.i) { s.m.visible = s.w.visible = false; return; } [s.x, s.z] = R.PLATZ; s.yaw = PI; s.w.position.set(s.x + .95, G.height(s.x + .95, s.z + 1.1), s.z + 1.1); s.w.rotation.y = PI; legen(s, 0); },

@@ -127,6 +127,7 @@
       else if (v === 3) { q.a = [0, 1].map(i => { const e = i ? 1 : -1; return [-.75 + e * s2 * .55, 0, e * .35, -1.15]; }); }
       else if (v === 4) { const m = Math.max(0, Math.sin(t * .8)) ** 5; q.hand = [[-.30, 1.02, .16], [.17 - m * .05, 1.10 + m * .32, .32 - m * .14]]; }
       else { q.c[0] += .16; q.hand = [[-.24, 1.12, .40], [.22 + s2 * .05, 1.13 + h * .03, .40]]; if (Math.sin(T * .35) > .5) { q.hand[1] = null; q.a[1] = [-2.7 + .25 * s, 0, .30, -.3]; } } }
+    if (g.trage) { q.c[0] += .03; q.hand = [[-.31, .80, g.trage], [.31, .80, g.trage]]; } // Sanitäter an der Trage: hinten greift man nach vorne, vorne nach hinten
     if (g.schiebt) { q.c[0] += .16; q.hd = [-.02, lookY * .5, 0]; q.hand = [[-.255, 1.00, .36], [.255, 1.00, .36]]; } // hinter der Schneefräse
     if (g.zieht && (k === 1 || k === 2)) { const y = k === 2 ? .80 : .86, z = k === 2 ? .02 : .0; q.hand = [[-.315, y, z], [.315, y, z]]; q.p = [[1.42, 0, -.02], [1.42, 0, .02]]; }
     if (wave) { q.hand = null; q.a[1] = [G.lerp(q.a[1][0], -2.7, wave), 0, G.lerp(q.a[1][2], .55 + Math.sin(T * 11) * .28, wave), G.lerp(q.a[1][3], -.35, wave)]; q.hd[1] *= 1 - wave; }

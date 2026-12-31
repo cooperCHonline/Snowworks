@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.4 – 31.12.2026
+
+- Neu bei der Übergabe an die Sanität: ein kurzer Film. Zwei Sanitäter tragen die verletzte Person auf der Trage zur Ambulanz oder, wenn du noch keine hast, in die Zentrale. Mit Klick, Tippen oder Esc überspringst du ihn
+- Der Schneemann steht nicht mehr hinter der Hecktür der Ambulanz
+
 ## 15.3 – 31.12.2026
 
 - Neu im Dorf statt der alten Stadel: ein Käsehüsli mit Schaufenster und eine Fondue-Gondel mit Feuerschale
