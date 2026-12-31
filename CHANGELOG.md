@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.6 – 31.12.2026
+
+- Garage: Werkzeugwand, Schubladen, das Fach unter der Werkbank, der Werkzeugwagen und das Regal mit den Ersatzteilen zeigen jetzt fertige Bilder. Sie sind schärfer und brauchen nur noch halb so viel Leistung
+- iPhone: Der hellblaue Streifen unten am Bildschirm sollte weg sein
+
 ## 13.5 – 31.12.2026
 
 - Schirmbar: Das Flaschenregal in der Mitte, Kühlschränke, Boxen und DJ-Pult zeigen jetzt fertige Bilder statt vieler kleiner Körper. Das sieht schärfer aus und braucht weniger Leistung

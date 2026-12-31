@@ -2,17 +2,10 @@
 {
   const PI = Math.PI, TAU = PI * 2, L = G.geo, ORT = [31, 36.5], R = 5.9; let grp = null, licht = [], kugel = null, birnen = null, leute = [], wirt = [], letzte = 0, kasse = 0, tag = 0, summe = 0, runde = -99;
   const HB = 0xb98a58, HD = 0x6d4a2e, RO = 0xa3211d, CR = 0xf0e6d2, DK = 0x1b1f24, ST = 0xc3c8cc, FL = [0xc62f28, 0x2f6b52, 0xe0a21c, 0x8a4a1e, 0xdfe7ea, 0x31557f];
-  // Flache Teile mit fertigen Bildern statt vieler kleiner Körper: ein Bild für Flaschen, Kühlschrank, Boxen, DJ-Pult und Discokugel; das Holz bleibt gebaut (img/bar.jpg)
+  // Flache Teile mit fertigen Bildern (flach.js) statt vieler kleiner Körper: ein Bild für Flaschen, Kühlschrank, Boxen, DJ-Pult und Discokugel; das Holz bleibt gebaut (img/bar.jpg)
   // Felder [links, oben, breit, hoch] in 1024stel. V = flach beleuchtet, H = leuchtet nachts selber (Regal, Kühlschrank, DJ-Pult)
   const BF = { regal: [0, 0, 1024, 682], kuehl: [0, 682, 258, 342], box: [258, 682, 256, 256], dj: [514, 682, 256, 256], spiegel: [770, 682, 254, 256] };
-  const flach = () => { const P = [], N = [], U = [], I = []; const uv = (f, u, v) => { const [x, y, w, h] = BF[f], m = 2; return [(x + m + u * (w - 2 * m)) / 1024, 1 - (y + m + (1 - v) * (h - 2 * m)) / 1024]; };
-    const q = { netz(f, na, nb, fn) { const o = P.length / 3; for (let j = 0; j <= nb; j++) for (let i = 0; i <= na; i++) { const [p, n, t = [i / na, j / nb]] = fn(i / na, j / nb); P.push(...p); N.push(...n); U.push(...uv(f, ...t)); } for (let j = 0; j < nb; j++) for (let i = 0; i < na; i++) { const a = o + j * (na + 1) + i, b = a + 1, c = a + na + 1; I.push(a, b, c, b, c + 1, c); } return q; },
-      // Mantel um die Mitte (x, z): Profil [Höhe, Radius], Winkel a0 bis a1, mal Wiederholungen
-      mantel(f, x, z, prof, a0, a1, mal, seg) { for (let k = 0; k < mal; k++) q.netz(f, seg, prof.length - 1, (u, v) => { const a = G.lerp(a0, a1, (k + u) / mal), i = Math.round(v * (prof.length - 1)), [y, r] = prof[i], s = Math.sin(a), c = Math.cos(a), y0 = prof[0][0], y1 = prof.at(-1)[0]; return [[x + s * r, y, z + c * r], [s, 0, c], [u, (y - y0) / (y1 - y0)]]; }); return q; },
-      // Tafel: Mitte, Drehung um y, breit, hoch
-      tafel(f, x, y, z, a, w, h) { const s = Math.sin(a), c = Math.cos(a); return q.netz(f, 1, 1, (u, v) => [[x + c * (u - .5) * w, y + (v - .5) * h, z - s * (u - .5) * w], [s, 0, c]]); },
-      fertig(mat) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; return m; }, P, N, U, I, uv }; return q; };
-  let mats = null; const barMat = () => { if (mats) return mats; const a = new THREE.MeshStandardMaterial({ color: 0x8a6a4c, roughness: .72 }), b = new THREE.MeshStandardMaterial({ color: 0x8a6a4c, roughness: .45, emissive: 0x000000 }), i = new Image(); i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = G.low ? 2 : 8; t.needsUpdate = true; for (const m of [a, b]) { m.map = t; m.color.set(0xffffff); m.needsUpdate = true; } b.emissiveMap = t; b.emissive.set(0xffffff); b.needsUpdate = true; }; i.src = (G.imgBase || 'img/') + 'bar.jpg'; return mats = [G.share(a), G.share(b)]; };
+  const flach = () => G.flach(BF, 1024, 1024); let mats = null; const barMat = () => mats ||= G.flachMat('bar.jpg', { rauh: .72 }, { rauh: .45, glut: .12 });
   G.makeSchirmbar = () => {
     const V = flach(), H = flach(), seg = G.mini ? 1 : 2;
     const g = new THREE.Group(), B = new G.MBuilder(), S = new G.MBuilder().use('schnee'), Gl = new G.MBuilder(), Bi = new G.Builder(), r = G.rng(51), hol = (c, k = .22) => new THREE.Color(c).multiplyScalar(1 - k / 2 + r() * k);
