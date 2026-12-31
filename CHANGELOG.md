@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.7 – 31.12.2026
+
+- Neuer Mauszeiger am Computer: ein grosser gelber Pfeil mit dunklem Rand. Vorher war im Spiel nur ein dünnes Kreuz zu sehen
+- Über Knöpfen wird der Pfeil weiss mit einem gelben Punkt
+
 ## 15.6 – 31.12.2026
 
 - Behoben: Bei den neuen Schneetöffs (Berg 600 und Alpin Turbo) sah man vorne durch die Haube. Sie ist jetzt rundum geschlossen, auch von unten
