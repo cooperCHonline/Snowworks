@@ -2,7 +2,7 @@
 // Felder = { name: [links, oben, breit, hoch] } in Bildpunkten eines Blattes, das BW breit und BH hoch ist
 G.flach = (Felder, BW, BH) => {
   const P = [], N = [], U = [], I = [], uv = (f, u, v) => { const [x, y, w, h] = Felder[f], m = 2; return [(x + m + u * (w - 2 * m)) / BW, 1 - (y + m + (1 - v) * (h - 2 * m)) / BH]; };
-  const q = { P, N, U, I, uv, netz(f, na, nb, fn) { const o = P.length / 3; for (let j = 0; j <= nb; j++) for (let i = 0; i <= na; i++) { const [p, n, t = [i / na, j / nb]] = fn(i / na, j / nb); P.push(...p); N.push(...n); U.push(...uv(f, ...t)); } for (let j = 0; j < nb; j++) for (let i = 0; i < na; i++) { const a = o + j * (na + 1) + i, b = a + 1, c = a + na + 1; I.push(a, b, c, b, c + 1, c); } return q; },
+  const v3 = new THREE.Vector3(), q = { P, N, U, I, uv, m: null, /* m = Lage des Hauses, falls gesetzt */ netz(f, na, nb, fn) { const o = P.length / 3; for (let j = 0; j <= nb; j++) for (let i = 0; i <= na; i++) { let [p, n, t = [i / na, j / nb]] = fn(i / na, j / nb); if (q.m) { p = v3.set(...p).applyMatrix4(q.m).toArray(); n = v3.set(...n).transformDirection(q.m).toArray(); } P.push(...p); N.push(...n); U.push(...uv(f, ...t)); } for (let j = 0; j < nb; j++) for (let i = 0; i < na; i++) { const a = o + j * (na + 1) + i, b = a + 1, c = a + na + 1; I.push(a, b, c, b, c + 1, c); } return q; },
     // Mantel um die Mitte (x, z): Profil [Höhe, Radius], Winkel a0 bis a1, mal Wiederholungen
     mantel(f, x, z, prof, a0, a1, mal, seg) { for (let k = 0; k < mal; k++) q.netz(f, seg, prof.length - 1, (u, v) => { const a = G.lerp(a0, a1, (k + u) / mal), i = Math.round(v * (prof.length - 1)), [y, r] = prof[i], s = Math.sin(a), c = Math.cos(a), y0 = prof[0][0], y1 = prof.at(-1)[0]; return [[x + s * r, y, z + c * r], [s, 0, c], [u, (y - y0) / (y1 - y0)]]; }); return q; },
     // Tafel: Mitte, Drehung um y, breit, hoch. t = Ausschnitt [u0, v0, u1, v1]
@@ -12,7 +12,9 @@ G.flach = (Felder, BW, BH) => {
 // Material dazu. o: rauh, hell (Farbe), glut (leuchtet mit dem Bild), durch (Bild mit Durchsicht). Mehrere Materialien teilen sich ein Bild
 G.flachMat = (datei, ...O) => {
   const M = O.map(o => { const m = new THREE.MeshStandardMaterial({ color: 0x8a7a6a, roughness: o.rauh ?? .7 }); if (o.durch) { m.alphaTest = .5; m.visible = false; } return m; }), i = new Image();
-  i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = G.low ? 2 : 8; t.needsUpdate = true; M.forEach((m, k) => { m.map = t; m.visible = true; m.color.set(O[k].hell ?? 0xffffff); if (O[k].glut) { m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = O[k].glut; } m.needsUpdate = true; }); }; i.src = (G.imgBase || 'img/') + datei; return M.map(m => G.share(m));
+  i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = G.low ? 2 : 8; t.needsUpdate = true; M.forEach((m, k) => { m.map = t; m.visible = true; m.color.set(O[k].hell ?? 0xffffff); if (O[k].glut) { m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = O[k].glut; } m.needsUpdate = true; }); }; i.src = (G.imgBase || 'img/') + datei;
+  // glutbild: eigenes Bild fürs Leuchten in der Nacht (nur die Scheiben), geht mit der Dämmerung an
+  O.forEach((o, k) => { if (!o.glutbild) return; const e = new Image(); e.onload = () => { const t = new THREE.Texture(e); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; const m = M[k]; m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = 0; m.needsUpdate = true; setInterval(() => { m.emissiveIntensity = (G.U?.uNight?.value || 0) * (o.nacht ?? 1); }, 400); }; e.src = (G.imgBase || 'img/') + o.glutbild; }); return M.map(m => G.share(m));
 };
 // Kleinteile für mehrere Orte (img/klein.jpg): Glasvitrine am Kiosk, untere Türe am Steuerpult der Lifte
 {

@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.0 – 31.12.2026
+
+- Dorf: Die Häuser haben richtige Fenster mit Vorhängen, Lampen und Kerzen statt grauer Flächen, dazu geschnitzte Haustüren mit Kranz
+- Am Abend leuchten im Dorf nur noch die Scheiben, warm und mit sichtbarem Zimmer
+
 ## 13.9 – 31.12.2026
 
 - Cockpits: In der Ansicht «First Person» siehst du jetzt bei allen fünf Fahrzeugen Lenker oder Steuer mit deinen Händen
