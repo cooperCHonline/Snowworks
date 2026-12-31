@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.6 – 31.12.2026
+
+- Der Sturz am Lift ist weg: Niemand muss mehr mitten am Tag zur Zentrale rennen und den Not-Aus drücken. Der Knopf am Schaltschrank bleibt und stoppt den Lift, wenn du willst
+
 ## 14.5 – 31.12.2026
 
 - Skiverleih innen als richtiges Sportgeschäft: Wände voll Ski, Schuhe, Helme und Kleider, Puppen im Fenster, Theke, Leute und Licht
