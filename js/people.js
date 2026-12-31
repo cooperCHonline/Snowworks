@@ -95,6 +95,7 @@
       for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, inn = Math.max(0, tr * -s), aus_ = Math.max(0, tr * s), sw = be > .05 ? be : 0, pl = un > .55 && kn > .3 && Math.sin(t * .001 + (g.ph ?? t * 2)) * s > 0 ? (un - .55) * 2.2 : 0;
         q.f[i] = [s * (.125 + sw * .16 + at * .02) - tr * .02, .10 + inn * .13 + Math.max(0, -hu), .02 + inn * .12 - aus_ * .05 - sw * .02, -s * sw * .55, -inn * .05, 0];
         q.a[i] = ho > .3 ? [-1.55, s * -.25, s * .10, -1.25] : [-.98 + inn * .22 - aus_ * .12 - pl * .35 + Math.sin(t * 2.9 + i * 2) * .05, s * .30, s * (.44 + be * .25 + inn * .16), -.78 + be * .25 + pl * .45 + un * .12]; q.p[i] = ho > .3 ? [1.75, 0, s * .06] : [1.20 - pl * 1.35 - be * .3 + v * .12, 0, s * .24]; }
+      if (g.stil !== undefined) { const e = g.stil, e2 = (e * 7.31) % 1; q.c[0] += (e - .5) * .14; if (e2 > .6) q.h[1] -= .025; for (let i = 0; i < 2; i++) { q.a[i][2] *= .82 + e2 * .42; q.f[i][0] *= .92 + e * .22; } } /* jeder steht etwas anders auf den Ski: Oberkörper, Armhaltung, Skibreite */
       if (g.land > 0) { const w = g.land * g.land; q.h[1] -= .17 * w; q.c[0] += .22 * w; for (const a of q.a) a[2] *= 1 + .4 * w; } // Landung mit den Knien abfedern
       if (g.halt > .3) { const k = Math.min(1, g.halt); q.c[1] += (id % 2 < 1 ? .5 : -.5) * k; q.h[1] -= .05 * k; }
       if (g.inAir) { q.h[1] = .74; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; q.f[i][1] = .19; q.a[i] = [-.75, 0, s * .62, -.55]; q.p[i] = [.95, 0, s * .28]; } }
