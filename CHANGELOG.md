@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.3 – 31.12.2026
+
+- Neu kommt vor dem Feierabend ein kurzer Clip: Die Kasse lässt den Rollladen herunter, am Lift wird das rot-weisse Band zugezogen, und dann fährt die Person mit dem Töff weg.
+- Der Clip zeigt immer deine eigene Kasse, deinen Lift und deinen Töff. Hast du Reto angestellt, macht er das. Mit einem Klick überspringst du ihn.
+- Rollladen, Band und das Schild «Geschlossen» bleiben den ganzen Abend stehen.
+
 ## 17.2 – 31.12.2026
 
 - Aufträge kommen jetzt ab Tag 3 und zufällig, wie im Leben: mal ein ruhiger Tag ohne, meistens einer, manchmal zwei und selten drei kleine
