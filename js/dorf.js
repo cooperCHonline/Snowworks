@@ -66,7 +66,7 @@
 
   // ---------- Verkehr: Schleifen auf der rechten Strassenseite
   const T = []; let LA, LB, JN; const loopOf = (a, side = 1.25) => { const o = [], n = a.length - 1; for (let i = 0; i <= n; i++) { const p = G.lineAt(a, i, side); o.push([p[0], p[1]]); } const e = G.lineAt(a, n, 0), R = 4.4, h = Math.atan2(e[2], e[3]); for (let i = 1; i < 12; i++) { const t = i / 12 * PI; o.push([e[0] + Math.sin(h) * Math.sin(t) * R - Math.cos(h) * Math.cos(t) * side, e[1] + Math.cos(h) * Math.sin(t) * R + Math.sin(h) * Math.cos(t) * side]); } for (let i = n; i >= 0; i--) { const p = G.lineAt(a, i, -side); o.push([p[0], p[1]]); } return G.resample(o); };
-  const folk = [];
+  const folk = []; let laden;
   G.initDorf = scene => {
     const at = (o, x, z, ry, dy) => G.place(scene, o, x, z, ry, dy), R = G.roads; for (const k in R) { R[k].line = curve(R[k][0]); scene.add(strip(R[k].line, R[k][1], R[k][2])); }
     const near = (k, x, z, m) => { const r = R[k]; for (let i = 0; i < r.line.length; i += 2) if (Math.hypot(r.line[i][0] - x, r.line[i][1] - z) < r[1] / 2 + m) return true; return false; }, skip = self => (x, z) => (x > 25 && x < 79 && z > 57.4 && z < 78) || Object.keys(R).some(k => k !== self && k !== 'platz' && near(k, x, z, .7));
@@ -124,7 +124,8 @@
       c.v += G.clamp(tv - c.v, -9 * dt, 3 * dt); c.s += c.v * dt; if (c.s >= n - 1) { c.m.visible = false; c.wait = 8 + Math.random() * 30; continue; }
       const p = G.lineAt(c.L, c.s), q = G.lineAt(c.L, Math.max(0, c.s - 1.4)), e = G.lineAt(c.L, Math.min(n, c.s + 1.4)), y0 = roadY(q[0], q[1]), y1 = roadY(e[0], e[1]); c.m.position.set(p[0], (y0 + y1) / 2 - .02, p[1]); c.m.rotation.set(-Math.atan2(y1 - y0, 2.8), Math.atan2(e[0] - q[0], e[1] - q[1]), 0, 'YXZ');
     }
-    for (const g of folk) { g.hidden = !day; if (g.hidden) continue; if (g.st > 0) { g.st -= dt; g.amp = G.damp(g.amp, 0, 8, dt); continue; } if (Math.random() < dt * .03) g.st = 2 + Math.random() * 7; const n = g.L.length - 1.01; g.s += g.d * g.sp * dt; if (g.s > n || g.s < 0) { g.s = G.clamp(g.s, 0, n); g.d *= -1; g.st = 3 + Math.random() * 6; } const a = G.lineAt(g.L, g.s, g.o), h = Math.atan2(a[2] * g.d, a[3] * g.d); g.pos.set(a[0], G.surf(a[0], a[1]) + .03, a[1]); g.yaw += G.angDiff(g.yaw, h) * Math.min(1, dt * 5); g.amp = G.damp(g.amp, .42, 6, dt); g.phase += dt * 6.2 * g.sp / 1.1; }
+    if (!laden) folk.push(...(laden = G.sportladenLeute?.() || []));
+    for (const g of folk) { g.hidden = !day; if (g.hidden || g.fix) continue; if (g.st > 0) { g.st -= dt; g.amp = G.damp(g.amp, 0, 8, dt); continue; } if (Math.random() < dt * .03) g.st = 2 + Math.random() * 7; const n = g.L.length - 1.01; g.s += g.d * g.sp * dt; if (g.s > n || g.s < 0) { g.s = G.clamp(g.s, 0, n); g.d *= -1; g.st = 3 + Math.random() * 6; } const a = G.lineAt(g.L, g.s, g.o), h = Math.atan2(a[2] * g.d, a[3] * g.d); g.pos.set(a[0], G.surf(a[0], a[1]) + .03, a[1]); g.yaw += G.angDiff(g.yaw, h) * Math.min(1, dt * 5); g.amp = G.damp(g.amp, .42, 6, dt); g.phase += dt * 6.2 * g.sp / 1.1; }
   };
   G.dorfFolk = () => folk;
 }
