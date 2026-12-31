@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.0 – 31.12.2026
+
+- Blaue Fenster, Schritt 2: Inventar, Funpark und «Pisten benennen» sind jetzt dunkelblau und füllen den Bildschirm
+- Die Knöpfe «Nehmen und setzen» und «Abbrechen» bleiben im Inventar immer sichtbar, auch am PC. Was du noch kaufen musst, ist grau
+
 ## 17.9 – 31.12.2026
 
 - Blaue Fenster, Schritt 1: Deine Hütte, der Kiosk und der neue Preis sind jetzt dunkelblau wie die Nacht und füllen den Bildschirm
