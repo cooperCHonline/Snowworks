@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.3 – 31.12.2026
+
+- Neu gibt es drei Spielstände für die Karriere. Auf der Titelseite öffnet «Spielstände» die Übersicht: Jeder Platz zeigt Tag, Geld und Lifte.
+- Auf einem leeren Platz fängst du einen neuen Berg an, ohne den alten zu verlieren. Dein bisheriger Spielstand liegt auf Platz 1.
+- Löschen geht nur in dieser Übersicht und fragt nach.
+- Mit einem Konto werden alle drei Plätze online gespeichert.
+
 ## 18.2 – 31.12.2026
 
 - Blaue Fenster, Schritt 3: Der Hinweis «Dreh dein Handy quer» ist jetzt auch dunkelblau

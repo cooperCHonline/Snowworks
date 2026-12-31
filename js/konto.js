@@ -4,12 +4,12 @@
 // Jeder kommt nur an seinen eigenen Spielstand. Nie einen «secret»- oder «service_role»-Schlüssel eintragen.
 {
   const URL_ = 'https://ndygixrhkphwrnmyfufx.supabase.co', SCHLUESSEL = 'sb_publishable_UpWC4jpFsgeMLwV_uWo1ZQ_UXAlQpYZ';
-  const KEY = 'buegellift.v1', KEY_FREI = 'cooper.frei.v1', MARKE = 'snowworks.sync', TAB = 'spielstaende', PAUSE = 10000;
+  const KEY = 'buegellift.v1', KEY_FREI = 'cooper.frei.v1', PL = 'snowworks.plaetze' /* die andern Spielstände, siehe start.js */, MARKE = 'snowworks.sync', TAB = 'spielstaende', PAUSE = 10000;
   const lies = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const schreib = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { } };
   // Karriere und freies Spiel liegen online zusammen in einer Zeile
-  const hol = () => { const k = lies(KEY), f = lies(KEY_FREI); return k || f ? { format: 2, karriere: k, frei: f } : null; };
-  const setz = d => { const alt = d && d.format !== 2; schreib(KEY, alt ? d : d?.karriere); schreib(KEY_FREI, alt ? null : d?.frei); };
+  const hol = () => { const k = lies(KEY), f = lies(KEY_FREI), p = lies(PL); return k || f || p ? { format: 2, karriere: k, frei: f, ...(p ? { plaetze: p } : {}) } : null; };
+  const setz = d => { const alt = d && d.format !== 2; schreib(KEY, alt ? d : d?.karriere); schreib(KEY_FREI, alt ? null : d?.frei); if (!d || 'plaetze' in d) schreib(PL, d?.plaetze ?? null); /* ein Stand von einer älteren Fassung kennt die Plätze nicht: dann bleiben die von hier */ };
   let sb = null, user = null, stand = '', bereit = false, laeuft = null, uhr = 0, zuletzt = 0, gestoppt = false;
 
   // ---------- Fenster und Knopf
@@ -36,7 +36,7 @@
   });
   const name = () => { return user?.user_metadata?.name || user?.email?.split('@')[0] || 'Spieler'; };
   const zeig = () => { const m = user && marke(), k = document.createElement('small'); knopf.textContent = user ? name() : 'Anmelden'; k.textContent = user ? m && !m.offen ? 'Online gespeichert' : 'Angemeldet' : 'Spielstand online sichern'; knopf.append(k); knopf.classList.toggle('an', !!user); knopf.hidden = false; };
-  const kurz = d => { const k = d?.format === 2 ? d.karriere : d, f = d?.format === 2 && d.frei; return [k && `Karriere Tag ${k.day}, ${G.chf(k.cash)}`, f && 'freies Spiel'].filter(Boolean).join(' + ') || 'leer'; };
+  const kurz = d => { const k = d?.format === 2 ? d.karriere : d, f = d?.format === 2 && d.frei; const n = d?.format === 2 ? (d.plaetze?.P || []).filter(Boolean).length : 0; return [k && `Karriere Tag ${k.day}, ${G.chf(k.cash)}`, n && (n === 1 ? 'ein weiterer Berg' : `${n} weitere Berge`), f && 'freies Spiel'].filter(Boolean).join(' + ') || 'leer'; };
   const titelNeu = () => { if (G.ready && G.title !== false) G.ui.start(G.loadSave()); };
 
   // ---------- Abgleich
@@ -86,6 +86,8 @@
   // Nach jedem Speichern im Spiel auch online, höchstens alle 10 Sekunden
   const alt = G.save;
   G.save = () => { const o = alt(), m = lies(MARKE); if (m) { schreib(MARKE, { ...m, offen: true }); if (user && !uhr) uhr = setTimeout(speichern, Math.max(500, PAUSE - (Date.now() - zuletzt))); } return o; };
+  // Auf der Titelseite wurde ein Spielstand gewechselt oder gelöscht: auch online nachführen
+  G.kontoGeaendert = () => { const m = lies(MARKE); if (!m) return; schreib(MARKE, { ...m, offen: true }); zeig(); if (user && !uhr) uhr = setTimeout(() => speichern().then(zeig), 1500); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && user && G.title === false && G.ready) { G.save(); speichern(); } });
 
   // ---------- Anmelden, abmelden, löschen
