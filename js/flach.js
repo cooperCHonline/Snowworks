@@ -14,3 +14,10 @@ G.flachMat = (datei, ...O) => {
   const M = O.map(o => { const m = new THREE.MeshStandardMaterial({ color: 0x8a7a6a, roughness: o.rauh ?? .7 }); return m; }), i = new Image();
   i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = G.low ? 2 : 8; t.needsUpdate = true; M.forEach((m, k) => { m.map = t; m.color.set(O[k].hell ?? 0xffffff); if (O[k].glut) { m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = O[k].glut; } m.needsUpdate = true; }); }; i.src = (G.imgBase || 'img/') + datei; return M.map(m => G.share(m));
 };
+// Kleinteile für mehrere Orte (img/klein.jpg): Glasvitrine am Kiosk, untere Türe am Steuerpult der Lifte
+{
+  const F = { vitrine: [0, 0, 1024, 439], tuer: [0, 440, 440, 440] }; let M = null; const mat = () => M ||= G.flachMat('klein.jpg', { rauh: .4, glut: .16 }, { rauh: .5 });
+  // Vitrine: Unterkante y, Vorderseite +z. B = Baukasten für das Holz
+  G.vitrine = (g, B, x, y, z, w = .95, h = .41, d = .34) => { B.use('holz').rbox(0x4a2c18, w + .02, .025, d + .02, x, y + h, z, .006).rbox(0x4a2c18, w - .01, h - .01, d - .03, x, y + h / 2, z - .012, .006); const V = G.flach(F, 1024, 880); V.tafel('vitrine', x, y + h / 2, z + d / 2, 0, w, h); g.add(V.fertig(mat()[0])); };
+  G.pultTuer = (g, y, z, w, h) => { const V = G.flach(F, 1024, 880); V.tafel('tuer', 0, y, z, 0, w, h, [0, 0, 1, Math.min(1, h / w * 1.25)]); g.add(V.fertig(mat()[1])); };
+}

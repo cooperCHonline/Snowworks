@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.7 – 31.12.2026
+
+- Kiosk: Vitrine mit Gipfeli, Nusstorte, Sandwiches und Brezeln auf der Theke, neuer Teekocher
+- Zentrale und Lifte: der untere Teil am Steuerkasten ist ein richtiger Schaltschrank mit Türen, Griff und Lüftung
+- Skischule und Zauberteppich: die aufblasbaren Bögen haben Nähte, Falten, Licht und Schatten
+
 ## 13.6 – 31.12.2026
 
 - Garage: Werkzeugwand, Schubladen, das Fach unter der Werkbank, der Werkzeugwagen und das Regal mit den Ersatzteilen zeigen jetzt fertige Bilder. Sie sind schärfer und brauchen nur noch halb so viel Leistung
