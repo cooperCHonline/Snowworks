@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.5 – 31.12.2026
+
+- Skiverleih innen als richtiges Sportgeschäft: Wände voll Ski, Schuhe, Helme und Kleider, Puppen im Fenster, Theke, Leute und Licht
+- Kein Schnee mehr im Laden, Glastüre mit Blick hinein
+
 ## 14.4 – 31.12.2026
 
 - Neu räumt auch der Pistenpflug die Schneehaufen von den Wegen, mit jedem Töff, dem Raupenwagen und dem Pistenfahrzeug: Eine Durchfahrt mit gesenktem Pflug genügt, der Rest vom Haufen sackt zusammen
