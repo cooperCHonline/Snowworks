@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.5 – 31.12.2026
+
+- Schirmbar: Das Flaschenregal in der Mitte, Kühlschränke, Boxen und DJ-Pult zeigen jetzt fertige Bilder statt vieler kleiner Körper. Das sieht schärfer aus und braucht weniger Leistung
+- Am Abend leuchten Flaschenregal, Kühlschrank und DJ-Pult von selbst
+- Die Discokugel hat Spiegelplättchen
+
 ## 13.4 – 31.12.2026
 
 - Handy: Runde Sachen sind jetzt wirklich rund: Bär Muggi, Schneemann, Fässer, Stehtische, Räder und Rohre
