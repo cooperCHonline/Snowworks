@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.7 – 31.12.2026
+
+- Der Intro-Film läuft am PC jetzt in 1080p und deutlich schärfer. Handy und Tablet behalten den kleinen Film, damit er schnell lädt
+- Stockt der grosse Film bei langsamem Internet, geht es an derselben Stelle mit dem kleinen weiter
+
 ## 14.6 – 31.12.2026
 
 - Der Sturz am Lift ist weg: Niemand muss mehr mitten am Tag zur Zentrale rennen und den Not-Aus drücken. Der Knopf am Schaltschrank bleibt und stoppt den Lift, wenn du willst
