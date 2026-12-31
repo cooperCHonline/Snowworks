@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.1 – 31.12.2026
+
+- Der Knopf «Abkuppeln» (X) ist weg. Beim Durchschalten mit T kommt nach dem letzten Anhänger die Stufe «Ohne», danach geht es wieder von vorne los
+- Bleibt ein Rettungsschlitten mit einer verletzten Person stehen, hängst du ihn ebenfalls mit T wieder an
+
 ## 16.0 – 31.12.2026
 
 - Behoben: Beim Hinauffahren versanken Schneetöff, Raupenwagen, Pistenfahrzeug und Schlitten im Schnee, beim Hinunterfahren schwebten sie. Jetzt folgen sie dem Boden genau, auch bei vollem Tempo
