@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.5 – 31.12.2026
+
+- Der Abend hat jetzt eigene Aufgaben. Sie sind freiwillig und bringen etwas Geld. Im Feierabend-Fenster siehst du, was heute noch möglich ist.
+- Jeden Abend: die Garage abschliessen. Alle Fahrzeuge stehen danach drin und die Tore sind zu. Hast du Reto angestellt, macht er das für dich.
+- Dazu ein bis zwei zufällige Aufgaben: Abfall entsorgen, ein Fahrzeug tanken, eine umgefahrene Tafel reparieren, Skiservice in der Werkstatt oder einen vergessenen Rucksack ins Tal bringen.
+- Pisten am Abend zu pflügen lohnt sich jetzt: Sie bleiben bis am Morgen schön, ausser es schneit.
+- Hinter der Werkstatt stehen neu eine Tanksäule und ein Abfallcontainer, mit einem freigeräumten Weg aussen herum.
+
 ## 17.4 – 31.12.2026
 
 - Die Übersicht der Aufträge ist neu aufgeteilt: Heute, Kann jederzeit kommen, Noch gesperrt und Grosse Ereignisse. Bei gesperrten Aufträgen steht, was fehlt, zum Beispiel ein Helfer oder Sterne

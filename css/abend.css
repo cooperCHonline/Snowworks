@@ -37,3 +37,5 @@
 #panel #fab article:first-of-type button{background:var(--g);color:#12263f}
 /* Am PC darf alles etwas grösser sein */
 @media (min-width:1500px) and (min-height:800px){#panel #fab .sp2{gap:56px}#panel #fab p,#fab .z,#fab .hst li,#fab .stim div{font-size:17px}#panel #fab article p,#panel #fab .zielk p{font-size:16.5px}#panel #fab h4{font-size:23px}#fab .nr strong{font-size:46px}#fab .nr span,#fab .nr small{font-size:16px}#fab article,#fab .zielk{grid-template-columns:132px minmax(0,1fr) auto;min-height:92px;gap:18px}#fab article img,#fab .zielk img{width:132px}#panel #fab article button{min-width:136px;min-height:56px}#panel #fab article button b{font-size:22px}#panel #fab article button small{font-size:14px}#panel #fab .morg b{font-size:18px}#panel #fab .morg span{font-size:15.5px}#fab .z{padding:5px 0}}
+#fab .abe li{justify-content:space-between}
+@media (orientation:portrait) and (max-width:699px){#fab .tag>h3,#fab .tag>.abe{order:1}}
