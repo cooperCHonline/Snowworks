@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.3 – 31.12.2026
+
+- Die alte Bau-Leiste unten ist weg, in allen Fenstern
+- Hilfe und Steuerung im gleichen dunklen Vollbild wie die Einstellungen
+
 ## 14.2 – 31.12.2026
 
 - Deine Stube im Chalet neu eingerichtet: Holzofen mit richtigem Feuer, gewobener Teppich, Bücherregal, geschnitzte Kuckucksuhr, altes Radio, Garderobe mit Jacken und Helm, Znüniplättli auf dem Tisch, Telefon und Kassabuch auf dem Pult, Wolldecke auf dem Bett
