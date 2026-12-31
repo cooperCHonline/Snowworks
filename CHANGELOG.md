@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.9 – 31.12.2026
+
+- Absturz behoben: Bei einem Unfall auf der Piste blieb das Spiel stehen, auch nach dem Neuladen
+- Neu: Bei einem Fehler geht das Spiel von selbst ins Titelmenü zurück und startet neu, der Spielstand bleibt
+- Wer mitten im Liftschluss aufhört, macht dort weiter und nicht nochmals um 16 Uhr
+
 ## 14.8 – 31.12.2026
 
 - Neu auf der Titelseite: «Intro anschauen» spielt den Intro-Film jederzeit nochmals ab. Danach bist du wieder auf der Titelseite
