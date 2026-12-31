@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.8 – 31.12.2026
+
+- Garage: Schraubstock, Schleifbock, Radio und Kannen auf der Werkbank sind jetzt gestochen scharf
+- Rettungsecke: Erste-Hilfe-Kasten, Regal mit Decken und Rucksack, Funkgeräte und Helme neu, dazu die Rollen der Fangnetze
+- Lifte: Der Schaltschrank sieht innen echt aus, an der Türe hängen Schaltplan und Werkzeug, die Technikkabine des Bügellifts hat eine richtige Rückwand
+
 ## 13.7 – 31.12.2026
 
 - Kiosk: Vitrine mit Gipfeli, Nusstorte, Sandwiches und Brezeln auf der Theke, neuer Teekocher

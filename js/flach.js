@@ -9,10 +9,10 @@ G.flach = (Felder, BW, BH) => {
     tafel(f, x, y, z, a, w, h, t) { const s = Math.sin(a), c = Math.cos(a); return q.netz(f, 1, 1, (u, v) => [[x + c * (u - .5) * w, y + (v - .5) * h, z - s * (u - .5) * w], [s, 0, c], t ? [G.lerp(t[0], t[2], u), G.lerp(t[1], t[3], v)] : undefined]); },
     fertig(mat) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; return m; } }; return q;
 };
-// Material dazu. o: rauh, hell (Farbe), glut (leuchtet mit dem Bild). Mehrere Materialien teilen sich ein Bild
+// Material dazu. o: rauh, hell (Farbe), glut (leuchtet mit dem Bild), durch (Bild mit Durchsicht). Mehrere Materialien teilen sich ein Bild
 G.flachMat = (datei, ...O) => {
-  const M = O.map(o => { const m = new THREE.MeshStandardMaterial({ color: 0x8a7a6a, roughness: o.rauh ?? .7 }); return m; }), i = new Image();
-  i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = G.low ? 2 : 8; t.needsUpdate = true; M.forEach((m, k) => { m.map = t; m.color.set(O[k].hell ?? 0xffffff); if (O[k].glut) { m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = O[k].glut; } m.needsUpdate = true; }); }; i.src = (G.imgBase || 'img/') + datei; return M.map(m => G.share(m));
+  const M = O.map(o => { const m = new THREE.MeshStandardMaterial({ color: 0x8a7a6a, roughness: o.rauh ?? .7 }); if (o.durch) { m.alphaTest = .5; m.visible = false; } return m; }), i = new Image();
+  i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = G.low ? 2 : 8; t.needsUpdate = true; M.forEach((m, k) => { m.map = t; m.visible = true; m.color.set(O[k].hell ?? 0xffffff); if (O[k].glut) { m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = O[k].glut; } m.needsUpdate = true; }); }; i.src = (G.imgBase || 'img/') + datei; return M.map(m => G.share(m));
 };
 // Kleinteile für mehrere Orte (img/klein.jpg): Glasvitrine am Kiosk, untere Türe am Steuerpult der Lifte
 {
