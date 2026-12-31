@@ -55,12 +55,15 @@
   const tipp = (z, b, titel, unter, ok) => `<button class="tp${ok ? ' ok' : ''}" ${z}>${b}<span><b>${titel}</b><small>${unter}</small></span><i aria-hidden="true">›</i></button>`;
   // Was man bekommt (erster Satz aus dem Baumenü) und warum es sich lohnt
   const erklaer = q => { const d = (q.s.d || '').match(/^.*?[.!?](?=\s|$)/)?.[0] || ''; return q.s.g === 'Antrieb' ? `${q.grund} So stehen weniger Leute an, und es haben mehr Gäste Platz.` : q.grund.length > 95 || d.length > 95 ? q.grund : q.zweck === 'Kasse' || q.zweck === 'Kiosk' ? `${q.grund} ${d}` : `${d} ${q.grund}`; };
+  // Alles gekauft? Der Berg läuft weiter: jeden Abend zwei andere Ideen, die nichts kosten
+  const IDEEN = [['Neue Piste ziehen', 'Fahr mit dem Pflug eine neue Linie vom Ausstieg ins Tal. Mehr Pisten bringen Abwechslung, und die alten sind weniger voll.'], ['Pisten taufen', 'Gib deinen Pisten auf der Karte eigene Namen und Farben. Die Tafeln am Berg passen sich an.'], ['Funpark umbauen', 'Stell die Schanzen neu auf und probier eine längere Linie. Das mögen vor allem die Jungen.'], ['Aufträge sammeln', 'Mit jedem Auftrag bekommst du Sterne. Die Übersicht findest du im Menü unter «Aufträge».'], ['Rekord knacken', 'Frische Pisten und kurze Schlangen: So kommen morgen noch mehr Gäste.'], ['Selber Ski fahren', 'Nimm dir morgen Zeit für ein paar Abfahrten und schau, wo es noch holpert.']];
+  const weiter = () => { const alles = !SHOP.some(q => !q.w && !q.base && !G.has(q) && !(q.site !== undefined && G.lifts[q.site].owned)); if (!alles) return '<p>Heute gibt es nichts, was sich lohnt. Spar weiter.</p>'; const L = IDEEN.filter(e => e[0] !== 'Funpark umbauen' || G.up.park), i = G.day * 2 % L.length; return [L[i], L[(i + 1) % L.length]].map(e => `<div class="tp id"><span><b>${e[0]}</b><small>${e[1]}</small></span></div>`).join(''); };
   const neu = () => {
     G.freeze = true; const s = G.stat, B = s.bilanz || G.bilanz(), W = waehle(), { jetzt, ziel, H, gr } = W, gest = G.verlauf.length > 1 ? G.verlauf.at(-2) : null, sum = s.bill + s.kiosk + s.tip + s.beiz + (s.foerd || 0), raus = s.kosten + s.lohn, net = sum - raus, bu = G.buch?.tag === G.day + 1 ? G.buch : null, dg = gest ? s.gaeste - gest.g : 0;
     const nr = (t, w, k, c = '') => `<div class="${c}"><span>${t}</span><strong>${w}</strong><small>${k}</small></div>`;
     // Woher das Geld kam: ein Balken mit höchstens drei Teilen
     const T = [['Billette', s.bill, 'a'], ['Kiosk', s.kiosk + s.beiz, 'b'], ['Übriges', s.tip + (s.foerd || 0), 'c']].filter(e => e[1] > 0);
-    const sl = B.gr.find(e => !e[1]), gut = B.gr.find(e => e[1]), e = B.bleibt > 0 && sl || gut || sl, satzS = e ? `${e[1] ? 'Gut' : 'Gestört hat'}: ${e[0] === 'warten' ? '' : G.GRUND[e[0]][0] + ' '}${G.GRUND[e[0]][e[1] ? 1 : 2]}` : '', l = s.gaeste ? (s.av - 1) / 4 : .5;
+    const sl = B.gr.find(e => !e[1]), gut = B.gr.find(e => e[1]), e = B.bleibt > 0 && sl || gut || sl, satzS = e ? `${e[1] ? 'Gut' : 'Gestört hat'}: ${['warten', 'spass', 'sicher'].includes(e[0]) ? '' : G.GRUND[e[0]][0] + ' '}${G.GRUND[e[0]][e[1] ? 1 : 2]}` : '', l = s.gaeste ? (s.av - 1) / 4 : .5;
     const hj = H.filter(h => h.geht).sort((a, b) => a.teil - b.teil)[0], K = jetzt.map(q => tipp(`data-z="${q.s.id}"`, bild(q.s), q.titel, `${erklaer(q)} <strong>${heisst(q.s)}, ${G.chf(q.p)}</strong>`));
     if (hj) K.splice(jetzt[0]?.w >= 88 || jetzt[0]?.erreicht ? 1 : 0, 0, tipp(`data-z="${hj.id}"`, bild(hj.s), `${hj.wer} anstellen`, `${hj.wer} ${hj.was}. Der Lohn ist nur ${Math.max(1, Math.round(hj.teil * 100))} % von deinem Gewinn. <strong>${G.chf(hj.s.w)} pro Tag</strong>`));
     if (gr && K.length < 3) K.push(gr.preis ? tipp('data-p', '<em>%</em>', gr.titel, `${gr.grund} Das kostet dich nichts.`) : `<div class="tp">${'<em>!</em>'}<span><b>${gr.titel}</b><small>${gr.grund}</small></span></div>`);
@@ -72,7 +75,7 @@
         ${s.gaeste ? `<div class="sti">${G.gesicht(l, 40)}<p><b>${B.wieder} von ${s.gaeste} kommen wieder</b>${satzS}</p></div>` : ''}
         ${bu ? `<div class="sti bu2"><p><b>${bu.verein} möchte morgen kommen</b>${bu.n} Leute, ${chf(bu.zahlt)}</p>${bu.ja ? '<em>Zugesagt</em>' : '<button data-ja>Ja</button><button data-nein>Nein</button>'}</div>` : ''}
         ${AL.length ? `<p class="abe"><b>Heute Abend noch möglich</b>${AL.map(q => q.n).join(', ')}</p>` : ''}</section>
-      <section class="rat"><h3>Tipps</h3>${K.length ? K.slice(0, 3).join('') : '<p>Heute gibt es nichts, was sich lohnt. Spar weiter.</p>'}</section></div></div>`);
+      <section class="rat"><h3>Tipps</h3>${K.length ? K.slice(0, 3).join('') : weiter()}</section></div></div>`);
     $('panel').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, nochmal = () => { const y = roll(); neu(); roll(y); };
       if ('x' in d) { G.audio.click(); G.save(); return ui.close(); } if ('ja' in d) { G.buch.ja = true; G.audio.done(); G.save(); return nochmal(); } if ('nein' in d) { G.buch = null; G.audio.click(); G.save(); return nochmal(); }
       if ('p' in d) { G.audio.click(); warte = true; return ui.shop('Finanzen'); }

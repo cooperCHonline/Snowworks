@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.8 – 31.12.2026
+
+- Das Spiel hat kein Ende mehr: Der Schlusstext nach dem letzten grossen Ziel ist weg, dein Berg läuft einfach weiter.
+- Ist alles gekauft, zeigt der Feierabend jeden Abend zwei andere Ideen, zum Beispiel eine neue Piste ziehen, den Funpark umbauen oder Aufträge sammeln.
+
 ## 17.7 – 31.12.2026
 
 - Feierabend: Das Sparziel ist weg, auch aus der Aufgabenliste.
