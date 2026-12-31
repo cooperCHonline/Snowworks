@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.5 – 31.12.2026
+
+- Echte Töne: Motoren von Bully, Schneefräse und Schneetöffs, Wind, Ski im Schnee, Lift, Leute, Schaufel und Rolltor klingen jetzt nach echten Aufnahmen
+- Musik: ein Stück fürs Titelbild, eines für den Tag und eines für den Abend und die Hütte. Sie spielt leise und macht Pausen
+- Schirmbar: richtige Partymusik, von weitem dumpf, nahe ganz
+- Einstellungen: «Musik» lässt sich getrennt vom Ton ein- und ausschalten
+
 ## 12.4 – 31.12.2026
 
 - Alle Räume hinter den Fenstern neu und scharf: Kiosk, Kasse, Restaurant, Sanität, Werkstatt und Skiverleih
