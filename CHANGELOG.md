@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.5 – 31.12.2026
+
+- Neu: Du kannst deine Pisten benennen und umfärben. Geh im Menü auf der Karte auf «Pisten benennen» oder in der Zentrale beim Pistenplan auf «Namen und Farben»
+- Name und Farbe stehen danach auf dem Pistenplan, der Karte, der grossen Tafel, den Wegweisern, Pfosten und Absperrungen und werden mit dem Spielstand gespeichert
+- Ohne eigene Wahl gilt wie bisher die Nummer und die Farbe nach Gefälle. «Zurücksetzen» stellt das wieder her
+
 ## 15.4 – 31.12.2026
 
 - Neu bei der Übergabe an die Sanität: ein kurzer Film. Zwei Sanitäter tragen die verletzte Person auf der Trage zur Ambulanz oder, wenn du noch keine hast, in die Zentrale. Mit Klick, Tippen oder Esc überspringst du ihn

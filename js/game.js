@@ -131,7 +131,7 @@
   const ui = G.ui = {
     open: null, top() { $('cash').textContent = G.frei ? 'Freispiel' : G.chf(G.cash); $('rep').innerHTML = stars(G.rep) + `<span>${G.rep.toFixed(1)}</span>`; },
     clock() { const h = Math.floor(G.hour), m = Math.floor((G.hour - h) * 6) * 10, s = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; if (s !== ui._c || ui._d !== G.day + G.phase) { ui._c = s; ui._d = G.day + G.phase; $('clock').textContent = s; $('dayT').innerHTML = `<b>${G.datum()}</b><span>Tag ${G.day} · ${WX[G.wx].n}</span>`; } },
-    pist() { let h = ''; for (const q of G.segs) { const l = G.lifts[q.lift], p = G.pistes[q.lift], auf = G.liftOffen(l) && !G.zu.p[q.nr]; h += `<li style="--c:${G.poleCss(q.c)}" class="${auf ? p.voll > 0 && q.haupt ? 'voll' : '' : 'zu'} ${q.haupt ? '' : 'teil'}" title="Piste ${q.nr}: ${auf ? 'offen' : 'geschlossen'}">${q.nr}</li>`; } if (h !== ui._p) { $('pist').innerHTML = ui._p = h; $('pist').hidden = !h; } },
+    pist() { let h = ''; for (const q of G.segs) { const l = G.lifts[q.lift], p = G.pistes[q.lift], auf = G.liftOffen(l) && !G.zu.p[q.nr]; h += `<li style="--c:${G.poleCss(q.c)}" class="${auf ? p.voll > 0 && q.haupt ? 'voll' : '' : 'zu'} ${q.haupt ? '' : 'teil'}" title="${G.escH(q.titel)}: ${auf ? 'offen' : 'geschlossen'}">${q.nr}</li>`; } if (h !== ui._p) { $('pist').innerHTML = ui._p = h; $('pist').hidden = !h; } },
     list() {
       const t = [], P = G.player, own = G.lifts.filter(l => l.owned && !G.zu.l[l.i]);
       if (G.phase === 'morgen') {
