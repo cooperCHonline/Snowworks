@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.2 – 31.12.2026
+
+- Kamera beim Verlassen deiner Hütte behoben: Unter dem Vordach schaust du durch die eigenen Augen, davor ist die Kamera gleich wieder hinter dir. Sie steckt nicht mehr im Haus oder im Dach fest
+- Ist ein Fenster offen oder das Spiel in der Pause, sind Motoren, Raupen, Ski und Lift still
+- Ski ziehst du jetzt vor dem Vordach an, nicht mehr darunter
+
 ## 15.1 – 31.12.2026
 
 - Verletzte Personen liegen jetzt gerade am Boden, auf einer Matte und mit einer roten Wolldecke zugedeckt, ohne Ski an den Füssen. Die gekreuzten Ski davor bleiben
