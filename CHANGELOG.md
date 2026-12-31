@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.4 – 31.12.2026
+
+- Gäste fahren viel natürlicher Ski: Das Tempo kommt vom Hang, im Steilen wird gebremst, im Flachen geht es in die Hocke oder mit den Stöcken weiter
+- Jeder Gast hat seinen Stil: Anfänger im Pflug, Geniesser, Carver mit grossen Bögen, Rennfahrer. Kein Bogen ist wie der andere
+- Familien fahren hintereinander in einer Spur und warten am Pistenrand aufeinander
+- Gäste halten Abstand, überholen mit Platz und fahren um Leute herum, die stehen oder gestürzt sind
+- Das Ganze braucht weniger Rechenzeit als vorher
+
 ## 16.3 – 31.12.2026
 
 - Skifahren mit neuer Physik: Die Kante hält nur bis zu einer Grenze, wer zu schnell zu eng dreht, rutscht weg
