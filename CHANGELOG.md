@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.8 – 31.12.2026
+
+- Neu auf der Titelseite: «Intro anschauen» spielt den Intro-Film jederzeit nochmals ab. Danach bist du wieder auf der Titelseite
+
 ## 14.7 – 31.12.2026
 
 - Der Intro-Film läuft am PC jetzt in 1080p und deutlich schärfer. Handy und Tablet behalten den kleinen Film, damit er schnell lädt
