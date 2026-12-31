@@ -5,14 +5,14 @@
 
   const f = (v, n = 2) => +(+v).toFixed(n), P = G.player;
   G.jetztRaus = () => { if (G.title || !P.pos) return undefined; const S = G.stat, dr = G.garage?.draussen?.(), v = dr && P.veh[dr], da = P.mode === 'ride' || P.mode === 'wait' ? P.lift.loadPos : P.pos;
-    return { tag: G.day, ph: G.phase, sl: f(G.schluss || 0, 1), h: f(G.hour, 3), t: f(G.t || 0, 4), want: G.want, came: G.came, sicht: G.sicht, kopf: f(G.kopf, 3), bricht: f(G.breakAt ?? 9, 3), brach: G.broke ? 1 : 0, stau: G.stauDay, schl: G.schlangeDay, nacht: G.nacht, fc: G.fc, mein: G.meinung,
+    return { tag: G.day, ph: G.phase, sl: f(G.schluss || 0, 1), h: f(G.hour, 3), t: f(G.t || 0, 4), want: G.want, came: G.came, sicht: G.sicht, kopf: f(G.kopf, 3), bricht: f(G.breakAt ?? 9, 3), brach: G.broke ? 1 : 0, unf: G.unfaelle, stau: G.stauDay, schl: G.schlangeDay, nacht: G.nacht, fc: G.fc, mein: G.meinung,
       stat: { ...S, moods: S.moods.map(q => f(q)) }, gaeste: G.phase === 'betrieb' ? G.gaesteRaus() : [],
       lifte: G.lifts.map(l => [l.running ? 1 : 0, l.broken ? 1 : 0, l.aus ? 1 : 0, l.not ? 1 : 0, l.checks.map(c => (c.on ? 1 : 0) + (c.done ? 2 : 0))]),
       haufen: G.verwehungRaus(), fraes: G.snow.fein.raus(),
       ich: [f(da.x), f(da.z), f(P.yaw), P.mode === 'ski' ? 1 : 0], fz: v ? [dr, f(v === P.veh[P.mode] ? P.pos.x : v.x), f(v === P.veh[P.mode] ? P.pos.z : v.z), f(v === P.veh[P.mode] ? P.yaw : v.yaw), P.mode === dr ? 1 : 0] : null }; };
 
   G.jetztRein = o => { if (!o || o.tag !== G.day) return; const abend = o.ph === 'abend', auf = o.ph === 'betrieb';
-    G.phase = o.ph; G.schluss = auf && o.sl > 0 ? o.sl : 0; /* mitten im Liftschluss: nicht nochmals um 16 Uhr anfangen */ G.hour = o.h; G.t = o.t; G.want = o.want; G.sicht = o.sicht ?? o.want; G.kopf = o.kopf || 1; G.came = o.came; G.breakAt = o.bricht; G.broke = !!o.brach; G.stauDay = o.stau || {}; G.schlangeDay = o.schl || {}; G.nacht = o.nacht; if (o.fc) G.fc = o.fc; G.meinung = o.mein || {}; Object.assign(G.stat, o.stat); G.liftOpen = auf && !G.schluss;
+    G.phase = o.ph; G.schluss = auf && o.sl > 0 ? o.sl : 0; /* mitten im Liftschluss: nicht nochmals um 16 Uhr anfangen */ G.hour = o.h; G.t = o.t; G.want = o.want; G.sicht = o.sicht ?? o.want; G.kopf = o.kopf || 1; G.came = o.came; G.breakAt = o.bricht; G.broke = !!o.brach; if (o.unf) G.unfaelle = o.unf; else G.unfallPlan(o.t); G.stauDay = o.stau || {}; G.schlangeDay = o.schl || {}; G.nacht = o.nacht; if (o.fc) G.fc = o.fc; G.meinung = o.mein || {}; Object.assign(G.stat, o.stat); G.liftOpen = auf && !G.schluss;
     G.lifts.forEach((l, i) => { const q = o.lifte?.[i]; if (!q) return; l.running = !!q[0] && l.owned; l.broken = !!q[1]; l.bt = 0; l.aus = !!q[2]; l.not = !!q[3]; l.checks.forEach((c, j) => { const b = q[4][j] || 0; c.on = !!(b & 1); c.done = !!(b & 2); }); });
     G.verwehungRein(o.haufen, o.fraes);
     if (auf) { G.nav.all(); G.gaesteRein(o.gaeste); G.led.neu(); }

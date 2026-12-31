@@ -16,7 +16,7 @@
   const mensch = (id, look) => ({ pos: V(), look, id, size: 1, yaw: 0, pose: 0, amp: 0, phase: id === 41 ? 0 : PI, nah: true });
   const start = () => {
     const s = R.tow, g = s?.g; if (!g) return ab0(); a_ ||= V(); b_ ||= V(); trage ||= bauen(); const W = G.up.ambulanz ? WEG.ambulanz : WEG.zentrale, P = G.player, c = G.cam, v = P.veh[P.mode]; let len = 0; for (let i = 1; i < W.p.length; i++) len += Math.hypot(W.p[i][0] - W.p[i - 1][0], W.p[i][1] - W.p[i - 1][1]);
-    F = { W, s, g, len, t: 0, dauer: len / TEMPO, fov: c.fov, m: v?.m, t0: performance.now(), blick: V(), toast: [], v: mensch(41, R.san.look), h: mensch(42, G.uniform(0xe4571b, 0xf2c21a, 0x22262e, 0x1c1f24, 1 + 16 + 32, 3)) };
+    F = { W, s, g, len, t: 0, dauer: len / TEMPO, fov: c.fov, m: v?.m, t0: performance.now(), blick: V(), toast: [], v: mensch(41, R.san.look), h: mensch(42, G.sanLook(3)) };
     F.v.trage = -.10; F.h.trage = .26; P.v = 0; for (const k in G.keys) G.keys[k] = false; ui.close(); G.paused = true; ui.open = 'film'; document.body.classList.add('film'); el.querySelector('p').textContent = W.t; el.hidden = false; dunkel.style.opacity = 1; trage.visible = true; stell(0); };
   const stell = dt => { const { W, g, len, t, dauer } = F, d = Math.min(len - .001, t * TEMPO), mitte = punkt(W.p, d); let yaw = F.yaw; { const q = punkt(W.p, Math.min(len - .001, d + .9)), n = q[0] - mitte[0] || q[1] - mitte[1] ? Math.atan2(q[0] - mitte[0], q[1] - mitte[1]) : yaw; yaw = F.yaw = yaw === undefined ? n : yaw + G.angDiff(yaw, n) * (1 - Math.exp(-4 * dt)); }
     const fx = Math.sin(yaw), fz = Math.cos(yaw), wipp = Math.abs(Math.sin(t * 6.2)) * .014, gehn = d < len - .01;
