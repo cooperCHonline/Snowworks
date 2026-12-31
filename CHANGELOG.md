@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.1 – 31.12.2026
+
+- Cockpits auf dem Handy im Querformat viel kleiner: Das Armaturenbrett deckt nur noch gut einen Viertel vom Bild ab statt fast der Hälfte
+- Im Pistenbully und im Raupenwagen sitzt du näher an der Scheibe. Der grüne Rahmen und das Dach verdecken die Sicht nicht mehr (auch am PC)
+- Das Tempo steht im Querformat nur noch auf der Anzeige im Cockpit, die zweite Tempoanzeige bei den Knöpfen ist dort weg. Die Uhr im Cockpit zeigt jetzt gleich an wie die Uhr oben
+
 ## 14.0 – 31.12.2026
 
 - Dorf: Die Häuser haben richtige Fenster mit Vorhängen, Lampen und Kerzen statt grauer Flächen, dazu geschnitzte Haustüren mit Kranz
