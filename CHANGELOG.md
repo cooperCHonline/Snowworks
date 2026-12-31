@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.2 – 31.12.2026
+
+- Blaue Fenster, Schritt 3: Der Hinweis «Dreh dein Handy quer» ist jetzt auch dunkelblau
+
 ## 18.1 – 31.12.2026
 
 - Die Titelseite ist neu geordnet: ein grosser Knopf «Weiterspielen» mit Tag und Geld, darunter kleiner «Neue Karriere» und «Freispiel». Intro und Grafik sind kleine Links.
