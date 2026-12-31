@@ -36,7 +36,7 @@
   const ga = G.garage = { PL, name, der,
     init(scene) { F = -99; for (let x = -W / 2; x <= W / 2; x += 2) F = Math.max(F, G.ground(CX + x, Z0 - .5)); F += .10; grp = bauen(); grp.position.set(CX, F, CZ); scene.add(grp); const w = (x, z, a, b) => G.addBox(x, z, a, b); w(CX, CZ + D / 2, W / 2, .16); for (const s of [-1, 1]) w(CX + s * W / 2, CZ, .16, D / 2); for (const p of PL.slice(1)) w(p.x + p[1] / 2, Z0, .18, .2); werk = G.werkstatt(W / 2, D / 2); grp.add(werk); for (const [x, z, a, b] of werk.hart) w(CX + x, CZ + z, a, b);
       { const u = G.unterstand(U.w, U.d); u.position.set(U.x, 0, U.z); scene.add(u); w(U.x, U.z + U.d / 2 - .12, U.w / 2, .1); for (const a of [-U.w / 2 + .1, U.w / 2 - .1, -U.w / 2 + 2.2, -U.w / 2 + 7.15, -U.w / 2 + 9.65]) w(U.x + a, U.z - U.d / 2 + .15, .16, .16); for (const a of [-1, 1]) w(U.x + a * (U.w / 2 - .1), U.z + U.d / 2 - .2, .16, .16); }
-      G.hallen = [G.ladenRaum, [CX - W / 2, CX + W / 2, Z0, CZ + D / 2], [U.x - U.w / 2, U.x + U.w / 2, U.z - U.d / 2 - .3, U.z + U.d / 2 + .2]]; for (const p of PL) P.veh[p[0]].drin = true; ga.ordnen(); },
+      G.hallen = [G.ladenRaum, ...G.geraeumt, [CX - W / 2, CX + W / 2, Z0, CZ + D / 2], [U.x - U.w / 2, U.x + U.w / 2, U.z - U.d / 2 - .3, U.z + U.d / 2 + .2]]; for (const p of PL) P.veh[p[0]].drin = true; ga.ordnen(); },
     // Fahrzeug auf seinen Platz stellen
     stell(k) { const v = P.veh[k], p = platz(k); v.drin = true; v.v = 0; v.x = p.x; v.z = p[2]; v.yaw = PI; G.rest(v); v.rise = 0; v.m.position.set(p.x, F + .02 + (v.hoch || 0), p[2]); v.m.rotation.set(0, PI, 0); v.m.updateMatrixWorld(); },
     ordnen() { if (!grp) return; for (const [k] of PL) if (P.veh[k].drin && P.mode !== k) ga.stell(k); G.snow.leer?.(); },

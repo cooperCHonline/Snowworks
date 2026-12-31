@@ -78,7 +78,7 @@
     const teile = m => { const g = m.geometry, ix = g.index, P = g.attributes.position; if (!ix || !P.count || !g.attributes.normal.array.length) return m; if (ix.count < 12000 || g.boundingSphere.radius < 45) { if (!g._stufen && ix.count > 1800) stufen(g, ix.array, g); return m; } const Z = new Map(); for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i), k = Math.floor(P.getX(a) / 60) + ',' + Math.floor(P.getZ(a) / 60); if (!Z.has(k)) Z.set(k, []); Z.get(k).push(a, ix.getX(i + 1), ix.getX(i + 2)); }
       const bau = I => { const q = new T.BufferGeometry(), b = new T.Box3(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); for (const i of I) b.expandByPoint(v.fromBufferAttribute(P, i)); q.boundingBox = b; q.boundingSphere = b.getBoundingSphere(new T.Sphere()); stufen(q, I, q); return q; };
       const [erst, ...rest] = [...Z.values()]; m.geometry = bau(erst); for (const I of rest) { const q = new T.Mesh(bau(I), m.material); q.castShadow = m.castShadow; q.receiveShadow = m.receiveShadow; m.add(q); } return m; };
-    B.mesh = function (mat = G.mat.solid, shadow = true) { const m = new T.Mesh(this.geo(), mat); m.castShadow = shadow; m.receiveShadow = true; return teile(m); };
+    B.mesh = function (mat = G.mat.solid, shadow = true) { const m = new T.Mesh(this.geo(), mat); m.castShadow = shadow; m.receiveShadow = true; return G.beigeAn(teile(m), this); };
     const w0 = L.ball; L.ball = (rx, ry = rx, rz = rx, a = 14, b = 10) => a >= 24 ? w0(rx, ry, rz, a, b) : Math.max(rx, ry, rz) > .25 ? w0(rx, ry, rz, Math.max(a, 22), Math.max(b, 14)) : w0(rx, ry, rz, Math.min(a, 7), Math.min(b, 5));
   };
 

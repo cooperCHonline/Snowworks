@@ -85,7 +85,7 @@
     { const M = new G.MBuilder().use('lack'), st = (k, w, sk) => { const l = R[k].line; for (let i = 7, n = 0; i < l.length - 4; i += 7, n++) { const [x, z] = G.lineAt(l, i, (n % 2 ? 1 : -1) * (w / 2 + .85)); if (z > 96 || sk(x, z)) continue; const y = roadY(x, z) - .1, a = Math.sin(i * 5.1) * .035; M.cyl(0xe8641b, .026, .030, 1.45, x, y + .72, z, a, 0, a * .7, 8).cyl(0x16181c, .027, .027, .30, x + -a * .5, y + 1.55, z + a * .8, a, 0, a * .7, 8).cyl(0xf2f4f6, .0285, .0285, .10, x - a * .4, y + 1.36, z + a * .6, a, 0, a * .7, 8); } }; st('zufahrt', 5.4, skip('zufahrt')); st('hotel', 5, skip('hotel')); scene.add(M.mesh()); }
     at(hotel(), 95, 27, -.62, 0); G.addBox(95, 27, 12.4, 7.4, -.62);
     // Läden an der Strasse
-    for (const [a, o, x, z, hw, hd, ry = PI] of [['modern', { schild: 'SKIVERLEIH' }, -4, 68, 5.6, 4.4], ['engadin', { schild: 'BÄCKEREI' }, -30, 68.5, 5.2, 5.0], ['berner', { schild: 'SKISCHULE' }, -58, 70, 6.2, 5.2], ['stadel', { seed: 5 }, -44.5, 71, 2.4, 2.5, PI + .25], ['stadel', { seed: 17, w: 3.8, d: 4.0, h: 2.6 }, -17, 72, 2.0, 2.1, PI - .35]]) { at(G.haus[a](o), x, z, ry, .02); G.addBox(x, z, hw, hd, ry); }
+    for (const [a, o, x, z, hw, hd, ry = PI] of [['modern', { schild: 'SKIVERLEIH' }, -4, 68, 5.6, 4.4], ['engadin', { schild: 'BÄCKEREI' }, -30, 68.5, 5.2, 5.0], ['berner', { schild: 'SKISCHULE' }, -58, 70, 6.2, 5.2], ['fondue', { seed: 5 }, -44.5, 70.5, 2.5, 2.1, PI + .16], ['kaese', { seed: 17 }, -17.3, 70.5, 2.7, 2.3, PI - .14]]) { at(G.haus[a](o), x, z, ry, .02); G.addBox(x, z, hw, hd, ry); } G.addBox(-43.34, 66.72, .45, .45); /* Feuerschale */
     // Zwei Häuser weiter unten an der Hauptstrasse: einfache Formen, alles in zwei Netzen, damit es nichts kostet
     { let B = new G.MBuilder(), W = new G.Builder(); const WD = 0x5f3d25, WH2 = 0xece6da, SCH = 0xf2f6fc;
       // Fenster und Haustüren als fertige Bilder (img/dorf.jpg), nachts leuchten nur die Scheiben (img/dorf_n.jpg)
@@ -136,7 +136,7 @@
       c.v += G.clamp(tv - c.v, -9 * dt, 3 * dt); c.s += c.v * dt; if (c.s >= n - 1) { c.m.visible = false; c.wait = 8 + Math.random() * 30; continue; }
       const p = G.lineAt(c.L, c.s), q = G.lineAt(c.L, Math.max(0, c.s - 1.4)), e = G.lineAt(c.L, Math.min(n, c.s + 1.4)), y0 = roadY(q[0], q[1]), y1 = roadY(e[0], e[1]); c.m.position.set(p[0], (y0 + y1) / 2 - .02, p[1]); c.m.rotation.set(-Math.atan2(y1 - y0, 2.8), Math.atan2(e[0] - q[0], e[1] - q[1]), 0, 'YXZ');
     }
-    if (!laden) folk.push(...(laden = G.sportladenLeute?.() || []));
+    if (!laden) folk.push(...(laden = [...G.sportladenLeute?.() || [], ...G.kleinLeute?.() || []]));
     for (const g of folk) { g.hidden = !day; if (g.hidden || g.fix) continue; if (g.st > 0) { g.st -= dt; g.amp = G.damp(g.amp, 0, 8, dt); continue; } if (Math.random() < dt * .03) g.st = 2 + Math.random() * 7; const n = g.L.length - 1.01; g.s += g.d * g.sp * dt; if (g.s > n || g.s < 0) { g.s = G.clamp(g.s, 0, n); g.d *= -1; g.st = 3 + Math.random() * 6; } const a = G.lineAt(g.L, g.s, g.o), h = Math.atan2(a[2] * g.d, a[3] * g.d); g.pos.set(a[0], G.surf(a[0], a[1]) + .03, a[1]); g.yaw += G.angDiff(g.yaw, h) * Math.min(1, dt * 5); g.amp = G.damp(g.amp, .42, 6, dt); g.phase += dt * 6.2 * g.sp / 1.1; }
   };
   G.dorfFolk = () => folk;
