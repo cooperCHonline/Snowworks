@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.3 – 31.12.2026
+
+- Skifahren mit neuer Physik: Die Kante hält nur bis zu einer Grenze, wer zu schnell zu eng dreht, rutscht weg
+- Neu auf Ski: Hocke (W halten), bremsen im Pflug oder mit quer gestellten Ski (S), Sprung laden (Leertaste halten und loslassen)
+- Tricks in der Luft: drehen (A, D), Salto (W, S), Grab (Q). Sauber landen gibt Punkte und einen Rekord, sonst gibt es einen Sturz
+- Auf dem Handy: neue Knöpfe Sprung und Trick
+
 ## 16.2 – 31.12.2026
 
 - Auf dem Rettungsschlitten liegt wieder die orange Plane. Auf der Piste und im kurzen Film bleibt die rote Wolldecke
