@@ -35,7 +35,7 @@
     f.append(d); document.body.append(f); d.querySelector('button').focus();
   });
   const name = () => { return user?.user_metadata?.name || user?.email?.split('@')[0] || 'Spieler'; };
-  const zeig = () => { knopf.textContent = user ? `Konto: ${name()}` : 'Anmelden / Registrieren'; knopf.classList.toggle('an', !!user); knopf.hidden = false; };
+  const zeig = () => { const m = user && marke(), k = document.createElement('small'); knopf.textContent = user ? name() : 'Anmelden'; k.textContent = user ? m && !m.offen ? 'Online gespeichert' : 'Angemeldet' : 'Spielstand online sichern'; knopf.append(k); knopf.classList.toggle('an', !!user); knopf.hidden = false; };
   const kurz = d => { const k = d?.format === 2 ? d.karriere : d, f = d?.format === 2 && d.frei; return [k && `Karriere Tag ${k.day}, ${G.chf(k.cash)}`, f && 'freies Spiel'].filter(Boolean).join(' + ') || 'leer'; };
   const titelNeu = () => { if (G.ready && G.title !== false) G.ui.start(G.loadSave()); };
 
@@ -111,7 +111,7 @@
         const { data, error } = neu ? await sb.auth.signUp({ ...zugang, options: { data: { name: el.name.value.trim() || 'Spieler' } } }) : await sb.auth.signInWithPassword(zugang);
         if (error) { meldung.textContent = FEHLER[error.code] || 'Das hat nicht geklappt. Prüf die Verbindung und versuch es nochmals.'; return; }
         if (!data.session) { meldung.textContent = 'Das Konto ist noch nicht freigeschaltet. Versuch es später nochmals.'; return; }
-        user = data.session.user; f.remove(); zeig(); await starten();
+        user = data.session.user; f.remove(); zeig(); await starten(); zeig();
       } catch (x) { console.warn('Anmelden', x); meldung.textContent = 'Keine Verbindung. Versuch es nochmals.'; } finally { los.disabled = false; }
     };
     document.body.append(f); /* am Handy nicht gleich die Tastatur öffnen, sonst sieht man das Fenster nicht */ (matchMedia('(pointer:coarse)').matches ? f.firstElementChild : el[0]).focus({ preventScroll: true });
@@ -138,7 +138,7 @@
     if (!window.supabase || !nav) return;
     sb = window.supabase.createClient(URL_, SCHLUESSEL, { auth: { detectSessionInUrl: false } });
     const { data } = await sb.auth.getSession(); user = data.session?.user || null;
-    if (user) { zeig(); await starten(); return; }
+    if (user) { zeig(); await starten(); zeig(); return; }
     // Knopf erst zeigen, wenn die Registrierung ohne Bestätigungsmail eingeschaltet ist (Supabase: «Confirm email» aus)
     const r = await fetch(URL_ + '/auth/v1/settings', { headers: { apikey: SCHLUESSEL } }), s = await r.json();
     if (s.external?.email && s.mailer_autoconfirm) zeig();

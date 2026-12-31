@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.1 – 31.12.2026
+
+- Die Titelseite ist neu geordnet: ein grosser Knopf «Weiterspielen» mit Tag und Geld, darunter kleiner «Neue Karriere» und «Freispiel». Intro und Grafik sind kleine Links.
+- «Neue Karriere» fragt jetzt nach, bevor dein Berg gelöscht wird.
+- Wer zum ersten Mal spielt, sieht nur «Spielen» und «Freispiel».
+- Der Knopf fürs Konto oben rechts ist unauffälliger und zeigt, ob dein Spielstand online gespeichert ist.
+
 ## 18.0 – 31.12.2026
 
 - Blaue Fenster, Schritt 2: Inventar, Funpark und «Pisten benennen» sind jetzt dunkelblau und füllen den Bildschirm
