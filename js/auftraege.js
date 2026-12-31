@@ -42,7 +42,7 @@
       if (laeuft()) { if (!a.abends && (G.schluss || G.phase === 'abend')) return this.vorbei(a.spaet || 'Der Auftrag ist für heute vorbei.'); a.tick?.(dt, S.d); } else if (S.morgen) A[S.morgen].tickVor?.(dt, S.v); },
     act(add) { if (laeuft()) def().act?.(add, S.d); if (S.morgen) A[S.morgen].actVor?.(add, S.v); }, fz(add) { if (laeuft()) def().fz?.(add, S.d); if (S.morgen) A[S.morgen].fzVor?.(add, S.v); },
     pins(L) { if (laeuft()) def().pins?.(L, S.d); if (S.morgen) A[S.morgen].pinsVor?.(L, S.v); }, orte(o) { if (laeuft()) def().orte?.(o, S.d); if (S.morgen) A[S.morgen].orteVor?.(o, S.v); },
-    aufgaben(t) { if (laeuft()) def().aufgaben?.(t, S.d); if (S.morgen) A[S.morgen].aufgabenVor?.(t, S.v); }, leute() { const o = []; if (laeuft() || S.st === 'fertig' && def()?.leuteNach) o.push(...(laeuft() ? def().leute : def().leuteNach)?.(S.d) || []); return o; },
+    aufgaben(t) { if (laeuft()) def().aufgaben?.(t, S.d); if (S.morgen) A[S.morgen].aufgabenVor?.(t, S.v); }, leute() { const a = def(); return a && (S.st === 'laeuft' ? a.leute?.(S.d) : S.st === 'fertig' ? a.leuteNach?.(S.d) : null) || []; },
     // Von aussen starten, zum Testen
     jetzt(k, d = {}) { if (laeuft()) def().weg?.(S.d); S.tag = G.day; S.heute = k; S.d = d; S.st = 'laeuft'; S.d.t0 = G.hour; A[k].start(S.d); ui.tasks(true); },
     pack: () => ({ ...S, neuAnsage: undefined }), load(o) { for (const k in A) A[k].weg?.({}); S = Object.assign(neu(), o); if (S.heute && !A[S.heute]) { S.heute = null; S.st = ''; } if (laeuft()) def().laden?.(S.d); }
