@@ -85,31 +85,43 @@
 
   // Nach jedem Speichern im Spiel auch online, höchstens alle 10 Sekunden
   const alt = G.save;
-  G.save = () => { const o = alt(), m = lies(MARKE); if (m) { schreib(MARKE, { ...m, offen: true }); if (user && !uhr) uhr = setTimeout(speichern, Math.max(500, PAUSE - (Date.now() - zuletzt))); } return o; };
+  G.save = () => { const o = alt(), m = lies(MARKE); if (!user && !knopf.hidden && !G.frei && G.title === false && G.day >= 2 && !lies('snowworks.kontoTipp')) { schreib('snowworks.kontoTipp', 1); G.toast('Tipp: Mit einem Konto ist dein Berg auch online gesichert. Anmelden kannst du auf der Titelseite oben rechts.'); } if (m) { schreib(MARKE, { ...m, offen: true }); if (user && !uhr) uhr = setTimeout(speichern, Math.max(500, PAUSE - (Date.now() - zuletzt))); } return o; };
   // Auf der Titelseite wurde ein Spielstand gewechselt oder gelöscht: auch online nachführen
   G.kontoGeaendert = () => { const m = lies(MARKE); if (!m) return; schreib(MARKE, { ...m, offen: true }); zeig(); if (user && !uhr) uhr = setTimeout(() => speichern().then(zeig), 1500); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && user && G.title === false && G.ready) { G.save(); speichern(); } });
 
   // ---------- Anmelden, abmelden, löschen
-  const FEHLER = { invalid_credentials: 'E-Mail oder Passwort stimmt nicht.', user_already_exists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', email_exists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', weak_password: 'Das Passwort ist zu einfach. Nimm ein längeres.', email_address_invalid: 'Diese E-Mail-Adresse geht nicht.', validation_failed: 'Prüf die E-Mail-Adresse.', over_request_rate_limit: 'Zu viele Versuche. Warte ein paar Minuten.', signup_disabled: 'Registrieren ist gerade ausgeschaltet.' };
-  const anmelden = (neu = false, mail = '') => {
-    document.getElementById('kontoF')?.remove();
+  const FEHLER = { invalid_credentials: 'E-Mail oder Passwort stimmt nicht.', user_already_exists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', email_exists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', weak_password: 'Das Passwort ist zu einfach. Nimm ein längeres.', email_address_invalid: 'Diese E-Mail-Adresse geht nicht.', validation_failed: 'Prüf die E-Mail-Adresse.', over_request_rate_limit: 'Zu viele Versuche. Warte ein paar Minuten.', signup_disabled: 'Registrieren ist gerade ausgeschaltet.', over_email_send_rate_limit: 'Im Moment werden zu viele Mails verschickt. Versuch es in einer Stunde nochmals.', email_address_not_authorized: 'An diese Adresse können wir im Moment keine Mail schicken.', same_password: 'Das neue Passwort muss anders sein als das alte.', reauthentication_needed: 'Melde dich zuerst ab und wieder an, dann klappt es.', session_not_found: 'Du bist nicht mehr angemeldet. Melde dich nochmals an.' };
+  // Adresse, auf die der Link in der Mail zurückführt. Muss bei Supabase unter Authentication, URL Configuration als «Site URL» stehen
+  const ZURUECK = location.origin + location.pathname.replace(/[^/]*$/, '');
+  const css2 = document.createElement('style'); css2.textContent = `#kontoF{background:#0b1728d9}#kontoF>div{border-radius:0}#kontoF button{border:0;border-radius:0;background:#2b4467;color:#fff}#kontoF button.main{background:#ffc933;color:#12263f}#kontoF input{border-radius:0}
+#kontoF .pw{display:flex}#kontoF .pw input{flex:1;min-width:0}#kontoF .pw button{flex:none;min-height:0;padding:0 13px;background:#0c1522;border:1px solid #ffffff66;border-left:0;color:#c8d5e3;font:500 14.5px/1 Barlow,Arial,sans-serif;text-transform:none}
+#kontoF .lnk{justify-self:start;min-height:40px;padding:6px 0;background:none;color:#c8d5e3;font:500 15.5px/1.2 Barlow,Arial,sans-serif;text-transform:none;text-decoration:underline;text-underline-offset:3px;text-align:left}#kontoF .lnk:hover,#kontoF .pw button:hover{color:#ffc933}
+#kontoF .gut{color:#62e39b;font-weight:600;line-height:1.35}#kontoF .gut:empty{display:none}#kontoF button:focus-visible{outline:3px solid #fff;outline-offset:2px}`; document.head.append(css2);
+  // Passwort zeigen oder verbergen
+  const auge = f => f.addEventListener('click', e => { const b = e.target.closest('[data-auge]'); if (!b) return; const i = b.previousElementSibling, an = i.type === 'password'; i.type = an ? 'text' : 'password'; b.textContent = an ? 'verbergen' : 'zeigen'; b.setAttribute('aria-pressed', an); i.focus({ preventScroll: true }); });
+  const pwFeld = (name, neu) => `<span class="pw"><input name="${name}" type="password" ${neu ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"'} maxlength="72" required><button type="button" data-auge aria-pressed="false">zeigen</button></span>`;
+  // art: false = anmelden, true = Konto erstellen, 'pw' = Passwort vergessen
+  const anmelden = (art = false, mail = '') => {
+    const neu = art === true, pw = art === 'pw'; document.getElementById('kontoF')?.remove();
     const f = document.createElement('div'); f.id = 'kontoF';
-    f.innerHTML = `<div class="anm${neu ? ' neu' : ''}" role="dialog" aria-modal="true" aria-labelledby="kontoH" tabindex="-1"><h2 id="kontoH">${neu ? 'Registrieren' : 'Anmelden'}</h2>
-<p>${neu ? 'Mit einem Konto spielst du auf jedem Gerät am gleichen Ort weiter.' : 'Melde dich an, um deinen Online-Spielstand zu laden.'}</p>
+    f.innerHTML = `<div class="anm${neu ? ' neu' : ''}" role="dialog" aria-modal="true" aria-labelledby="kontoH" tabindex="-1"><h2 id="kontoH">${pw ? 'Passwort vergessen' : neu ? 'Konto erstellen' : 'Anmelden'}</h2>
+<p>${pw ? 'Gib deine E-Mail-Adresse ein. Du bekommst einen Link, mit dem du ein neues Passwort wählst.' : neu ? 'Mit einem Konto spielst du auf jedem Gerät am gleichen Ort weiter.' : 'Melde dich an, um deinen Online-Spielstand zu laden.'}</p>
 <form>${neu ? '<label>Spielername<input name="name" maxlength="24" autocomplete="nickname" required><small>Nimm nicht deinen vollen Namen.</small></label>' : ''}
-<label>E-Mail<input name="mail" type="email" autocomplete="username" required></label>
-<label>Passwort<input name="pw" type="password" ${neu ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"'} maxlength="72" required>${neu ? '<small>Mindestens 8 Zeichen.</small>' : ''}</label>${neu ? '<small class="rat">Nimm ein Passwort, das du sonst nirgends brauchst, und schreib es dir auf: Zurücksetzen geht im Moment nicht.</small>' : ''}
-<p class="fehler" role="alert"></p><button class="main">${neu ? 'Konto erstellen' : 'Anmelden'}</button></form>
-<button data-w>${neu ? 'Ich habe schon ein Konto' : 'Neues Konto erstellen'}</button><button data-z>Ohne Konto spielen</button><p><a href="datenschutz.html" target="_blank">Datenschutz</a></p></div>`;
-    for (const n of ['keydown', 'keyup']) f.addEventListener(n, e => { if (n === 'keydown' && e.key === 'Escape') f.remove(); e.stopPropagation(); });
-    const form = f.querySelector('form'), el = form.elements, meldung = f.querySelector('.fehler'), los = form.querySelector('button');
+<label>E-Mail<input name="mail" type="email" autocomplete="username" required>${neu ? '<small>Nimm eine echte Adresse. Nur so kannst du dein Passwort zurücksetzen.</small>' : ''}</label>
+${pw ? '' : `<label>Passwort${pwFeld('pw', neu)}${neu ? '<small>Mindestens 8 Zeichen.</small>' : ''}</label>`}${neu || pw ? '' : '<button type="button" class="lnk" data-v>Passwort vergessen?</button>'}
+<p class="fehler" role="alert"></p><p class="gut" role="status"></p><button class="main">${pw ? 'Link schicken' : neu ? 'Konto erstellen' : 'Anmelden'}</button></form>
+<button data-w>${pw ? 'Zurück zur Anmeldung' : neu ? 'Ich habe schon ein Konto' : 'Neues Konto erstellen'}</button><button class="lnk" data-z>Ohne Konto spielen</button><p><a href="datenschutz.html" target="_blank">Datenschutz</a></p></div>`;
+    for (const n of ['keydown', 'keyup']) f.addEventListener(n, e => { if (n === 'keydown' && e.key === 'Escape') f.remove(); e.stopPropagation(); }); auge(f);
+    const form = f.querySelector('form'), el = form.elements, meldung = f.querySelector('.fehler'), gut = f.querySelector('.gut'), los = form.querySelector('button.main');
     el.mail.value = mail;
-    f.querySelector('[data-w]').onclick = () => anmelden(!neu, el.mail.value); f.querySelector('[data-z]').onclick = () => f.remove();
+    f.querySelector('[data-w]').onclick = () => anmelden(!neu && !pw, el.mail.value); f.querySelector('[data-z]').onclick = () => f.remove(); const v = f.querySelector('[data-v]'); if (v) v.onclick = () => anmelden('pw', el.mail.value);
     form.onsubmit = async e => {
-      e.preventDefault(); if (los.disabled) return; los.disabled = true; meldung.textContent = '';
-      const zugang = { email: el.mail.value.trim(), password: el.pw.value };
+      e.preventDefault(); if (los.disabled) return; los.disabled = true; meldung.textContent = gut.textContent = '';
       try {
+        if (pw) { const { error } = await sb.auth.resetPasswordForEmail(el.mail.value.trim(), { redirectTo: ZURUECK }); if (error) { meldung.textContent = FEHLER[error.code] || 'Das hat nicht geklappt. Prüf die Verbindung und versuch es nochmals.'; return; }
+          gut.textContent = 'Gibt es zu dieser Adresse ein Konto, ist die Mail jetzt unterwegs. Öffne den Link darin und wähle ein neues Passwort. Schau auch im Spam-Ordner nach.'; los.hidden = true; return; }
+        const zugang = { email: el.mail.value.trim(), password: el.pw.value };
         const { data, error } = neu ? await sb.auth.signUp({ ...zugang, options: { data: { name: el.name.value.trim() || 'Spieler' } } }) : await sb.auth.signInWithPassword(zugang);
         if (error) { meldung.textContent = FEHLER[error.code] || 'Das hat nicht geklappt. Prüf die Verbindung und versuch es nochmals.'; return; }
         if (!data.session) { meldung.textContent = 'Das Konto ist noch nicht freigeschaltet. Versuch es später nochmals.'; return; }
@@ -118,10 +130,23 @@
     };
     document.body.append(f); /* am Handy nicht gleich die Tastatur öffnen, sonst sieht man das Fenster nicht */ (matchMedia('(pointer:coarse)').matches ? f.firstElementChild : el[0]).focus({ preventScroll: true });
   };
+  // Neues Passwort wählen: nach dem Link aus der Mail oder im Konto. Gibt true zurück, wenn es gespeichert ist
+  const neuesPw = vomLink => new Promise(ok => {
+    document.getElementById('kontoF')?.remove(); const f = document.createElement('div'), ende = v => { f.remove(); ok(v); }; f.id = 'kontoF';
+    f.innerHTML = `<div class="anm" role="dialog" aria-modal="true" aria-labelledby="kontoH" tabindex="-1"><h2 id="kontoH">Neues Passwort</h2><p>${vomLink ? 'Der Link hat geklappt. Wähle jetzt ein neues Passwort.' : 'Wähle ein neues Passwort für dein Konto.'}</p>
+<form><label>Neues Passwort${pwFeld('pw', true)}<small>Mindestens 8 Zeichen. Schreib es dir auf.</small></label><p class="fehler" role="alert"></p><button class="main">Passwort speichern</button></form><button class="lnk" data-z>${vomLink ? 'Später' : 'Zurück'}</button></div>`;
+    for (const n of ['keydown', 'keyup']) f.addEventListener(n, e => { if (n === 'keydown' && e.key === 'Escape') ende(false); e.stopPropagation(); }); auge(f);
+    const form = f.querySelector('form'), meldung = f.querySelector('.fehler'), los = form.querySelector('button.main'); f.querySelector('[data-z]').onclick = () => ende(false);
+    form.onsubmit = async e => { e.preventDefault(); if (los.disabled) return; los.disabled = true; meldung.textContent = '';
+      try { const { error } = await sb.auth.updateUser({ password: form.elements.pw.value }); if (error) { meldung.textContent = FEHLER[error.code] || 'Das hat nicht geklappt. Versuch es nochmals.'; return; } f.remove(); await frage('Passwort geändert', 'Dein neues Passwort gilt ab jetzt, auf allen Geräten.', [['Gut', 0, 'main']]); ok(true); }
+      catch (x) { console.warn('Passwort', x); meldung.textContent = 'Keine Verbindung. Versuch es nochmals.'; } finally { los.disabled = false; } };
+    document.body.append(f); (matchMedia('(pointer:coarse)').matches ? f.firstElementChild : form.elements.pw).focus({ preventScroll: true });
+  });
   const starten = () => abgleich().catch(e => { console.warn('Abgleich', e); stand = 'Gerade keine Verbindung. Der Spielstand wird nur auf diesem Gerät gespeichert.'; });
   const weg = () => { user = null; bereit = false; stand = ''; clearTimeout(uhr); uhr = 0; schreib(MARKE, null); };
   const konto = async () => {
-    const w = await frage(name(), stand || 'Verbindung wird geprüft.', [['Zurück', 0, 'main'], ['Abmelden', 'ab'], ['Konto löschen', 'weg']]);
+    const w = await frage(name(), stand || 'Verbindung wird geprüft.', [['Zurück', 0, 'main'], ['Passwort ändern', 'pw'], ['Abmelden', 'ab'], ['Konto löschen', 'weg']]);
+    if (w === 'pw') await neuesPw(false);
     if (w === 'ab') {
       await speichern(); const m = marke();
       if (!m || m.offen || gestoppt) { if (await frage('Trotzdem abmelden?', 'Der neuste Spielstand ist noch nicht online. Er bleibt auf diesem Gerät.', [['Zurück', 0, 'main'], ['Abmelden', 1]]) !== 1) return; }
@@ -139,8 +164,11 @@
   (async () => {
     if (!window.supabase || !nav) return;
     sb = window.supabase.createClient(URL_, SCHLUESSEL, { auth: { detectSessionInUrl: false } });
+    // Zurück vom Link in der Mail «Passwort zurücksetzen»: Die Adresse trägt die Anmeldung oder einen Fehler. Danach gleich aus der Adresse nehmen
+    let link = ''; { const h = new URLSearchParams(location.hash.slice(1)); if (h.get('type') === 'recovery' && h.get('access_token') && h.get('refresh_token')) { const { error } = await sb.auth.setSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token') }); link = error ? 'alt' : 'gut'; } else if (h.get('error_code') || h.get('error_description')) link = 'alt'; if (link) history.replaceState(null, '', location.pathname + location.search); }
     const { data } = await sb.auth.getSession(); user = data.session?.user || null;
-    if (user) { zeig(); await starten(); zeig(); return; }
+    if (link === 'alt') frage('Link abgelaufen', 'Dieser Link gilt nicht mehr. Geh auf «Anmelden» und dann auf «Passwort vergessen?», um einen neuen zu bekommen.', [['Gut', 0, 'main']]);
+    if (user) { zeig(); if (link === 'gut') await neuesPw(true); await starten(); zeig(); return; }
     // Knopf erst zeigen, wenn die Registrierung ohne Bestätigungsmail eingeschaltet ist (Supabase: «Confirm email» aus)
     const r = await fetch(URL_ + '/auth/v1/settings', { headers: { apikey: SCHLUESSEL } }), s = await r.json();
     if (s.external?.email && s.mailer_autoconfirm) zeig();

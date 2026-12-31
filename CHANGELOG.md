@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.6 – 31.12.2026
+
+- Die Anmeldung ist aufgeräumt: ein Hauptknopf, das Passwort lässt sich beim Tippen anzeigen, und «Ohne Konto spielen» ist ein kleiner Link.
+- Neu gibt es «Passwort vergessen?»: Du bekommst eine Mail mit einem Link und wählst ein neues Passwort.
+- Im Konto kannst du dein Passwort jetzt auch selber ändern.
+- Wer ohne Konto spielt, bekommt am zweiten Spieltag einmal den Tipp, dass ein Konto den Berg online sichert.
+
 ## 18.5 – 31.12.2026
 
 - Gäste und Finanzen: Das Feld mit den Zahlen ist wieder weiss wie vorher
