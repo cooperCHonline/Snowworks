@@ -1,0 +1,35 @@
+/* Alle übrigen Fenster im Stil der Nacht (Regel von Cooper: immer blaue Fenster, nie weisse): dunkelblau, bildschirmfüllend, eckig, Gelb nur für das Wichtige.
+   #modal:is(...) davor, weil css/hud.css die alten hellen Fenster mit langen Ketten beschreibt */
+#modal:is(.ticket,.preisf,.sieg,.kiosk){background:#0b1728!important;padding:0!important;display:block}
+#modal:is(.ticket,.preisf,.sieg,.kiosk) #panel{--g:#ffc933;--bc:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--tx:#c8d5e3;--ka:#1b2d47;--hell:#fff;--tinte:#fff;--fein:#ffffff2b;--line:#ffffff2b;
+  box-sizing:border-box;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;border-radius:0;background:#0b1728;box-shadow:none;color:#fff;text-align:left;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#3b5170 transparent;
+  padding:max(clamp(14px,4.4vh,44px),env(safe-area-inset-top)) max(clamp(16px,4vw,72px),env(safe-area-inset-right)) max(clamp(14px,3vh,32px),env(safe-area-inset-bottom)) max(clamp(16px,4vw,72px),env(safe-area-inset-left))}
+#modal:is(.ticket,.preisf,.sieg) #panel h2{margin:0 0 clamp(8px,2vh,18px);font:700 clamp(30px,6.4vh,64px)/.9 var(--bc);text-transform:uppercase;letter-spacing:-.015em;color:#fff}
+#modal:is(.ticket,.preisf,.sieg) #panel h2::after{content:"";display:block;width:.78em;height:.085em;background:var(--g);margin-top:.16em}
+#modal:is(.ticket,.preisf,.sieg) #panel p{margin:0;font-size:clamp(14.5px,2.3vh,18.5px);line-height:1.4;color:var(--tx)}
+#modal:is(.ticket,.preisf,.sieg,.kiosk) #panel button:is(.main,.zw){width:auto;min-height:clamp(44px,8vh,56px);margin:0;padding:7px 24px;border:0;border-radius:0;background:#2b4467;color:#fff;font:700 clamp(18px,2.8vh,24px)/1.1 var(--bc);text-transform:uppercase;text-decoration:none;box-shadow:none;cursor:pointer}
+#modal:is(.ticket,.preisf,.sieg,.kiosk) #panel button.main{background:var(--g);color:#12263f}
+#modal:is(.ticket,.preisf,.sieg,.kiosk) #panel button:disabled{opacity:.45;cursor:default}
+#modal:is(.ticket,.preisf,.sieg,.kiosk) #panel button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){#modal:is(.ticket,.preisf,.sieg,.kiosk) #panel button:is(.main,.zw):hover:not(:disabled){background:#fff;color:#12263f}}
+/* Kurze Fenster: Bild links, Text rechts, wie «Neuer Auftrag» */
+#modal:is(.ticket,.preisf,.sieg) #panel{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:0;padding:0}
+.fbild{display:block;width:100%;height:100%;min-height:0;object-fit:cover;background:#1b2d47}
+.ftext{box-sizing:border-box;align-self:center;display:grid;gap:clamp(8px,1.8vh,16px);padding:max(14px,env(safe-area-inset-top)) max(clamp(16px,4vw,72px),env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) clamp(18px,3.4vw,54px)}
+.ftext .zeile{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}#modal:is(.ticket,.preisf,.sieg) #panel .zeile button{flex:1 1 auto}
+#modal.ticket #panel .zeile{flex-direction:column}#modal.sieg .fbild{object-position:86% 50%}
+#modal.sieg #panel .st{width:150px;height:30px;-webkit-mask-size:30px 30px;mask-size:30px 30px;background:linear-gradient(90deg,#f2a900 var(--w),#3b5170 var(--w))}
+/* Preis */
+#modal.preisf #panel .pf{background:var(--ka);border-radius:0;padding:clamp(8px,1.8vh,14px) 20px;gap:20px}#modal.preisf #panel .pf strong{font:700 clamp(38px,8vh,62px)/1 var(--bc)}#modal.preisf #panel .pf span{font:600 clamp(26px,5vh,38px)/1 var(--bc);color:var(--tx)}#modal.preisf #panel .pf small{font:600 14px/1.3 Barlow,Arial,sans-serif;color:var(--tx)}
+#modal.preisf #panel ul{list-style:none;margin:0;padding:0}#modal.preisf #panel li{display:flex;justify-content:space-between;gap:12px;padding:clamp(3px,.9vh,7px) 0;border-top:1px solid #ffffff2b;color:#fff;font-size:clamp(14.5px,2.2vh,17px);font-weight:600}#modal.preisf #panel li:first-child{border-top:0}#modal.preisf #panel :is(li,.plus) b{color:#62e39b}
+/* Kiosk: der Gast und seine Bestellung gross, darunter die Karte */
+#modal.kiosk #panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,2.4vh,22px)}
+#modal.kiosk #panel header{display:flex;align-items:center;gap:16px;margin:0;border:0;padding:0;background:none}#modal.kiosk #panel header b{opacity:1;font:600 clamp(14px,2.1vh,17px)/1.25 Barlow,Arial,sans-serif;color:var(--g)}#modal.kiosk #panel blockquote{margin:2px 0 0;font:700 clamp(23px,4.6vh,44px)/1.05 var(--bc);font-style:normal;color:#fff}
+#modal.kiosk #panel .warte{font:700 clamp(28px,5vh,46px)/1 var(--bc)!important;color:#fff}#modal.kiosk #panel .warte small{font:600 14px/1.2 Barlow,Arial,sans-serif;color:var(--tx)}
+#modal.kiosk #panel .essen{align-content:start;grid-template-columns:repeat(auto-fill,minmax(clamp(112px,15.5vw,210px),1fr));gap:clamp(8px,1.2vw,14px);margin:0;padding:3px;overflow-y:auto}
+#modal.kiosk #panel .essen button{padding:0;border:0;border-radius:0;background:var(--ka);color:#fff;box-shadow:none;text-align:left}#modal.kiosk #panel .essen button.an{background:#2b4467;box-shadow:0 0 0 3px var(--g)}#modal.kiosk #panel .essen b{padding:8px 11px 10px;font:700 clamp(17px,2.6vh,23px)/1.05 var(--bc)!important}#modal.kiosk #panel .essen .an b{color:var(--g)}
+#modal.kiosk #panel :is(.essen span,.essen kbd){background:#0b1728e0!important;color:#fff!important;border-radius:0;font-family:var(--bc);font-weight:700}#modal.kiosk #panel .essen span{color:var(--g)!important}
+#modal.kiosk #panel footer{position:static;display:flex;flex-wrap:nowrap;gap:9px;align-items:stretch;padding:0;background:none}#modal.kiosk #panel .tablar{flex:1 1 0;min-width:0;border-radius:0;background:var(--ka);color:#fff}#modal.kiosk #panel .tablar span{font-size:13px;opacity:1;color:var(--tx)}#modal.kiosk #panel #tab_{font-size:clamp(14.5px,2.2vh,18px);font-weight:600;color:#fff;overflow-wrap:anywhere}
+/* Hochkant */
+@media(max-aspect-ratio:1/1){#modal:is(.ticket,.preisf,.sieg) #panel{display:block}.fbild{height:auto;aspect-ratio:16/9;max-height:36vh}.ftext{padding:18px 16px}#modal.kiosk #panel footer{flex-wrap:wrap}#modal.kiosk #panel .tablar{flex-basis:100%;padding:8px 14px}#modal.kiosk #panel footer button{flex:1}}
+@media(max-height:520px){#modal.preisf #panel ul{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}#modal.preisf #panel li:nth-child(2){border-top:0}#modal:is(.ticket,.preisf,.sieg,.kiosk) #panel button:is(.main,.zw){min-height:42px;padding:5px 16px}#modal.kiosk #panel{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}}
