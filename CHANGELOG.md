@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.2 – 31.12.2026
+
+- Billettautomat vor der Talstation: richtiger Automat mit Bildschirm, Preisen, Pistenplan, Kartenleser und Ausgabefach
+- Lichterketten: kleine Glühbirnen mit Fassung an einem dünnen Kabel
+- Tafelschlitten: die Tafeln sind jetzt auch von vorne zu lesen
+
 ## 13.1 – 31.12.2026
 
 - Dein Haus steht einen Meter weiter bei der Garage, der Durchgang zur Kasse ist breiter
