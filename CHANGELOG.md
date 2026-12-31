@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.6 – 31.12.2026
+
+- Das Feierabend-Fenster ist aufgeräumt: links drei Zahlen, ein Balken mit den Einnahmen und ein Satz zur Stimmung.
+- Rechts stehen höchstens drei kurze Tipps und dein Sparziel, ohne Kaufknöpfe. Tipp eine Zeile an, dann siehst du die Einzelheiten im Baumenü.
+
 ## 17.5 – 31.12.2026
 
 - Der Abend hat jetzt eigene Aufgaben. Sie sind freiwillig und bringen etwas Geld. Im Feierabend-Fenster siehst du, was heute noch möglich ist.
