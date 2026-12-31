@@ -2,6 +2,18 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.1 – 31.12.2026
+
+- Das Fenster am Feierabend sieht jetzt aus wie die Nacht und das Baumenü: dunkelblau, über den ganzen Bildschirm, mit grosser Schrift und gelben Titeln.
+
+## 17.0 – 31.12.2026
+
+- Das Fenster am Feierabend ist neu: links dein Tag mit Gästen, Einnahmen, Ausgaben und dem, was gut und schlecht war.
+- Rechts hilft dir ein Berater: Er zeigt, was jetzt Sinn macht, zum Beispiel eine grössere Kasse gegen Stau oder mehr Einnahmen am Kiosk, und was es bringt.
+- Du siehst, ab wann sich Reto, Nina und Sepp lohnen, und kannst sie direkt im Fenster anstellen.
+- Neu gibt es ein Sparziel mit Balken und der Zahl der Tage, die noch fehlen. Es steht auch am nächsten Tag in der Aufgabenliste, und du kannst ein anderes wählen.
+- Nach einem Kauf kommst du zurück ins Fenster, und der Rat wird neu berechnet.
+
 ## 16.9 – 31.12.2026
 
 - Neuer grosser Auftrag «Sturmnacht»: Der Wind hat Schneehaufen auf den Pisten gelassen. Räum sie weg, bevor die Gäste kommen. Deine Helfer packen mit an.

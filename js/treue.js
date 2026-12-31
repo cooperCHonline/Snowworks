@@ -3,7 +3,7 @@
   const ui = G.ui, $ = i => document.getElementById(i), clamp = G.clamp, MIN = .55, MAX = 1.4; G.treue = 1; // 1 = normal viele Gäste
   // [gut, schlecht] in wenigen Wörtern
   const GRUND = { piste: ['Piste', 'schön gespurt', 'zu wenig gespurt'], warten: ['Warten', 'kaum angestanden', 'zu lange angestanden'], lift: ['Lift', 'lief ruhig', 'stand still'], kiosk: ['Kiosk', 'schnell bedient', 'zu langsam'], sicher: ['Sicherheit', 'gut aufgehoben', 'Hilfe kam zu spät'], preis: ['Preis', 'fair', 'zu teuer'], spass: ['Spass', 'viel erlebt', 'zu wenig los'] };
-  const teile = (n, w) => { const s = w.reduce((a, b) => a + b, 0) || 1, r = w.map(x => n * x / s), f = r.map(Math.floor); let q = n - f.reduce((a, b) => a + b, 0); r.map((x, i) => [x - f[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (q-- > 0) f[i]++; }); return f; };
+  G.GRUND = GRUND; const teile = (n, w) => { const s = w.reduce((a, b) => a + b, 0) || 1, r = w.map(x => n * x / s), f = r.map(Math.floor); let q = n - f.reduce((a, b) => a + b, 0); r.map((x, i) => [x - f[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (q-- > 0) f[i]++; }); return f; };
   // Am Abend: Gesichter zählen, neue Treue ausrechnen, Gründe in Gästen ausdrücken
   G.bilanz = () => {
     const s = G.stat, mo = s.moods, n = mo.length, gut = n ? mo.filter(m => m >= 3.9).length / n : 0, weg = n ? mo.filter(m => m < 3.3).length / n : 0, [wieder, viel, bleibt] = teile(s.gaeste, n ? [gut, 1 - gut - weg, weg] : [0, 1, 0]);
