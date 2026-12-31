@@ -28,4 +28,10 @@
     const p = v.play(); if (p?.catch) p.catch(e => { if (e?.name === 'AbortError') return; /* auf den kleinen Film gewechselt */ v.muted = true; v.play().then(() => { ton.hidden = !laut; }).catch(ende); });
   };
   if (v0) { G.vorspann = go => film(() => v0(go)); const a0 = G.vorspannAus; G.vorspannAus = () => { if (G.filmAus) { G.filmAus(); setTimeout(a0, 500); } else a0(); }; } // für Tests: beendet auch den Film
+  // Titelseite: Film jederzeit nochmals ansehen. Am PC steht der Knopf neben «Grafik»
+  setTimeout(() => { const nav = document.querySelector('#title nav'); if (!nav) return;
+    const c = document.createElement('style'); c.textContent = '#title nav .neben{display:flex;gap:clamp(14px,2.4vw,30px);align-items:stretch}#title nav .neben button{flex:none;margin-top:0!important}#title nav .neben button{font-size:clamp(16px,1.5vw,20px)!important;opacity:.94;justify-content:center;align-items:center}'; document.head.append(c);
+    const b = document.createElement('button'), r = document.createElement('div'), e = document.getElementById('einst'); b.id = 'introKn'; b.textContent = 'Intro anschauen'; r.className = 'neben'; r.append(b); if (e) r.append(e); nav.append(r);
+    b.onclick = () => { if (document.getElementById('introfilm')) return; const alt = [G.paused, G.freeze]; film(() => { [G.paused, G.freeze] = alt; b.focus({ preventScroll: true }); }); };
+  }, 0);
 }
