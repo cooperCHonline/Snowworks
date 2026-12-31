@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.8 – 31.12.2026
+
+- Boden ohne Schnee ganz neu: Auf dem Dorfplatz und den Wegen liegt echter Kies, am ersten Tag schaut herbstliches Gras aus dem Schnee
+- Der Schnee liegt in den Vertiefungen, Steine und Halme schauen oben heraus
+- Lampenlicht am Morgen: Man sieht jetzt den Boden statt gelber Flecken
+
 ## 12.7 – 31.12.2026
 
 - Alle Bilder und Texturen durchgesehen: acht Tafeln im Inventar neu und scharf
