@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.1 – 31.12.2026
+
+- Dein Haus steht einen Meter weiter bei der Garage, der Durchgang zur Kasse ist breiter
+- Hot Tub beim Chalet entfernt, auch auf den Bildern im Baumenü
+- Dieseltank und Zapfsäule neben der Garage entfernt
+
 ## 13.0 – 31.12.2026
 
 - Neue Karriere: nur noch ein Intro. Nach dem Film dreht die Kamera gut zwei Sekunden um dich herum, dann beginnt Tag 1. Der lange Flug vom Berg herunter ist weg
