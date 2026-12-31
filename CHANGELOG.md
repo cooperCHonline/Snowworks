@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.1 – 31.12.2026
+
+- Das Fenster am Feierabend sieht jetzt aus wie die Nacht und das Baumenü: dunkelblau, über den ganzen Bildschirm, mit grosser Schrift und gelben Titeln.
+
 ## 17.0 – 31.12.2026
 
 - Das Fenster am Feierabend ist neu: links dein Tag mit Gästen, Einnahmen, Ausgaben und dem, was gut und schlecht war.
