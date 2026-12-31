@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.4 – 31.12.2026
+
+- Die Übersicht der Aufträge ist neu aufgeteilt: Heute, Kann jederzeit kommen, Noch gesperrt und Grosse Ereignisse. Bei gesperrten Aufträgen steht, was fehlt, zum Beispiel ein Helfer oder Sterne
+- Du siehst, was du heute schon geschafft hast und wie viele Sterne bis zum nächsten grossen Ereignis fehlen
+- Alle Fenster der Aufträge sind jetzt dunkelblau wie die Nacht, auch «Neuer Auftrag» und die Ranglisten
+
 ## 17.3 – 31.12.2026
 
 - Neu kommt vor dem Feierabend ein kurzer Clip: Die Kasse lässt den Rollladen herunter, am Lift wird das rot-weisse Band zugezogen, und dann fährt die Person mit dem Töff weg.
