@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.3 – 31.12.2026
+
+- Neuer Intro-Film beim Start einer neuen Karriere, noch vor dem Vorspann: ein Tag im Skigebiet vom Morgengrauen bis zum Feierabend am Gipfel, mit Musik
+- «Überspringen» unten rechts, oder Esc, Enter oder Leertaste
+- Fehler aus 12.2 behoben: Das Spiel blieb hängen, sobald ein Gast eine Rückmeldung gab
+
 ## 12.2 – 31.12.2026
 
 - Gesichter: Alle neun Helfer haben ein eigenes Porträt (Reto, Mara, Luca, Anna, Nina, Marco, Sepp, Ruedi und Vreni). Du siehst sie im Baumenü und bei Meldungen
