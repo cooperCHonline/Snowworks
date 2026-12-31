@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.7 – 31.12.2026
+
+- Feierabend: Das Sparziel ist weg, auch aus der Aufgabenliste.
+- Die Tipps haben nur noch ein kleines Bild und erklären dafür, warum sie sich lohnen und was sie bringen.
+
 ## 17.6 – 31.12.2026
 
 - Das Feierabend-Fenster ist aufgeräumt: links drei Zahlen, ein Balken mit den Einnahmen und ein Satz zur Stimmung.

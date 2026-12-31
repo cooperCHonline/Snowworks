@@ -19,7 +19,7 @@
     const o = [], P = S.potenzial(), E = S.engpass(), T = Object.fromEntries(G.themen().map(t => [t[0], t[2]])), schwach = k => T[k] != null && T[k] < .45, wirk = s => { const q = P.L.find(q => q.s === s); return q ? ' ' + wirkung(q) : ''; }, add = (zweck, titel, s, grund, w) => { if (kaufbar(s)) o.push({ zweck, titel, s, grund: grund.trim(), w, p: G.price(s), g: P.L.find(q => q.s === s)?.g || 0 }); };
     // Engpässe von heute
     const TITEL = { Kasse: 'Weniger Stau an der Kasse', Lifte: 'Weniger Anstehen am Lift', Kiosk: 'Weniger Stau am Kiosk' };
-    for (const e of E.L) if (e.da && e.v >= .65 && TITEL[e.n]) add(e.n, TITEL[e.n], e.s, satz(e.t) + wirk(e.s), 60 + 40 * Math.min(1.5, e.v));
+    for (const e of E.L) if (e.da && e.v >= .65 && TITEL[e.n]) add(e.n, TITEL[e.n], e.s, (e.n === 'Kasse' ? `Heute warteten Gäste bis zu ${e.t.match(/\d+/)?.[0]} Sekunden auf ihr Billett.` : e.n === 'Kiosk' ? `Heute standen ${e.t.replace(/ in der Schlange.*/, '').replace('Bis ', 'bis zu ')} am Kiosk an.` : satz(e.t)) + wirk(e.s), 60 + 40 * Math.min(1.5, e.v));
     if (G.day > 1) { const mot = G.lifts.map((l, i) => l.owned ? von('motor' + i) : null).find(kaufbar); add('Lifte', 'Den Lift schneller machen', mot, `Damit fährt er 45 % schneller.${mot ? wirk(mot) : ''}`, schwach('warten') ? 84 : 46); }
     // Arbeit sparen
     add('Pflügen', 'Am Morgen schneller fertig', von('walze'), 'Mehr als doppelt so breit wie deine Schaufel. Zweimal fahren, und die Piste ist gemacht.', 88);
@@ -42,7 +42,7 @@
     // Sparziele: der nächste Lift zuerst, wenn er in Reichweite ist. Sonst etwas, das früher geht
     const Z = [], zd = new Set(); for (const v of V.L) { if (v.p <= G.cash || zd.has(v.s.id) || !lohnt(v) && v.s.id !== G.sparziel) continue; zd.add(v.s.id); Z.push({ ...v, tage: Math.max(1, Math.ceil((v.p - G.cash) / g)) }); }
     const berg = Z.filter(z => z.zweck === 'Berg').sort((a, b) => a.p - b.p), rest = Z.filter(z => z.zweck !== 'Berg').sort((a, b) => a.tage - b.tage || b.w - a.w), R = [...berg.filter(z => z.tage <= 12), ...rest.filter(z => z.tage <= 12).slice(0, 4), ...berg.filter(z => z.tage > 12).slice(0, 1), ...rest.filter(z => z.tage > 12).slice(0, 1)];
-    let ziel = Z.find(z => z.s.id === G.sparziel); const w = von(G.sparziel), erreicht = !ziel && w && kaufbar(w) && G.price(w) <= G.cash ? w : null; if (!ziel && !erreicht) { ziel = R[0] || null; G.sparziel = ziel?.s.id || null; }
+    G.sparziel = null; let ziel = null; const w = null, erreicht = !ziel && w && kaufbar(w) && G.price(w) <= G.cash ? w : null; if (!ziel && !erreicht) { ziel = R[0] || null; }
     if (erreicht) { const v = V.L.find(q => q.s === w) || { zweck: 'Ziel', s: w, grund: w.d, p: G.price(w) }, i = jetzt.findIndex(q => q.s === w || q.zweck === v.zweck); if (i >= 0) jetzt.splice(i, 1); jetzt.unshift({ ...v, titel: 'Sparziel erreicht!', erreicht: 1 }); jetzt.length = Math.min(2, jetzt.length); }
     return { V, g, H, jetzt, ziel, R, gr: gratis(V) };
   };
@@ -51,17 +51,20 @@
   // ---------- Dein Tag in einem Satz
   const urteil = (s, B, net) => { const V = G.verlauf, vor = V.slice(0, -1), n = s.gaeste, l = (s.av - 1) / 4; if (!n) return 'Heute war niemand da.'; if (vor.length > 1 && n > Math.max(...vor.map(v => v.g))) return 'Rekord! So viele Gäste hattest du noch nie.'; if (net < 0) return 'Heute hast du mehr ausgegeben als verdient.'; if (l > .7) return 'Ein super Tag, die Gäste sind begeistert.'; if (l > .5) return 'Ein guter Tag am Berg.'; return 'Ein schwieriger Tag, viele waren unzufrieden.'; };
   const bild = s => { const p = s.pic || s.id, u = G.katalog?.[p] || G.pics[p]; return `<img alt="" data-pic="${p}" ${u ? `src="${u}"` : ''}>`; };
-  // Wenig auf einmal (Wunsch von Cooper): links der Tag in drei Zahlen, einem Balken und einem Satz, rechts höchstens drei kurze Tipps und das Sparziel. Einzelheiten stehen im Baumenü und unter «Finanzen»
+  // Wenig auf einmal (Wunsch von Cooper): links der Tag in drei Zahlen, einem Balken und einem Satz, rechts höchstens drei Tipps mit Erklärung. Einzelheiten stehen im Baumenü und unter «Finanzen»
   const tipp = (z, b, titel, unter, ok) => `<button class="tp${ok ? ' ok' : ''}" ${z}>${b}<span><b>${titel}</b><small>${unter}</small></span><i aria-hidden="true">›</i></button>`;
+  // Was man bekommt (erster Satz aus dem Baumenü) und warum es sich lohnt
+  const erklaer = q => { const d = (q.s.d || '').match(/^.*?[.!?](?=\s|$)/)?.[0] || ''; return q.s.g === 'Antrieb' ? `${q.grund} So stehen weniger Leute an, und es haben mehr Gäste Platz.` : q.grund.length > 95 || d.length > 95 ? q.grund : q.zweck === 'Kasse' || q.zweck === 'Kiosk' ? `${q.grund} ${d}` : `${d} ${q.grund}`; };
   const neu = () => {
     G.freeze = true; const s = G.stat, B = s.bilanz || G.bilanz(), W = waehle(), { jetzt, ziel, H, gr } = W, gest = G.verlauf.length > 1 ? G.verlauf.at(-2) : null, sum = s.bill + s.kiosk + s.tip + s.beiz + (s.foerd || 0), raus = s.kosten + s.lohn, net = sum - raus, bu = G.buch?.tag === G.day + 1 ? G.buch : null, dg = gest ? s.gaeste - gest.g : 0;
     const nr = (t, w, k, c = '') => `<div class="${c}"><span>${t}</span><strong>${w}</strong><small>${k}</small></div>`;
     // Woher das Geld kam: ein Balken mit höchstens drei Teilen
     const T = [['Billette', s.bill, 'a'], ['Kiosk', s.kiosk + s.beiz, 'b'], ['Übriges', s.tip + (s.foerd || 0), 'c']].filter(e => e[1] > 0);
     const sl = B.gr.find(e => !e[1]), gut = B.gr.find(e => e[1]), e = B.bleibt > 0 && sl || gut || sl, satzS = e ? `${e[1] ? 'Gut' : 'Gestört hat'}: ${e[0] === 'warten' ? '' : G.GRUND[e[0]][0] + ' '}${G.GRUND[e[0]][e[1] ? 1 : 2]}` : '', l = s.gaeste ? (s.av - 1) / 4 : .5;
-    const hj = H.filter(h => h.geht).sort((a, b) => a.teil - b.teil)[0], K = jetzt.map(q => tipp(`data-z="${q.s.id}"`, bild(q.s), q.titel, `${heisst(q.s)}, ${G.chf(q.p)}`, q.erreicht));
-    if (hj) K.splice(jetzt[0]?.w >= 88 || jetzt[0]?.erreicht ? 1 : 0, 0, tipp(`data-z="${hj.id}"`, bild(hj.s), `${hj.wer} anstellen`, `Lohnt sich jetzt, ${G.chf(hj.s.w)} pro Tag`));
-    if (gr && K.length < 3) K.push(gr.preis ? tipp('data-p', '<em>%</em>', gr.titel, `Besser wären ${G.chf(gr.preis)}`) : `<div class="tp">${'<em>!</em>'}<span><b>${gr.titel}</b><small>${gr.grund}</small></span></div>`);
+    const hj = H.filter(h => h.geht).sort((a, b) => a.teil - b.teil)[0], K = jetzt.map(q => tipp(`data-z="${q.s.id}"`, bild(q.s), q.titel, `${erklaer(q)} <strong>${heisst(q.s)}, ${G.chf(q.p)}</strong>`));
+    if (hj) K.splice(jetzt[0]?.w >= 88 || jetzt[0]?.erreicht ? 1 : 0, 0, tipp(`data-z="${hj.id}"`, bild(hj.s), `${hj.wer} anstellen`, `${hj.wer} ${hj.was}. Der Lohn ist nur ${Math.max(1, Math.round(hj.teil * 100))} % von deinem Gewinn. <strong>${G.chf(hj.s.w)} pro Tag</strong>`));
+    if (gr && K.length < 3) K.push(gr.preis ? tipp('data-p', '<em>%</em>', gr.titel, `${gr.grund} Das kostet dich nichts.`) : `<div class="tp">${'<em>!</em>'}<span><b>${gr.titel}</b><small>${gr.grund}</small></span></div>`);
+    if (!K.length && ziel) K.push(tipp(`data-z="${ziel.s.id}"`, bild(ziel.s), 'Jetzt lohnt sich Sparen', `${ziel.grund} Dir fehlen noch ${chf(ziel.p - G.cash)}. <strong>${heisst(ziel.s)}, ${G.chf(ziel.p)}</strong>`));
     const AL = (G.abend?.liste() || []).filter(q => !q.ok);
     ui.panel('sum', `<div id="fab"><header><div><h2>Feierabend, Tag ${G.day}</h2><p>${urteil(s, B, net)}</p></div><button class="main" data-x>Weiter</button></header>
       <div class="sp2"><section class="tag"><div class="nr">${nr('Gäste', s.gaeste, gest ? dg ? `${mehr(dg)} als gestern` : 'wie gestern' : '', dg < 0 ? 'm' : dg > 0 ? 'p' : '')}${nr('Einnahmen', chf(sum), '')}${nr('Gewinn', chf(net), `Ausgaben ${G.chf(raus)}`, net < 0 ? 'mm' : '')}</div>
@@ -69,12 +72,10 @@
         ${s.gaeste ? `<div class="sti">${G.gesicht(l, 40)}<p><b>${B.wieder} von ${s.gaeste} kommen wieder</b>${satzS}</p></div>` : ''}
         ${bu ? `<div class="sti bu2"><p><b>${bu.verein} möchte morgen kommen</b>${bu.n} Leute, ${chf(bu.zahlt)}</p>${bu.ja ? '<em>Zugesagt</em>' : '<button data-ja>Ja</button><button data-nein>Nein</button>'}</div>` : ''}
         ${AL.length ? `<p class="abe"><b>Heute Abend noch möglich</b>${AL.map(q => q.n).join(', ')}</p>` : ''}</section>
-      <section class="rat"><h3>Tipps</h3>${K.length ? K.slice(0, 3).join('') : '<p>Heute gibt es nichts, was sich lohnt. Spar weiter.</p>'}
-        ${ziel ? `<h3>Dein Sparziel${W.R.length > 1 ? '<button data-anders>ändern</button>' : ''}</h3><button class="tp zi" data-z="${ziel.s.id}">${bild(ziel.s)}<span><b>${heisst(ziel.s)}</b><u style="--w:${Math.round(clamp(G.cash / ziel.p, 0, 1) * 100)}%"></u><small>${chf(G.cash)} von ${chf(ziel.p)}, ${ziel.tage > 60 ? 'ein langes Ziel' : `noch ${tage(ziel.tage)}`}</small></span></button>` : ''}</section></div></div>`);
+      <section class="rat"><h3>Tipps</h3>${K.length ? K.slice(0, 3).join('') : '<p>Heute gibt es nichts, was sich lohnt. Spar weiter.</p>'}</section></div></div>`);
     $('panel').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, nochmal = () => { const y = roll(); neu(); roll(y); };
       if ('x' in d) { G.audio.click(); G.save(); return ui.close(); } if ('ja' in d) { G.buch.ja = true; G.audio.done(); G.save(); return nochmal(); } if ('nein' in d) { G.buch = null; G.audio.click(); G.save(); return nochmal(); }
       if ('p' in d) { G.audio.click(); warte = true; return ui.shop('Finanzen'); }
-      if ('anders' in d) { const i = W.R.findIndex(z => z.s.id === G.sparziel); G.sparziel = W.R[(i + 1) % W.R.length].s.id; G.audio.click(); G.save(); return nochmal(); }
       if (d.z) { G.audio.click(); ansehen(d.z); } };
   };
   const roll = y => { const p = $('panel'); if (y !== undefined) p.scrollTop = y; return p.scrollTop; };
@@ -83,7 +84,4 @@
   // ---------- Ins Baumenü und wieder zurück: Nach dem Kauf (und dem kurzen Film) rechnet der Berater neu
   let warte = false; const zu0 = ui.close; ui.close = (...a) => { const bau = ui.open === 'shop'; zu0.apply(ui, a); if (!warte || !bau) return; const schau = () => { if (!warte) return; if (G.phase !== 'abend' || G.title) { warte = false; return; } if (G.film?.an() || ui.open) return void setTimeout(schau, 150); warte = false; neu(); }; setTimeout(schau, 60); };
   const ansehen = id => { warte = true; const f = document.createElement('button'); f.dataset.z = id; const el = $('bau'); ui.shop('Lifte'); f.hidden = true; el.append(f); f.click(); f.remove(); };
-
-  // ---------- Das Sparziel bleibt am nächsten Tag in der Aufgabenliste stehen
-  const l0 = ui.list; ui.list = (...a) => { const L = l0.apply(ui, a), s = !G.frei && G.sparziel && von(G.sparziel); if (s && kaufbar(s) && !G.schluss) { const p = G.price(s), f = p - G.cash; L.push([f > 0 ? `Sparziel ${heisst(s)}: noch ${G.chf(f)}` : `Sparziel erreicht: ${heisst(s)}`, null]); } return L; };
 }
