@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.2 – 31.12.2026
+
+- Auf dem Rettungsschlitten liegt wieder die orange Plane. Auf der Piste und im kurzen Film bleibt die rote Wolldecke
+
 ## 16.1 – 31.12.2026
 
 - Der Knopf «Abkuppeln» (X) ist weg. Beim Durchschalten mit T kommt nach dem letzten Anhänger die Stufe «Ohne», danach geht es wieder von vorne los
