@@ -28,15 +28,13 @@
     // Dach quer: First läuft in Hallenlänge
     for (const b of [B, S]) b.push(0, 0, 0, PI / 2); dach(o, H, hd + .95, hw + .55, { T: .62, seed: 14, brett: 0xa9794a, rand: 0x4e3220, stein: 0x3a4047 }); for (const b of [B, S]) b.pop();
     for (const x of [-8.2, -3.6, 3.6, 8.2]) G.hausT.fenster(o, x, 2.35, hd + .05, 0, 1.5, .95, { rahmen: 0xe9e2d2 });
-    // Seitlich: Dieseltank mit Zapfsäule, Reservereifen
-    B.use('lack').cyl(0x2f6b52, .75, .75, 2.4, hw + 1.5, 1.35, 1.4, PI / 2, 0, 0, 28); for (const q of [-.7, .7]) B.use('metall').rbox(0x3a4047, 1.3, .7, .12, hw + 1.5, .45, 1.4 + q, .01); S.use('schnee').add(L.ball(.72, .22, 1.2, 16, 8), 0xf5f8fd, hw + 1.5, 2.05, 1.4); B.use('lack').rbox(0xb23a2e, .55, 1.35, .42, hw + 1.35, .72, -1.4, .04); B.use('matt').rbox(0xe9ebec, .40, .28, .02, hw + 1.35, 1.15, -1.62, .01); B.use('gummi').tube(DK, [[hw + 1.08, 1.1, -1.4], [hw + .90, .5, -1.5], [hw + .85, .35, -1.35], [hw + .92, .85, -1.25], [hw + 1.06, 1.0, -1.3]], .022, 24, 8);
     for (let i = 0; i < I.c.length; i++) I.c[i] *= .60; // innen ruhiger, sonst blendet es am frühen Morgen
     const g = new THREE.Group(); fertig(o, g); g.add(...tore, ...PL.map(p => p.schild), Lg.mesh(G.mat.glow, false)); const s = G.holzschild('Werkstatt', 3.0, .62, { art: 'pfosten', hang: .3 }); s.position.set(0, 4.95, v - 1.15); s.rotation.y = PI; g.add(s); return g; };
 
   const drin = (x, z, r = 0) => Math.abs(x - CX) < W / 2 - .1 + r && Math.abs(z - CZ) < D / 2 + r;
   G.hallenBoden = (x, z) => grp && drin(x, z) ? F + .02 : null; // fragt zentrale.js ab
   const ga = G.garage = { PL, name, der,
-    init(scene) { F = -99; for (let x = -W / 2; x <= W / 2; x += 2) F = Math.max(F, G.ground(CX + x, Z0 - .5)); F += .10; grp = bauen(); grp.position.set(CX, F, CZ); scene.add(grp); const w = (x, z, a, b) => G.addBox(x, z, a, b); w(CX, CZ + D / 2, W / 2, .16); for (const s of [-1, 1]) w(CX + s * W / 2, CZ, .16, D / 2); for (const p of PL.slice(1)) w(p.x + p[1] / 2, Z0, .18, .2); w(CX + W / 2 + 1.5, CZ + 1.4, .8, 1.3); w(CX + W / 2 + 1.35, CZ - 1.4, .35, .3); werk = G.werkstatt(W / 2, D / 2); grp.add(werk); for (const [x, z, a, b] of werk.hart) w(CX + x, CZ + z, a, b);
+    init(scene) { F = -99; for (let x = -W / 2; x <= W / 2; x += 2) F = Math.max(F, G.ground(CX + x, Z0 - .5)); F += .10; grp = bauen(); grp.position.set(CX, F, CZ); scene.add(grp); const w = (x, z, a, b) => G.addBox(x, z, a, b); w(CX, CZ + D / 2, W / 2, .16); for (const s of [-1, 1]) w(CX + s * W / 2, CZ, .16, D / 2); for (const p of PL.slice(1)) w(p.x + p[1] / 2, Z0, .18, .2); werk = G.werkstatt(W / 2, D / 2); grp.add(werk); for (const [x, z, a, b] of werk.hart) w(CX + x, CZ + z, a, b);
       { const u = G.unterstand(U.w, U.d); u.position.set(U.x, 0, U.z); scene.add(u); w(U.x, U.z + U.d / 2 - .12, U.w / 2, .1); for (const a of [-U.w / 2 + .1, U.w / 2 - .1, -U.w / 2 + 2.2, -U.w / 2 + 7.15, -U.w / 2 + 9.65]) w(U.x + a, U.z - U.d / 2 + .15, .16, .16); for (const a of [-1, 1]) w(U.x + a * (U.w / 2 - .1), U.z + U.d / 2 - .2, .16, .16); }
       G.hallen = [[CX - W / 2, CX + W / 2, Z0, CZ + D / 2], [U.x - U.w / 2, U.x + U.w / 2, U.z - U.d / 2 - .3, U.z + U.d / 2 + .2]]; for (const p of PL) P.veh[p[0]].drin = true; ga.ordnen(); },
     // Fahrzeug auf seinen Platz stellen

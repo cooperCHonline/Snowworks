@@ -53,7 +53,7 @@
     { c: 'Betrieb', g: 'Kiosk', id: 'lodge', pers: 650, n: 'Bergrestaurant', p: 112000, r: 'zelt', d: 'Steinpfeiler, Laube, Glasturm und Kamin. Der Take-away bleibt.', s: [['Einnahmen', '+130 %', 1]] },
     { c: 'Du', g: 'Unterkunft', id: 'heim1', base: 1, n: 'Blockhütte', p: 0, d: 'Ein Zimmer, ein Ofen, ein Bett. Mehr braucht es am Anfang nicht.', s: [['Schlaf', 'gut', .4]] },
     { c: 'Du', g: 'Unterkunft', id: 'heim2', n: 'Hütte mit Anbau', p: 1700, d: 'Zusätzliches Zimmer mit eigenem Eingang. Du bist besser ausgeruht und gehst schneller.', s: [['Tempo zu Fuss', '+8 %', .6]] },
-    { c: 'Du', g: 'Unterkunft', id: 'heim3', n: 'Chalet', p: 46000, r: 'heim2', d: 'Obergeschoss mit Laube, zwei Kamine und ein warmer Badezuber.', s: [['Tempo zu Fuss', '+16 %', 1]] },
+    { c: 'Du', g: 'Unterkunft', id: 'heim3', n: 'Chalet', p: 46000, r: 'heim2', d: 'Obergeschoss mit Laube und zwei Kaminen.', s: [['Tempo zu Fuss', '+16 %', 1]] },
     { c: 'Betrieb', g: 'Kiosk', id: 'gipfel', pers: 180, pic: 'kiosk', n: 'Gipfelkiosk', p: 30000, r: 'lift3', d: 'Zweiter Kiosk ganz oben beim Ausstieg. Anna kommt gleich mit und bedient dort.', s: [['Einnahmen', '+25 % pro Portion', .6]] },
     { c: 'Betrieb', g: 'Kiosk', id: 'beiz', pers: 900, n: 'Gipfelbeiz', p: 180000, r: 'lift3', d: 'Der Endausbau: Fondue mit Aussicht.', s: [['Einnahmen', 'CHF 10 pro Gast', 1]] },
     ...PAKETE,
