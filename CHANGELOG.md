@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.5 – 31.12.2026
+
+- Neu: Aufträge! Ab Tag 4 bekommst du jeden Tag eine besondere Aufgabe. Jeder Auftrag bringt Geld und einen Stern. Alle siehst du im Menü auf der Karte unter «Aufträge»
+- Auftrag «Kind verloren»: Lena im Suchgebiet neben der Piste finden und zu ihren Eltern bringen. Auf dem Töff fährt sie hinter dir mit
+- Auftrag «Lieferung auf den Berg»: drei Kisten aufladen und hinauffahren. Wer zu wild fährt, verliert eine
+
 ## 16.4 – 31.12.2026
 
 - Gäste fahren viel natürlicher Ski: Das Tempo kommt vom Hang, im Steilen wird gebremst, im Flachen geht es in die Hocke oder mit den Stöcken weiter
