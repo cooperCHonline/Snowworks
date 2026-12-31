@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.2 – 31.12.2026
+
+- Aufträge kommen jetzt ab Tag 3 und zufällig, wie im Leben: mal ein ruhiger Tag ohne, meistens einer, manchmal zwei und selten drei kleine
+- Die Aufträge kommen zu verschiedenen Zeiten zwischen Morgen und frühem Nachmittag, nicht mehr immer gleich. Manchmal folgt der nächste kurz nach dem ersten
+- Nie zwei ruhige Tage nacheinander, und nach einem vollen Tag wird es wieder ruhiger
+
 ## 17.1 – 31.12.2026
 
 - Das Fenster am Feierabend sieht jetzt aus wie die Nacht und das Baumenü: dunkelblau, über den ganzen Bildschirm, mit grosser Schrift und gelben Titeln.
