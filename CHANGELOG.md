@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.7 – 31.12.2026
+
+- Alle Bilder und Texturen durchgesehen: acht Tafeln im Inventar neu und scharf
+- Neues App-Symbol für Home-Bildschirm und Browser-Tab
+- Kiosk: Beim Bedienen siehst du das Gesicht des Gastes
+- Handy: kleinere Texturen für Räume, Wolken, Asphalt und Holz, das Spiel lädt weniger und braucht weniger Speicher
+
 ## 12.6 – 31.12.2026
 
 - Alle Leute im Gelände haben jetzt ein echtes Gesicht: zwölf verschiedene, jung und alt, mit Bart, Sommersprossen und Lachfalten
