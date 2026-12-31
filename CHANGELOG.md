@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.3 – 31.12.2026
+
+- Rucksäcke der Gäste neu: runde Form mit Deckel, Vortasche und Trägern statt eines Klotzes
+- Handy: Kisten, Balken, Geräte und Schilder haben jetzt gebrochene Kanten statt scharfer Würfelkanten
+- Seit 13.2 dabei: richtige Ski mit Grafik, Bindung und Stöcken an allen Ständern, neue Skiständer am Platz, und der Hinweis «neu laden» liegt nicht mehr unter der iPhone-Uhr
+
 ## 13.2 – 31.12.2026
 
 - Billettautomat vor der Talstation: richtiger Automat mit Bildschirm, Preisen, Pistenplan, Kartenleser und Ausgabefach

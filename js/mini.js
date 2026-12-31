@@ -45,7 +45,13 @@
 
   const formen = T => {
     const L = G.geo, C = Math.ceil, l0 = L.loft;
-    L.rbox = (w, h, d) => new T.BoxGeometry(w, h, d);
+    // Kasten mit gebrochenen Kanten: gleich viele Ecken wie ein Würfel (24), nur mehr Dreiecke. Winzige und sehr grosse Teile bleiben einfache Kästen
+    const KI = (() => { const id = {}, I = []; let n = 0; const N = []; for (let a = 0; a < 3; a++) for (const s of [-1, 1]) for (const u of [-1, 1]) for (const v of [-1, 1]) { const p = [0, 0, 0]; p[a] = s; p[(a + 1) % 3] = u; p[(a + 2) % 3] = v; id[a + p.join()] = n++; N.push([a, p]); }
+      const tri = (a, b, c) => { const P = q => { const [x, p] = N[q]; return p.map((k, i) => k * (i === x ? 1.2 : 1)); }, A = P(a), B_ = P(b), C_ = P(c), e = [0, 1, 2].map(i => B_[i] - A[i]), f = [0, 1, 2].map(i => C_[i] - A[i]), m = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; I.push(...(m[0] * (A[0] + B_[0] + C_[0]) + m[1] * (A[1] + B_[1] + C_[1]) + m[2] * (A[2] + B_[2] + C_[2]) > 0 ? [a, b, c] : [a, c, b])); }, Z = [-1, 1];
+      for (let a = 0; a < 3; a++) for (const s of Z) { const q = (u, v) => { const p = [0, 0, 0]; p[a] = s; p[(a + 1) % 3] = u; p[(a + 2) % 3] = v; return id[a + p.join()]; }; tri(q(-1, -1), q(1, -1), q(1, 1)); tri(q(-1, -1), q(1, 1), q(-1, 1)); }
+      for (let a = 0; a < 3; a++) { const b = (a + 1) % 3, c = (a + 2) % 3; for (const s of Z) for (const t of Z) { const q = (f, w) => { const p = [0, 0, 0]; p[a] = s; p[b] = t; p[c] = w; return id[f + p.join()]; }; tri(q(a, -1), q(b, -1), q(b, 1)); tri(q(a, -1), q(b, 1), q(a, 1)); } }
+      for (const x of Z) for (const y of Z) for (const z of Z) tri(...[0, 1, 2].map(a => id[a + [x, y, z].join()])); return { N, I }; })();
+    L.rbox = (w, h, d, r = .03) => { const m = Math.min(w, h, d), g0 = Math.max(w, h, d); if (r < .012 || m < .045 || g0 > 2.4) return new T.BoxGeometry(w, h, d); const c = Math.min(r * .8, m * .32), H = [w / 2, h / 2, d / 2], P = [], N = []; for (const [a, p] of KI.N) p.forEach((k, i) => { P.push(k * (H[i] - (i === a ? 0 : c))); N.push(i === a ? k : 0); }); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setIndex(KI.I); return g; };
     L.loft = (S, { seg = 18, axis = 'y', sub = 3, hard = false } = {}) => l0(S, { seg: Math.min(seg, Math.max(6, Math.min(14, C(seg * .42)))), axis, sub: S.length > 3 ? 1 : Math.min(sub, 2), hard });
     // Bauteile sammeln mit gemeinsamen Ecken, am Schluss platzsparend ablegen: 24 statt 44 Byte pro Ecke
     const B = G.Builder.prototype, M = G.MBuilder.prototype, v = new T.Vector3(), co = new T.Color(), eu = new T.Euler(), qu = new T.Quaternion(), po = new T.Vector3(), sk = new T.Vector3(), MM = new T.Matrix4(), NM = new T.Matrix3(), I8 = f => Math.max(-127, Math.min(127, Math.round(f * 127))), U8 = f => Math.max(0, Math.min(255, Math.round(f * 255)));
