@@ -19,3 +19,18 @@
 .mf .ma{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.2vh,12px)}.mf .ma li{background:#ffffff0d;border-left:5px solid #ffffff3a;padding:clamp(9px,1.6vh,17px) clamp(14px,1.6vw,26px);font:600 clamp(16px,2.3vh,22px)/1.25 Barlow,Arial,sans-serif;color:#fff}.mf .ma small{display:block;font-weight:500;font-size:.86em;line-height:1.35;color:#b9c8da;margin-top:4px}
 .mf .ma .jetzt{border-color:var(--g)}.mf .ma .bad{border-color:#ff7d62}.mf .ma .ok{border-color:#3fb27f;color:#8fa3bb}.mf .ma .ok small{display:none}.mf .ma .info{background:none;color:#c9d6e6;padding-top:4px;padding-bottom:4px}
 #modal.arbeit #panel.arbeit .mf h3{color:var(--g)!important;font:700 clamp(17px,2.6vh,26px)/1 var(--bc)!important}
+
+/* Offene Fenster aus dem Menü: nichts vom alten Menü (Karte, Knöpfe rechts, Leiste) schaut daneben oder darunter hervor */
+body[data-menu]:not(.bergan) #hud>:not(#toasts){visibility:hidden!important}
+/* Steuerung und Hilfe: gleiches dunkles Vollbild wie Einstellungen */
+#modal.help{background:#0b1728!important;padding:0!important;display:block}
+#modal.help #panel.help{--g:#ffc933;--bc:"Barlow Condensed","Arial Narrow",Arial,sans-serif;box-sizing:border-box;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:#dfe8f3;padding:max(clamp(14px,4.4vh,44px),env(safe-area-inset-top)) max(clamp(16px,4vw,72px),env(safe-area-inset-right)) max(clamp(16px,3vh,32px),env(safe-area-inset-bottom)) max(clamp(16px,4vw,72px),env(safe-area-inset-left));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:block}
+#modal.help #panel h2{font:700 clamp(32px,9vh,92px)/.9 var(--bc);text-transform:uppercase;letter-spacing:-.015em;color:#fff;margin:0 0 clamp(12px,2.6vh,26px)}
+#modal.help #panel h2::after{content:"";display:block;width:.78em;height:.085em;background:var(--g);margin-top:.16em}
+#modal.help #panel>p{max-width:74ch;margin:0 0 clamp(14px,3vh,28px);color:#c8d5e3;font-size:clamp(15px,2vh,19px);line-height:1.5}
+#modal.help #panel h3{font:700 clamp(18px,2.8vh,28px)/1 var(--bc)!important;text-transform:uppercase;color:var(--g)!important;margin:clamp(12px,2.6vh,24px) 0 8px}
+#modal.help #panel .knH{gap:clamp(8px,1.6vh,14px);color:#dfe8f3}
+#modal.help #panel .knH b{color:#fff}#modal.help #panel .knH span,#modal.help #panel dt{color:#c8d5e3}
+#modal.help #panel dl{max-width:900px;margin-top:16px}#modal.help #panel dl div{border-color:#ffffff24}#modal.help #panel dd{color:#fff}
+#modal.help #panel button{border-radius:0;box-shadow:none;width:auto;min-height:48px;padding:0 28px;margin:clamp(14px,3vh,26px) 12px 0 0;font:700 clamp(18px,2.8vh,26px)/1 var(--bc);text-transform:uppercase}
+#modal.help #panel button.main{background:var(--g);color:#12263f}#modal.help #panel button.quiet{background:#22344f;color:#dfe8f3;border:0}
