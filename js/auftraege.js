@@ -41,6 +41,7 @@
       const a = def(); if (S.st === 'wartet' && a && G.phase === (a.phase || 'betrieb') && G.hour >= (a.von || 9.6) && !G.schluss && !ui.open && !G.injured && !G.setz.on && (zeigT += dt) > 1.2) { zeigT = 0; return zeige(); }
       if (laeuft()) { if (!a.abends && (G.schluss || G.phase === 'abend')) return this.vorbei(a.spaet || 'Der Auftrag ist für heute vorbei.'); a.tick?.(dt, S.d); } else if (S.morgen) A[S.morgen].tickVor?.(dt, S.v); },
     act(add) { if (laeuft()) def().act?.(add, S.d); if (S.morgen) A[S.morgen].actVor?.(add, S.v); }, fz(add) { if (laeuft()) def().fz?.(add, S.d); if (S.morgen) A[S.morgen].fzVor?.(add, S.v); },
+    ride(add) { if (laeuft()) def().ride?.(add, S.d); },
     pins(L) { if (laeuft()) def().pins?.(L, S.d); if (S.morgen) A[S.morgen].pinsVor?.(L, S.v); }, orte(o) { if (laeuft()) def().orte?.(o, S.d); if (S.morgen) A[S.morgen].orteVor?.(o, S.v); },
     aufgaben(t) { if (laeuft()) def().aufgaben?.(t, S.d); if (S.morgen) A[S.morgen].aufgabenVor?.(t, S.v); }, leute() { const a = def(); return a && (S.st === 'laeuft' ? a.leute?.(S.d) : S.st === 'fertig' ? a.leuteNach?.(S.d) : null) || []; },
     // Von aussen starten, zum Testen

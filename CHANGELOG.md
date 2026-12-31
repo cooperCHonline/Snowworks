@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.9 – 31.12.2026
+
+- Neuer grosser Auftrag «Sturmnacht»: Der Wind hat Schneehaufen auf den Pisten gelassen. Räum sie weg, bevor die Gäste kommen. Deine Helfer packen mit an.
+- Neuer grosser Auftrag «Fackelabfahrt»: Am Abend führst du eine Gruppe mit Fackeln ins Tal. Fahr ruhig, damit alle zusammenbleiben.
+- Neuer grosser Auftrag «Funpark-Wettbewerb»: Bau Schanzen in den Park, melde dich bei der Jury an und zeig deine besten Sprünge.
+- Mit Helfern bekommst du neue Aufträge. Reto braucht dich auf der Kontrollfahrt am Lift, Nina bei einem schweren Unfall, und Sepp möchte eine neue Abfahrt.
+
 ## 16.8 – 31.12.2026
 
 - Auftrag «Gefährliche Stelle» ab Tag 5: Fahr mit dem Pfostenschlitten hin und stell Fangnetz und Warntafel auf. Beides bleibt stehen
