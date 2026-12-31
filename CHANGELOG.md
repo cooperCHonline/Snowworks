@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.0 – 31.12.2026
+
+- Neue Strasse und neuer Parkplatz: geräumt, nass und dunkel, mit Mittellinie, Parkfeldern und echtem Schneerand
+- Schneestangen am Strassenrand und körnige Schneewälle vom Pflug
+
 ## 14.9 – 31.12.2026
 
 - Absturz behoben: Bei einem Unfall auf der Piste blieb das Spiel stehen, auch nach dem Neuladen
