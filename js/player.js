@@ -46,12 +46,14 @@
   // --- Eingabe
   G.initInput = el => {
     let drag = null; P.locked = false; P.frei = false; let mx = 0, my = 0, drin = false; // frei: umschauen ohne Taste, auch wenn der Browser die Maus nicht festhält
-    const zeiger = () => { el.style.cursor = P.frei && !P.locked && !G.paused ? 'none' : ''; };
-    const fangen = () => { P.frei = true; zeiger(); if (P.locked) return; try { const q = el.requestPointerLock(); q?.catch?.(() => { }); } catch { } }; G.mausFangen = fangen;
+    // Ist irgendein Fenster offen, gehört die Maus dem Fenster. Nur während einem Film bleibt sie gefangen
+    const fenster = () => !!G.title || !!G.ui.open && G.ui.open !== 'film' || document.hidden, los = () => { if (document.pointerLockElement && fenster()) document.exitPointerLock(); };
+    const zeiger = () => { document.documentElement.classList.toggle('mausweg', P.frei && !P.locked && !G.paused && !fenster()); };
+    const fangen = () => { P.frei = true; zeiger(); /* erst nachher einfangen: Oft geht gleich das nächste Fenster auf */ setTimeout(() => { if (P.locked || fenster()) return; try { const q = el.requestPointerLock(); q?.catch?.(() => { }); } catch { } }, 0); }; G.mausFangen = fangen; setInterval(() => { los(); zeiger(); }, 250);
     addEventListener('keydown', e => { if (e.target.matches?.('input')) { if (e.code === 'Escape' || e.code === 'Enter') { e.preventDefault(); G.ui.close(); } return; } if (e.repeat) { if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) e.preventDefault(); return; } K[e.code] = true; if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) e.preventDefault(); G.onKey(e.code); });
     addEventListener('keyup', e => { K[e.code] = false; }); addEventListener('blur', () => { for (const k in K) K[k] = false; });
     const turn = (dx, dy, s) => { if (G.paused) return; if (P.mode === 'walk' || P.mode === 'ride' || P.mode === 'wait') { P.yaw -= dx * s; P.pitch = G.clamp(P.pitch - dy * s, -1.35, 1.2); } else { P.camYaw -= dx * s; P.camPitch = G.clamp(P.camPitch - dy * s, -.55, .7); P.camT = 1.6; } };
-    document.addEventListener('pointerlockchange', () => { const war = P.locked; P.locked = document.pointerLockElement === el; drag = null; zeiger(); if (war && !P.locked && !G.paused && !G.title && G.ui.open === null) { P.escT = performance.now(); G.modus?.(true); } });
+    document.addEventListener('pointerlockchange', () => { const war = P.locked; P.locked = document.pointerLockElement === el; drag = null; zeiger(); los(); if (war && !P.locked) { const h = document.documentElement.classList; h.add('mausneu'); setTimeout(() => h.remove('mausneu'), 80); } /* Browser zwingen, den Zeiger neu zu zeichnen */ /* kam das Einfangen zu spät, sofort wieder loslassen */ if (war && !P.locked && !G.paused && !G.title && G.ui.open === null) { P.escT = performance.now(); G.modus?.(true); } });
     document.addEventListener('mousemove', e => { const ox = mx, oy = my; mx = e.clientX; my = e.clientY; const war = drin; drin = e.target === el; if (P.locked) turn(e.movementX, e.movementY, .0023); else if (P.frei && drin && war && Math.abs(mx - ox) < 220 && Math.abs(my - oy) < 220) turn(mx - ox, my - oy, .0042); });
     document.addEventListener('mouseleave', () => { drin = false; }); el.addEventListener('wheel', e => { if (G.paused || P.mode === 'walk') return; P.zoom = G.clamp((P.zoom || 1) * Math.exp(e.deltaY * .0011), .55, 1.9); e.preventDefault(); }, { passive: false });
     // Am Bildrand dreht es weiter, solange der Zeiger dort ist

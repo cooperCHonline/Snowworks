@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.9 – 31.12.2026
+
+- Behoben: Bei vielen Fenstern verschwand am Computer der Mauszeiger, zum Beispiel beim Pistenplan und bei der Preisfrage. Sobald ein Fenster offen ist, gehört die Maus jetzt immer dem Fenster
+
 ## 15.8 – 31.12.2026
 
 - Die Seite «Gäste» ist jetzt deine Strategieseite: oben der wichtigste nächste Schritt, darunter die Gäste heute und morgen

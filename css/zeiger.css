@@ -4,4 +4,6 @@
 html,body,body *{cursor:var(--zeiger)!important}
 body button:not(:disabled),body button:not(:disabled) *,body a,body a *,body label,body select,body input:not([type=text]):not([type=email]):not([type=password]),body #planS,body [role=button],body [role=button] *{cursor:var(--zeigerK)!important}
 body input[type=text],body input[type=email],body input[type=password],body textarea{cursor:text!important}
+html.mausneu,html.mausneu body,html.mausneu body *{cursor:default!important}
+html.mausweg #view{cursor:none!important}
 }
