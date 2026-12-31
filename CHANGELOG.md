@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 17.9 – 31.12.2026
+
+- Blaue Fenster, Schritt 1: Deine Hütte, der Kiosk und der neue Preis sind jetzt dunkelblau wie die Nacht und füllen den Bildschirm
+- Bei Hütte und Preis siehst du links ein grosses Bild, zum Beispiel deine eigene Kasse
+
 ## 17.8 – 31.12.2026
 
 - Das Spiel hat kein Ende mehr: Der Schlusstext nach dem letzten grossen Ziel ist weg, dein Berg läuft einfach weiter.
