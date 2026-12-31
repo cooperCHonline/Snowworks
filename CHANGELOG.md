@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.0 – 31.12.2026
+
+- Behoben: Beim Hinauffahren versanken Schneetöff, Raupenwagen, Pistenfahrzeug und Schlitten im Schnee, beim Hinunterfahren schwebten sie. Jetzt folgen sie dem Boden genau, auch bei vollem Tempo
+- Alle Anhänger sehen neu aus: Lack mit Kratzern, Riffelblech, Stahlrahmen und gerade Deichsel. Die Liftspurwalze ist ganz neu gebaut
+- Die Sanität trägt jetzt einen roten Anzug und einen roten Helm mit Schweizerkreuz
+- Neue rote Wolldecke mit Schweizerkreuz für Verletzte: auf der Piste, auf dem Schlitten und im kurzen Film
+- Störungen am Lift gibt es nur noch jeden zweiten Tag, dafür mehr Verletzte: abwechselnd einmal und zweimal am Tag
+
 ## 15.9 – 31.12.2026
 
 - Behoben: Bei vielen Fenstern verschwand am Computer der Mauszeiger, zum Beispiel beim Pistenplan und bei der Preisfrage. Sobald ein Fenster offen ist, gehört die Maus jetzt immer dem Fenster

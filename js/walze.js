@@ -1,0 +1,25 @@
+// Liftspurwalze: zwei schwere Stahlwalzen mit Bild (img/walze_mantel.webp, img/walze_seite.webp), Stahlrahmen, Ballastkasten und Gummikamm. Wenige Teile, das Aussehen kommt von den Bildern
+{
+  const PI = Math.PI, DK = 0x14171b, ST = 0x2b3138, AL = 0xb9c0c7, TQ = 0x14857e; let M = null;
+  G.bildTex = (n, wieder) => { const t = new THREE.TextureLoader().load((G.imgBase || 'img/') + n); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = G.low ? 2 : 8; if (wieder) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  const mat = () => M ||= [G.bildTex('walze_mantel.webp', true), G.bildTex('walze_seite.webp')].map((t, i) => G.share(new THREE.MeshStandardMaterial({ map: t, roughness: .52, metalness: .30, ...(i || G.mini ? {} : { bumpMap: t, bumpScale: 2.2 }) })));
+  let gM = null, gS = null; const R0 = .285, HB = 1.0;
+  // Mantel: Stollen quer zur Fahrt, zwei Kacheln breit, zwei rundum. Seiten: runde Scheibe
+  const mantel = () => gM ||= (() => { const n = 40, P = [], N = [], U = [], I = []; for (let i = 0; i <= n; i++) { const a = i / n * 2 * PI, s = Math.sin(a), c = Math.cos(a); for (const x of [-1, 1]) { P.push(x * HB, c * R0, s * R0); N.push(0, c, s); U.push(x + 1, i / n * 2); } } for (let i = 0; i < n; i++) { const k = i * 2; I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); return g; })();
+  const seiten = () => gS ||= (() => { const n = 40, P = [], N = [], U = [], I = []; for (const s of [-1, 1]) { const o = P.length / 3; P.push(s * (HB - .012), 0, 0); N.push(s, 0, 0); U.push(.5, .5); for (let i = 0; i <= n; i++) { const a = i / n * 2 * PI; P.push(s * (HB + .002), Math.cos(a) * R0, Math.sin(a) * R0); N.push(s, 0, 0); U.push(.5 + Math.sin(a) * .482, .5 + Math.cos(a) * .482); } for (let i = 1; i <= n; i++) s > 0 ? I.push(o, o + i, o + i + 1) : I.push(o, o + i + 1, o + i); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); return g; })();
+  G.makeWalze = roll => { const g = new THREE.Group(), B = new G.MBuilder(), half = 1.05, z0 = -.62, zv = z0 - .20, zh = z0 - .84, xa = half + .045; g.half = half; g.kit = 1; g.spin = [];
+    for (const z of [zv, zh]) { const D = new THREE.Group(); mat().forEach((m, i) => { const q = new THREE.Mesh(i ? seiten() : mantel(), m); q.castShadow = !i; q.receiveShadow = true; D.add(q); }); D.position.set(0, R0 + .01, z); g.add(D); g.spin.push(D); }
+    // Deichsel und Rahmen aus Vierkantrohr
+    B.use('lack'); for (const s of [-1, 1]) B.tube(ST, [[s * .02, .40, .03], [s * .16, .41, -.12], [s * .62, .50, z0 + .16]], .036, 12, 8);
+    B.use('metall').add(new THREE.TorusGeometry(.055, .018, 8, 18), AL, 0, .40, .06, PI / 2).cyl(ST, .034, .034, .15, 0, .37, .02, 0, 0, 0, 12);
+    B.use('lack').rbox(ST, xa * 2 + .10, .085, .085, 0, .50, z0 + .16, .012).rbox(ST, xa * 2 + .10, .085, .085, 0, .50, zh - .37, .012);
+    for (const s of [-1, 1]) { B.rbox(ST, .055, .085, (z0 + .16) - (zh - .37) + .08, s * xa, .50, (z0 + .16 + zh - .37) / 2, .012); for (const z of [zv, zh]) { B.rbox(ST, .03, .26, .12, s * xa, .38, z, .01); B.use('metall').cyl(DK, .062, .062, .05, s * (xa + .02), R0 + .01, z, 0, 0, PI / 2, 18).cyl(AL, .026, .026, .064, s * (xa + .022), R0 + .01, z, 0, 0, PI / 2, 12); B.use('lack'); } }
+    // Ballastkasten auf zwei Längsträgern, damit die Walzen schwer aufliegen
+    for (const s of [-1, 1]) B.rbox(ST, .06, .06, (z0 + .16) - (zh - .37), s * .46, .60, (z0 + .16 + zh - .37) / 2, .01).rbox(ST, .06, .10, .06, s * .46, .55, z0 + .16, .008).rbox(ST, .06, .10, .06, s * .46, .55, zh - .37, .008);
+    B.loft(TQ, [[.632, 0, (zv + zh) / 2, .60, .20, 7], [.645, 0, (zv + zh) / 2, .615, .215, 7], [.775, 0, (zv + zh) / 2, .615, .215, 7], [.795, 0, (zv + zh) / 2, .59, .19, 7]], { axis: 'y', seg: 32 }); B.use('gummi').rbox(DK, .10, .014, .035, -.30, .803, (zv + zh) / 2, .005).rbox(DK, .10, .014, .035, .30, .803, (zv + zh) / 2, .005);
+    // Gummikamm hinten: glättet die Spur, unten in Zinken geteilt
+    const zk = zh - .46; B.use('gummi').push(0, .22, zk, 0, .50); B.rbox(DK, half * 1.9, .20, .022, 0, .05, 0, .006); for (let i = 0; i < 24; i++) B.rbox(0x20252a, .042, .17, .030, -half * .95 + .042 + i * (half * 1.9 - .084) / 23, -.11, 0, .006); B.pop(); B.use('metall').rbox(AL, half * 1.9, .045, .012, 0, .36, zk + .085, .003);
+    // Rückstrahler und zwei schlanke Peilstäbe
+    for (const s of [-1, 1]) { B.use('glas').rbox(0xc21f18, .13, .05, .014, s * .86, .50, zh - .418, .005); B.use('matt').cyl(0x23282d, .009, .009, .62, s * xa, .84, zh - .37, 0, 0, 0, 8).cyl(0xf07a1c, .013, .013, .16, s * xa, 1.12, zh - .37, 0, 0, 0, 8); }
+    g.add(B.mesh()); roll(g, half, z0 + .30); return g; };
+}
