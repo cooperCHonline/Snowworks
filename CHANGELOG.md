@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.4 – 31.12.2026
+
+- Blaue Fenster, Schritt 4: Gäste, Finanzen und der Pistenplan sind jetzt auch dunkelblau statt weiss und grau
+- Der Pistenplan füllt den ganzen Bildschirm, die Karte ist grösser und die Knöpfe werden nicht mehr verdeckt
+
 ## 18.3 – 31.12.2026
 
 - Neu gibt es drei Spielstände für die Karriere. Auf der Titelseite öffnet «Spielstände» die Übersicht: Jeder Platz zeigt Tag, Geld und Lifte.
