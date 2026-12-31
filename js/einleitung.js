@@ -3,7 +3,7 @@
   const ui = G.ui, P = G.player; let el = null, danach = null;
   const TAGE = {
     1: { t: 'Der alte Seillift gehört jetzt dir. In der Kasse sind 150 Franken, und bald kommen die ersten Gäste.', b: 'Los gehts', hilfe: true, l: [['Lift einstellen', 'Unten am Lift den Schaltschrank öffnen'], ['Piste ziehen', 'Mit Schneetöff und Pistenschaufel von oben bis ins Tal'], ['Liftspur ziehen', 'Mit der türkisen Walze unter dem Seil hinauf'], ['Skigebiet öffnen (09:00)', 'In der Zentrale, der Holzhütte am Platz, sobald alles bereit ist']] },
-    2: { t: 'Endlich Winter! Über Nacht sind 40 cm Schnee gefallen, und die Wege zum Lift sind zu.', b: 'Aufstehen', l: [['Wege frei fräsen', 'Die Schneefräse steht in der Garage'], ['Lift einstellen', 'Am Schaltschrank, wie gestern'], ['Piste und Liftspur neu fahren', 'Der Neuschnee hat sie zugedeckt'], ['Skigebiet öffnen (09:00)', 'Wieder in der Zentrale. Du musst nicht warten']] } };
+    2: { t: 'Endlich Winter! Über Nacht sind 40 cm Schnee gefallen, und die Wege zum Lift sind zu.', b: 'Aufstehen', l: [['Wege räumen', 'Mit dem Pistenpflug geht es schnell, mit der Schneefräse auch'], ['Lift einstellen', 'Am Schaltschrank, wie gestern'], ['Piste und Liftspur neu fahren', 'Der Neuschnee hat sie zugedeckt'], ['Skigebiet öffnen (09:00)', 'Wieder in der Zentrale. Du musst nicht warten']] } };
   const weg = () => { if (!el) return; el.remove(); el = null; document.body.classList.remove('einl'); const f = danach; danach = null; f?.(); };
   // Gibt true zurück, wenn heute eine Einleitung kommt. fertig läuft, sobald sie weg ist
   G.einleitung = fertig => {

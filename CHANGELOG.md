@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.4 – 31.12.2026
+
+- Neu räumt auch der Pistenpflug die Schneehaufen von den Wegen, mit jedem Töff, dem Raupenwagen und dem Pistenfahrzeug: Eine Durchfahrt mit gesenktem Pflug genügt, der Rest vom Haufen sackt zusammen
+- Die Schneefräse geht weiterhin. Die Aufgabe heisst jetzt «Wege räumen»
+
 ## 14.3 – 31.12.2026
 
 - Die alte Bau-Leiste unten ist weg, in allen Fenstern
