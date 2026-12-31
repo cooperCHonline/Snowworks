@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.4 – 31.12.2026
+
+- Handy: Runde Sachen sind jetzt wirklich rund: Bär Muggi, Schneemann, Fässer, Stehtische, Räder und Rohre
+
 ## 13.3 – 31.12.2026
 
 - Rucksäcke der Gäste neu: runde Form mit Deckel, Vortasche und Trägern statt eines Klotzes

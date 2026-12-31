@@ -21,8 +21,8 @@
   }
 
   G.miniThree = T => {
-    const C = Math.ceil, mn = Math.min, mx = Math.max, neu = (K, f) => class extends K { constructor(...a) { super(...f(a)); } }, rund = (r, n) => r > 40 ? n : mn(n ?? 32, r < .05 ? 5 : r < .5 ? 7 : r < 1.2 ? 9 : 12), O = { ...T };
-    O.SphereGeometry = neu(T.SphereGeometry, ([r = 1, a = 32, b = 16, ...z]) => r > 40 ? [r, a, b, ...z] : [r, mn(a, mx(6, C(a * .5)), r > .25 ? 14 : 9), mn(b, mx(4, C(b * .5)), r > .25 ? 9 : 6), ...z]);
+    const C = Math.ceil, mn = Math.min, mx = Math.max, neu = (K, f) => class extends K { constructor(...a) { super(...f(a)); } }, rund = (r, n) => r > 40 ? n : mn(n ?? 32, r < .05 ? 5 : r < .22 ? 7 : r < .5 ? 11 : r < 1.2 ? 15 : 18), O = { ...T };
+    O.SphereGeometry = neu(T.SphereGeometry, ([r = 1, a = 32, b = 16, ...z]) => r > 40 ? [r, a, b, ...z] : a >= 24 && r > .25 ? [r, C(a * .75), C(b * .75), ...z] /* grosse runde Figuren sieht man von nahem */ : [r, mn(a, mx(6, C(a * .5)), r > .25 ? 14 : 9), mn(b, mx(4, C(b * .5)), r > .25 ? 9 : 6), ...z]);
     O.CylinderGeometry = neu(T.CylinderGeometry, ([a = 1, b = 1, h = 1, n = 32, m = 1, ...z]) => [a, b, h, rund(mx(a, b), n), m, ...z]);
     O.ConeGeometry = neu(T.ConeGeometry, ([r = 1, h = 1, n = 32, ...z]) => [r, h, rund(r, n), ...z]);
     O.TorusGeometry = neu(T.TorusGeometry, ([R = 1, r = .4, a = 12, b = 48, ...z]) => [R, r, mn(a, 4), mn(b, mx(6, mn(14, C(b * .45)))), ...z]);
@@ -79,7 +79,7 @@
       const bau = I => { const q = new T.BufferGeometry(), b = new T.Box3(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); for (const i of I) b.expandByPoint(v.fromBufferAttribute(P, i)); q.boundingBox = b; q.boundingSphere = b.getBoundingSphere(new T.Sphere()); stufen(q, I, q); return q; };
       const [erst, ...rest] = [...Z.values()]; m.geometry = bau(erst); for (const I of rest) { const q = new T.Mesh(bau(I), m.material); q.castShadow = m.castShadow; q.receiveShadow = m.receiveShadow; m.add(q); } return m; };
     B.mesh = function (mat = G.mat.solid, shadow = true) { const m = new T.Mesh(this.geo(), mat); m.castShadow = shadow; m.receiveShadow = true; return teile(m); };
-    const w0 = L.ball; L.ball = (rx, ry = rx, rz = rx, a = 14, b = 10) => Math.max(rx, ry, rz) > .25 ? w0(rx, ry, rz, Math.min(a, 13), Math.min(b, 8)) : w0(rx, ry, rz, Math.min(a, 7), Math.min(b, 5));
+    const w0 = L.ball; L.ball = (rx, ry = rx, rz = rx, a = 14, b = 10) => a >= 24 ? w0(rx, ry, rz, a, b) : Math.max(rx, ry, rz) > .25 ? w0(rx, ry, rz, Math.max(a, 22), Math.max(b, 14)) : w0(rx, ry, rz, Math.min(a, 7), Math.min(b, 5));
   };
 
   // Gleicher Rechentext, gleiches Programm: der Schlüssel entsteht aus dem fertigen Text statt aus der Nummer des Materials
