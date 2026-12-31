@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.6 – 31.12.2026
+
+- Behoben: Bei den neuen Schneetöffs (Berg 600 und Alpin Turbo) sah man vorne durch die Haube. Sie ist jetzt rundum geschlossen, auch von unten
+- Alle Schneetöffs liegen auf dem Schnee, die Ski versinken nicht mehr
+
 ## 15.5 – 31.12.2026
 
 - Neu: Du kannst deine Pisten benennen und umfärben. Geh im Menü auf der Karte auf «Pisten benennen» oder in der Zentrale beim Pistenplan auf «Namen und Farben»
