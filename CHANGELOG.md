@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.0 – 31.12.2026
+
+- Neue Karriere: nur noch ein Intro. Nach dem Film dreht die Kamera gut zwei Sekunden um dich herum, dann beginnt Tag 1. Der lange Flug vom Berg herunter ist weg
+
 ## 12.9 – 31.12.2026
 
 - Erster Tag: Auf der Wiese stehen echte Grasbüschel und Feldsteine, die aus dem Schnee schauen

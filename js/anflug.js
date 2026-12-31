@@ -1,5 +1,5 @@
 // Kurzer Flug vom Berg zu dir, beim Weiterspielen und im Freispiel: knapp drei Sekunden. Beginnt beim neusten Lift, zeigt dich kurz von hinten und endet genau in der Kamera vom Spiel.
-// Die neue Karriere hat ihren eigenen langen Vorspann (vorspann.js). Antippen oder eine Taste überspringt. Wer im System weniger Bewegung wünscht, startet ohne Flug
+// Die neue Karriere hat ihren Intro-Film (introfilm.js). Antippen oder eine Taste überspringt. Wer im System weniger Bewegung wünscht, startet ohne Flug
 {
   const P = G.player, ui = G.ui, K = G.kino, n = document.getElementById('night'), Q = new URLSearchParams(location.search), PI = Math.PI, f1 = K.frame, h1 = Object.getOwnPropertyDescriptor(K, 'hour').get, ruhig = matchMedia('(prefers-reduced-motion:reduce)');
   const T1 = 2.05, T2 = 2.85, sm = (a, b, t) => { const q = G.clamp((t - a) / (b - a), 0, 1); return q * q * (3 - 2 * q); }, weich = q => q * q * q * (q * (q * 6 - 15) + 10), mix = (a, b, k) => a.map((q, i) => G.lerp(q, b[i], k)); let v = null, halt = null;

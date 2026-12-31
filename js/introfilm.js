@@ -1,4 +1,4 @@
-// Intro-Film: läuft einmal beim Start einer neuen Karriere, noch vor dem Vorspann (vorspann.js).
+// Intro-Film: läuft einmal beim Start einer neuen Karriere, danach folgt nur noch ein kurzer Übergang (vorspann.js).
 // «Überspringen», Esc, Enter oder Leertaste überspringt. Fehlt die Datei oder kann der Browser sie nicht abspielen, geht es sofort weiter.
 // Die Datei ist video/intro.mp4. Wer sie austauscht, erhöht hier die Nummer hinter ?v=
 {
