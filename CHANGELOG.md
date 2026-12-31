@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.4 – 31.12.2026
+
+- Alle Räume hinter den Fenstern neu und scharf: Kiosk, Kasse, Restaurant, Sanität, Werkstatt und Skiverleih
+- Speisen im Kiosk: zwölf neue Bilder
+- Inventar: neue Bilder für Snowpark, Pfosten, Schilder, Wegweiser und Fangnetz
+
 ## 12.3 – 31.12.2026
 
 - Neuer Intro-Film beim Start einer neuen Karriere, noch vor dem Vorspann: ein Tag im Skigebiet vom Morgengrauen bis zum Feierabend am Gipfel, mit Musik
