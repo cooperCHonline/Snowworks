@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 13.9 – 31.12.2026
+
+- Cockpits: In der Ansicht «First Person» siehst du jetzt bei allen fünf Fahrzeugen Lenker oder Steuer mit deinen Händen
+- Auf dem Bildschirm stehen das echte Tempo, die Uhrzeit und ob der Schild unten ist oder die Fräse läuft
+
 ## 13.8 – 31.12.2026
 
 - Garage: Schraubstock, Schleifbock, Radio und Kannen auf der Werkbank sind jetzt gestochen scharf
