@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 14.2 – 31.12.2026
+
+- Deine Stube im Chalet neu eingerichtet: Holzofen mit richtigem Feuer, gewobener Teppich, Bücherregal, geschnitzte Kuckucksuhr, altes Radio, Garderobe mit Jacken und Helm, Znüniplättli auf dem Tisch, Telefon und Kassabuch auf dem Pult, Wolldecke auf dem Bett
+- Neu in der Stube: bemalter Bauernschrank neben der Tür und ein Tellerbord neben dem Bett
+- Über dem Pult hängt jetzt der echte Pistenplan deiner Anlage, in der Ecke stehen richtige Ski mit Stöcken
+
 ## 14.1 – 31.12.2026
 
 - Cockpits auf dem Handy im Querformat viel kleiner: Das Armaturenbrett deckt nur noch gut einen Viertel vom Bild ab statt fast der Hälfte
