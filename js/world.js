@@ -20,7 +20,7 @@
 
   // Lichtkreise der Lampen am Boden: ein kleines Bild von oben (lampen.js), das nur in der Nacht gelesen wird. Für Schnee, Strassen und Schneemaden
   U.uLi = { value: null }; U.uLb = { value: null };
-  G.kreisU = s => { s.uniforms.uLi = U.uLi; s.uniforms.uLb = U.uLb; s.uniforms.uNight = U.uNight; s.fragmentShader = 'uniform sampler2D uLi; uniform vec4 uLb; uniform float uNight;\n' + s.fragmentShader.replace('#include <fog_fragment>', `if (uNight > .02) { vec2 lq = ((cameraPosition + vFogW).xz - uLb.xy) * uLb.zw; if (lq.x > 0. && lq.y > 0. && lq.x < 1. && lq.y < 1.) { float lk = texture2D(uLi, lq).r * uNight, lh = dot(gl_FragColor.rgb, vec3(.3, .5, .2)); gl_FragColor.rgb = 1. - (1. - gl_FragColor.rgb) * (1. - vec3(.92, .60, .27) * lk * (.20 + min(lh, .6) * 1.9)); } }
+  G.kreisU = s => { s.uniforms.uLi = U.uLi; s.uniforms.uLb = U.uLb; s.uniforms.uNight = U.uNight; s.fragmentShader = 'uniform sampler2D uLi; uniform vec4 uLb; uniform float uNight;\n' + s.fragmentShader.replace('#include <fog_fragment>', `if (uNight > .02) { vec2 lq = ((cameraPosition + vFogW).xz - uLb.xy) * uLb.zw; if (lq.x > 0. && lq.y > 0. && lq.x < 1. && lq.y < 1.) { float lk = texture2D(uLi, lq).r * uNight, lh = dot(gl_FragColor.rgb, vec3(.3, .5, .2)); gl_FragColor.rgb = 1. - (1. - gl_FragColor.rgb) * (1. - vec3(.92, .60, .27) * lk * (.20 + min(lh, .6) * 1.9)${s.fragmentShader.includes('snBar') ? ' * snBar' : ''}); } }
           #include <fog_fragment>`); };
   G.initMaterials = () => {
     { const e = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); e.needsUpdate = true; U.uLi.value = e; U.uLb.value = new THREE.Vector4(1e6, 1e6, 1, 1); }
@@ -145,8 +145,10 @@
           snDn *= mix(.42, 1., max(sun, kF)); // bei tiefer Sonne würde jede kleine Welle fleckig
           alb *= 1. - pit * mix(.22, .40, sun); alb = mix(alb, alb * vec3(.68, .77, .91), wsh * .70);
           if (uApern > 0.) { // erster Tag: dünner Schnee, dazwischen schaut die Wiese heraus
-            float ap = smoothstep(.47, .60, n2.b * .32 + n1.b * .26 + n3.b * .12 + texture2D(uN, sp * .0067 + .2).b * .30) * (1. - Q * .92) * (1. - smoothstep(60., 190., vWP.y)) * uApern; ap *= (1. - smoothstep(.55, .85, texture2D(uLT, suv).r) * sin_) * (1. - smoothstep(.16, .34, S.a * sin_));
-            alb = mix(alb, mix(vec3(.33, .29, .17), vec3(.25, .28, .13), n1.b) * (.62 + .55 * n3.b) * (1. - wsh * .3), ap * .92); }
+            float ap = smoothstep(.435, .625, n2.b * .32 + n1.b * .26 + n3.b * .12 + texture2D(uN, sp * .0067 + .2).b * .30) * (1. - Q * .92) * (1. - smoothstep(60., 190., vWP.y)) * uApern; ap *= (1. - smoothstep(.55, .85, texture2D(uLT, suv).r) * sin_) * (1. - smoothstep(.16, .34, S.a * sin_));
+            if (ap > .01) { vec4 gb = bodenHol(0., sp, n2.b); float fr = bodenFrei(gb.a, ap, cd); vec3 gc = mix(vec3(.20, .17, .10), gb.rgb * (.95 + .5 * n1.b), uGd); gc = mix(vec3(dot(gc, vec3(.35, .5, .15))), gc, .60) * mix(vec3(1.12, .96, .90), vec3(1.02, 1.02, .88), smoothstep(.34, .56, n2.b)) * (1. - wsh * .3); // dürres Gras, hier brauner, dort grüner
+              // siehe boden.js
+              alb = mix(alb, gc, fr); snDn *= 1. - fr * .7; snBar = mix(vec3(1.), clamp(gc * 2.6, .10, 1.), fr); } }
           if (vWP.y > 88. && vWP.z < -285.) { // Felswände der Hörner: Schichten, Risse, Schnee bleibt auf den Bändern liegen
             vec3 fn = normalize(vNormal * mat3(viewMatrix)); vec4 f0 = texture2D(uN, sp * .0135 + .2);
             float fk = smoothstep(.75, .67, fn.y + (n2.b - .45) * .38 + (f0.b - .45) * .30 + (n1.b - .45) * .16) * (1. - Q) * smoothstep(-290., -330., vWP.z);
@@ -181,7 +183,7 @@
             float kb = abs(fract(kh.x * 9. + dot(kv, vec3(5.3, 3.1, 4.7)) * (1. + kh.y)) - .5) * 2., kr = max(.055, cd * .042), kk = step(.62, kh.z) * smoothstep(.86, 1., kb) * smoothstep(kr, kr * .35, length(kf - (kh.xy - .5) * .5));
             kk *= smoothstep(15., 7., cd) * kW * step(.12, dot(directLight.color, vec3(.33))) * smoothstep(.5, .75, min(gl_FragColor.r, gl_FragColor.b)); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.) , kk) + kk * .12; }
           { float hl = dot(gl_FragColor.rgb, vec3(.35, .5, .15)); gl_FragColor.rgb *= mix(1., min(1., (.60 + (hl - .60) * .42) / max(hl, .01)), uNight); } // Scheinwerfer blenden den Schnee nicht mehr weiss
-          #include <fog_fragment>`); G.kreisU(s);
+          #include <fog_fragment>`); G.bodenU(s); G.kreisU(s);
     }), mat = mk(0);
     { const m = PH * 4 + 1, P = new Float32Array(m * m * 3), I = new Uint32Array((m - 1) * (m - 1) * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * .5 - PH; P[k * 3 + 2] = j * .5 - PH; if (i < m - 1 && j < m - 1) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = new THREE.Mesh(g, mk(1)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; scene.add(o); }
     { const n = Math.round(FE.R * 2 / FE.H), m = n + 1, P = new Float32Array(m * m * 3), I = new Uint32Array(n * n * 6); let q = 0; for (let j = 0, k = 0; j < m; j++) for (let i = 0; i < m; i++, k++) { P[k * 3] = i * FE.H - FE.R; P[k * 3 + 2] = j * FE.H - FE.R; if (i < n && j < n) { I[q++] = k; I[q++] = k + m; I[q++] = k + 1; I[q++] = k + 1; I[q++] = k + m; I[q++] = k + m + 1; } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const o = FE.netz = new THREE.Mesh(g, mk(2)); o.receiveShadow = true; o.frustumCulled = false; o.matrixAutoUpdate = false; o.visible = false; scene.add(o); }

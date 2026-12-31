@@ -18,16 +18,18 @@
         vec2 lq = ${w < 8 ? 'vec2(o, vRU.y)' : 'vec2(p.y, p.x)'}; float s1 = texture2D(uN, lq * vec2(.30, .065)).b, s2 = texture2D(uN, lq * vec2(.95, .20) + .37).b, fern = 1. - smoothstep(12., 45., length(cameraPosition - vRW));
         ${kind ? `// Festgetretener Schnee: hell, in den Spuren glatter und etwas grauer, nur wenig Splitt
           float tr = ${kind === 2 || w > 8 ? 'smoothstep(.36, .62, s1 * .6 + n1 * .4)' : w > 5 ? 'smoothstep(.62, .12, abs(abs(o) - 1.15))' : 'smoothstep(1.05, .15, abs(o))'};
-          vec3 c = mix(vec3(.80, .82, .85), vec3(.50, .505, .515), tr * (.45 + .75 * s1)); c *= .90 + .10 * n2 + .13 * s2;
-          float dr = smoothstep(.50, .74, s2 * .55 + s1 * .45) * (.25 + .75 * tr); c = mix(c, vec3(.40, .35, .30), dr * .60);
-          c = mix(c, vec3(.27, .23, .20), smoothstep(.62, .74, n3) * (.15 + .5 * tr) * .40 * fern); // Splitt, nur nah
-          diffuseColor = vec4(c, smoothstep(.0, ${kind === 2 ? '2.4' : '.9'}, ed + (n2 - .5) * ${kind === 2 ? '1.8' : '.8'}) * .95);`
+          // Schnee aus kleinen Klumpen und Tritten, darunter der Kiesplatz (boden.js): am ersten Tag schaut er überall heraus, später nur noch einzelne Steine
+          vec4 gb = bodenHol(1., p, n1); float n4 = texture2D(uN, p * 2.6).b, weit = length(cameraPosition - vRW), tritt = smoothstep(.40, .62, n3 * .6 + n4 * .4);
+          vec3 c = mix(vec3(.84, .862, .90), vec3(.70, .718, .75), tr * (.30 + .9 * n2)); c *= .93 + .13 * tritt * fern + .10 * (n4 - .44);
+          float am = n1 * .42 + n2 * .38 + n3 * .20 + tr * .10; am = mix(smoothstep(.48, .72, am) * .46, smoothstep(.30, .66, am) * .86, uApern); float fr = bodenFrei(gb.a, am, weit);
+          vec3 gc = mix(vec3(.17, .15, .13), gb.rgb * (.90 + .35 * n2), uGd); gc = mix(mix(gc, vec3(.62, .63, .65), .38), gc, uApern); /* normaler Tag: Steine angeschneit */ c = mix(c, gc, fr); snBar = mix(vec3(1.), clamp(gc * 2.6, .10, 1.), fr);
+          float rr = ${kind === 2 ? '2.2' : '1.0'}; diffuseColor = vec4(c, smoothstep(-.13, .13, ed / rr - .55 + (n2 - .44) * 1.1 + (n3 - .44) * .5 + (gb.a - .5) * .5) * smoothstep(0., .12, ed)); // Rand franst aus: einzelne Steine statt Nebel`
         : `// Asphalt: Fahrspuren nass und dunkel, dazwischen Matsch, am Rand und in der Mitte liegt Schnee
           float tr = ${w < 8 ? 'smoothstep(.62, .16, abs(abs(abs(o) - 1.25) - .72))' : 'smoothstep(.40, .60, s1 * .6 + n1 * .4)'};
           vec3 af = texture2D(uAs, p * .24).rgb; float ag = mix(.40, dot(af, vec3(.34)), uAk); vec3 c = vec3(.198, .201, .186) * (.55 + ag * 1.05); c = mix(c, vec3(.113, .116, .107) * (.70 + ag * .75), tr * .75);
           float sl = s1 * .50 + s2 * .34 + n1 * .20 + smoothstep(1.25, .05, ed) * .34${w < 8 ? ' + smoothstep(.50, .0, abs(o)) * .10' : ''} - tr * .17;
           vec3 ma = mix(vec3(.27, .262, .258), vec3(.40, .40, .41), n3); c = mix(c, ma, smoothstep(.47, .58, sl) * .80); c = mix(c, vec3(.80, .835, .89) * (.88 + .18 * n3), smoothstep(.585, .70, sl) * .92);
-          diffuseColor = vec4(c, smoothstep(.0, .6, ed + (n2 - .5) * .9));`}`); G.kreisU(s); }));
+          diffuseColor = vec4(c, smoothstep(.0, .6, ed + (n2 - .5) * .9));`}`); if (kind) { s.uniforms.uApern = G.U.uApern; s.fragmentShader = 'uniform float uApern;\n' + s.fragmentShader; G.bodenU(s); } G.kreisU(s); }));
     m.receiveShadow = true; m.renderOrder = kind ? 1 : .5; return m;
   };
   // Schneemaden vom Pflug am Strassenrand
