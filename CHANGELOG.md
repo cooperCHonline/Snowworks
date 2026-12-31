@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.8 – 31.12.2026
+
+- Auftrag «Gefährliche Stelle» ab Tag 5: Fahr mit dem Pfostenschlitten hin und stell Fangnetz und Warntafel auf. Beides bleibt stehen
+- Auftrag «Auto steckt fest» ab Tag 5: das Auto mit der Schneefräse oder der Schaufel befreien und mit dem Seil auf die Strasse ziehen
+
 ## 16.7 – 31.12.2026
 
 - Grosses Ereignis «Skirennen» ab Tag 8, braucht 2 Sterne: Am Vorabend setzt du mit dem Töff die Tore, am Tag fährst du selber gegen fünf Fahrer
