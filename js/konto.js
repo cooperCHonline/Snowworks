@@ -92,6 +92,8 @@
 
   // ---------- Anmelden, abmelden, löschen
   const FEHLER = { invalid_credentials: 'E-Mail oder Passwort stimmt nicht.', user_already_exists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', email_exists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', weak_password: 'Das Passwort ist zu einfach. Nimm ein längeres.', email_address_invalid: 'Diese E-Mail-Adresse geht nicht.', validation_failed: 'Prüf die E-Mail-Adresse.', over_request_rate_limit: 'Zu viele Versuche. Warte ein paar Minuten.', signup_disabled: 'Registrieren ist gerade ausgeschaltet.', over_email_send_rate_limit: 'Im Moment werden zu viele Mails verschickt. Versuch es in einer Stunde nochmals.', email_address_not_authorized: 'An diese Adresse können wir im Moment keine Mail schicken.', same_password: 'Das neue Passwort muss anders sein als das alte.', reauthentication_needed: 'Melde dich zuerst ab und wieder an, dann klappt es.', session_not_found: 'Du bist nicht mehr angemeldet. Melde dich nochmals an.' };
+  // Fehler vom Server in einen Satz übersetzen. Ab 500 liegt es am Server (zum Beispiel am Mailversand), nicht an der Verbindung des Spielers
+  const sag = (e, server) => FEHLER[e.code] || (e.status >= 500 ? server || 'Der Server hat gerade ein Problem. Das liegt nicht an dir. Versuch es später nochmals.' : 'Das hat nicht geklappt. Versuch es nochmals.');
   // Adresse, auf die der Link in der Mail zurückführt. Muss bei Supabase unter Authentication, URL Configuration als «Site URL» stehen
   const ZURUECK = location.origin + location.pathname.replace(/[^/]*$/, '');
   const css2 = document.createElement('style'); css2.textContent = `#kontoF{background:#0b1728d9}#kontoF>div{border-radius:0}#kontoF button{border:0;border-radius:0;background:#2b4467;color:#fff}#kontoF button.main{background:#ffc933;color:#12263f}#kontoF input{border-radius:0}
@@ -119,11 +121,11 @@ ${pw ? '' : `<label>Passwort${pwFeld('pw', neu)}${neu ? '<small>Mindestens 8 Zei
     form.onsubmit = async e => {
       e.preventDefault(); if (los.disabled) return; los.disabled = true; meldung.textContent = gut.textContent = '';
       try {
-        if (pw) { const { error } = await sb.auth.resetPasswordForEmail(el.mail.value.trim(), { redirectTo: ZURUECK }); if (error) { meldung.textContent = FEHLER[error.code] || 'Das hat nicht geklappt. Prüf die Verbindung und versuch es nochmals.'; return; }
+        if (pw) { const { error } = await sb.auth.resetPasswordForEmail(el.mail.value.trim(), { redirectTo: ZURUECK }); if (error) { meldung.textContent = sag(error, 'Die Mail konnte gerade nicht verschickt werden. Das liegt nicht an dir. Versuch es später nochmals.'); return; }
           gut.textContent = 'Gibt es zu dieser Adresse ein Konto, ist die Mail jetzt unterwegs. Öffne den Link darin und wähle ein neues Passwort. Schau auch im Spam-Ordner nach.'; los.hidden = true; return; }
         const zugang = { email: el.mail.value.trim(), password: el.pw.value };
         const { data, error } = neu ? await sb.auth.signUp({ ...zugang, options: { data: { name: el.name.value.trim() || 'Spieler' } } }) : await sb.auth.signInWithPassword(zugang);
-        if (error) { meldung.textContent = FEHLER[error.code] || 'Das hat nicht geklappt. Prüf die Verbindung und versuch es nochmals.'; return; }
+        if (error) { meldung.textContent = sag(error); return; }
         if (!data.session) { meldung.textContent = 'Das Konto ist noch nicht freigeschaltet. Versuch es später nochmals.'; return; }
         user = data.session.user; f.remove(); zeig(); await starten(); zeig();
       } catch (x) { console.warn('Anmelden', x); meldung.textContent = 'Keine Verbindung. Versuch es nochmals.'; } finally { los.disabled = false; }
@@ -138,7 +140,7 @@ ${pw ? '' : `<label>Passwort${pwFeld('pw', neu)}${neu ? '<small>Mindestens 8 Zei
     for (const n of ['keydown', 'keyup']) f.addEventListener(n, e => { if (n === 'keydown' && e.key === 'Escape') ende(false); e.stopPropagation(); }); auge(f);
     const form = f.querySelector('form'), meldung = f.querySelector('.fehler'), los = form.querySelector('button.main'); f.querySelector('[data-z]').onclick = () => ende(false);
     form.onsubmit = async e => { e.preventDefault(); if (los.disabled) return; los.disabled = true; meldung.textContent = '';
-      try { const { error } = await sb.auth.updateUser({ password: form.elements.pw.value }); if (error) { meldung.textContent = FEHLER[error.code] || 'Das hat nicht geklappt. Versuch es nochmals.'; return; } f.remove(); await frage('Passwort geändert', 'Dein neues Passwort gilt ab jetzt, auf allen Geräten.', [['Gut', 0, 'main']]); ok(true); }
+      try { const { error } = await sb.auth.updateUser({ password: form.elements.pw.value }); if (error) { meldung.textContent = sag(error); return; } f.remove(); await frage('Passwort geändert', 'Dein neues Passwort gilt ab jetzt, auf allen Geräten.', [['Gut', 0, 'main']]); ok(true); }
       catch (x) { console.warn('Passwort', x); meldung.textContent = 'Keine Verbindung. Versuch es nochmals.'; } finally { los.disabled = false; } };
     document.body.append(f); (matchMedia('(pointer:coarse)').matches ? f.firstElementChild : form.elements.pw).focus({ preventScroll: true });
   });

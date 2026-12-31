@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.7 – 01.01.2027
+
+- Anmeldung: Wenn der Server ein Problem hat (zum Beispiel beim Verschicken der Mail für «Passwort vergessen»), steht das jetzt klar da. Vorher hiess es fälschlich «Prüf die Verbindung».
+
 ## 18.6 – 31.12.2026
 
 - Die Anmeldung ist aufgeräumt: ein Hauptknopf, das Passwort lässt sich beim Tippen anzeigen, und «Ohne Konto spielen» ist ein kleiner Link.
