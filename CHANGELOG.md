@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.9 – 31.12.2026
+
+- Erster Tag: Auf der Wiese stehen echte Grasbüschel und Feldsteine, die aus dem Schnee schauen
+- Wo du spurst, verschwinden sie unter dem Schnee
+
 ## 12.8 – 31.12.2026
 
 - Boden ohne Schnee ganz neu: Auf dem Dorfplatz und den Wegen liegt echter Kies, am ersten Tag schaut herbstliches Gras aus dem Schnee
