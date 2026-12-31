@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 16.7 – 31.12.2026
+
+- Grosses Ereignis «Skirennen» ab Tag 8, braucht 2 Sterne: Am Vorabend setzt du mit dem Töff die Tore, am Tag fährst du selber gegen fünf Fahrer
+- Mit Countdown, Stoppuhr, 3 Sekunden Strafe pro verpasstem Tor, Rangliste und deinem Rekord für jede Strecke. Du hast drei Läufe, der beste zählt
+
 ## 16.6 – 31.12.2026
 
 - Behoben: Nach dem Abschluss von «Kind verloren» blieb das Spiel stehen
