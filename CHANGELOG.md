@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 15.8 – 31.12.2026
+
+- Die Seite «Gäste» ist jetzt deine Strategieseite: oben der wichtigste nächste Schritt, darunter die Gäste heute und morgen
+- Verlauf der letzten Tage mit Prognose für die nächsten fünf Tage, Wochenenden und der Grenze, die deine Lifte schaffen
+- Engpässe bei Liften, Pisten, Kasse und Kiosk werden im Betrieb gemessen, mit Rat, was hilft
+- Potenzial: was dir am meisten bringt, mit Gästen und Gewinn pro Tag und wann es bezahlt ist. Ein Klick führt direkt zum Objekt
+
 ## 15.7 – 31.12.2026
 
 - Neuer Mauszeiger am Computer: ein grosser gelber Pfeil mit dunklem Rand. Vorher war im Spiel nur ein dünnes Kreuz zu sehen
