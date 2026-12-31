@@ -60,7 +60,7 @@
 
   // ---------- Geld und Meldungen
   G.earn = (n, k) => { if (G.frei) { if (k) G.stat[k] += n; return; } G.cash += n; if (k) G.stat[k] += n; const e = document.createElement('i'); e.textContent = (n < 0 ? '−' : '+') + G.chf(Math.abs(n)).slice(4); e.className = n < 0 ? 'neg' : ''; $('float').append(e); setTimeout(() => e.remove(), 1500); if (n > 0) G.audio.coin(); ui.top(); };
-  G.toast = (t, c = '') => { if (G.fast) return; const e = document.createElement('p'); e.textContent = t; e.className = c; $('toasts').prepend(e); while ($('toasts').children.length > 3) $('toasts').lastChild.remove(); setTimeout(() => e.remove(), 6500); };
+  G.toast = (t, c = '') => { if (G.fast) return; const e = document.createElement('p'); e.textContent = t; e.className = c; G.toastKopf?.(e, t); $('toasts').prepend(e); while ($('toasts').children.length > 3) $('toasts').lastChild.remove(); setTimeout(() => e.remove(), 6500); };
   G.groupDone = g => { const m = G.clamp(g.mood, 1, 5); G.stat.moods.push(m); G.rueckmeldung?.(g, m); };
 
   // ---------- Tagesablauf

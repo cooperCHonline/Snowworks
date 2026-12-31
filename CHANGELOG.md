@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 12.2 – 31.12.2026
+
+- Gesichter: Alle neun Helfer haben ein eigenes Porträt (Reto, Mara, Luca, Anna, Nina, Marco, Sepp, Ruedi und Vreni). Du siehst sie im Baumenü und bei Meldungen
+- Rückmeldungen: Jeder Gast hat ein Gesicht, der kleine Smiley zeigt die Laune
+- Charakterwahl: alle sieben Figuren neu und gestochen scharf
+
 ## 12.1 – 31.12.2026
 
 - Neues Titelbild für Computer und Handy: Berg im Morgenlicht, Pistenfahrzeug und Schneetöff gestochen scharf
