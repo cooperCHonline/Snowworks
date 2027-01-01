@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.0 – 01.01.2027
+
+- Das Ladebild «Berg wird vorbereitet» erscheint nur noch, wenn die Vorbereitung länger als 2 Sekunden dauert. Geht es schneller, bleibt das Bild kurz dunkel, dann beginnt der Anflug.
+- Das Ladebild deckt jetzt ganz. Vorher schien das Spiel dahinter leicht durch.
+
 ## 19.9 – 01.01.2027
 
 - Keine Smileys mehr über den Köpfen der Leute. Wie zufrieden die Gäste waren, siehst du am Feierabend
