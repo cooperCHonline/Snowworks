@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.5 – 01.01.2027
+
+- Die 3D-Technik und die Schrift liegen jetzt im Spiel selbst und kommen nicht mehr von jsDelivr und Google Fonts. Das Spiel startet so auch in Netzen, die diese Dienste sperren, und diese Dienste sehen beim Laden keine Adressen der Spieler mehr. Am Aussehen ändert sich nichts.
+
 ## 19.4 – 1.01.2027
 
 - Neu liegt an vielen Tagen ein Nebelmeer im Tal: Dorf und Skigebiet sind in der Sonne, darunter die Nebeldecke. Am Morgen steht sie hoch, am Mittag sinkt sie und reisst auf
