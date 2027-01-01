@@ -37,13 +37,13 @@
   const hallo = (an, will) => sende('h', { n: meinName(), c: G.charakter?.nr ?? 0, v: G.version, r: rolle === 'wirt' ? 'w' : 'g', an, will: will || undefined });
 
   // ---------- Meine Figur, so wie die anderen sie sehen (gleiche Werte wie G.playerFigure in player.js und kamera.js, aber unabhängig von der Kamera)
-  const ZAHL = ['yaw', 'pitch', 'roll', 'amp', 'phase', 'geht', 'hoch', 'lenk', 'v', 'halt', 'hocke', 'pflug', 'duck', 'grab'], FEST = ['pose', 'seat', 'faehrt', 'size'], JA = ['greift', 'schiebt', 'seil', 'inAir', 'land', 'zieht', 'sturz'], WINKEL = new Set(['yaw', 'pitch', 'roll']);
+  const ZAHL = ['yaw', 'pitch', 'roll', 'amp', 'phase', 'geht', 'hoch', 'lenk', 'v', 'halt', 'hocke', 'pflug', 'duck', 'grab'], FEST = ['pose', 'seat', 'faehrt', 'size', 'li'], JA = ['greift', 'schiebt', 'seil', 'inAir', 'land', 'zieht', 'sturz'], WINKEL = new Set(['yaw', 'pitch', 'roll']);
   const meineFigur = () => { const m = P.mode; if (m === 'ski') return G.skiFigur(); const v = P.veh?.[m];
     if (v && m === 'fraese') { const d = v.gross ? 1.78 : 1.37, x = P.pos.x - Math.sin(P.yaw) * d, z = P.pos.z - Math.cos(P.yaw) * d; return { pos: { x, y: G.height(x, z) + G.snow.depth(x, z) * .85, z }, yaw: P.yaw, pose: 0, amp: Math.min(1, Math.abs(P.v) / 2.6), phase: P.phase * (P.v < 0 ? -1 : 1), schiebt: true, size: 1 }; }
     if (v?.m) { const c = m === 'cat' || m === 'raupe', o = c && v.m.seat || [0, .30, -.50]; v.m.updateMatrixWorld(); const w = new THREE.Vector3(...o).applyMatrix4(v.m.matrixWorld), e = new THREE.Euler().setFromQuaternion(v.m.quaternion, 'YXZ'); return { pos: w, yaw: e.y, pitch: e.x, roll: e.z - (c ? 0 : P.steer * .16), pose: 3, faehrt: c ? 2 : 1, lenk: P.steer, size: 1 }; }
     const b = { pos: P.pos, yaw: P.yaw, size: 1.03, pose: 0, amp: 0, phase: G.U.uTime.value }; if (m === 'walk') { try { const f = G.playerFigure(); if (f && f.id === 3 && f.pos === P.pos && typeof f.yaw === 'number') b.yaw = f.yaw; /* so dreht sich die Figur auch bei den anderen in Laufrichtung */ } catch { } const t = P.gang || { v: 0, h: 0, r: 0 }; b.phase = P.bob || 0; b.geht = t.v; b.amp = .55 * G.ss(.12, 1.1, t.v); b.hoch = t.h > .02 ? t.h : 0; b.roll = t.r; return b; }
-    if (m === 'wait') { b.pose = 1; return b; } const l = P.lift; if (!l) return b; return { ...b, yaw: l.yaw + (l.kind === 'gondel' && P.seat >= 4 ? PI : 0), pose: l.t === 2 ? 3 : 4, seil: l.t === 0, seat: P.seat, pitch: l.t === 2 ? 0 : -.05 }; };
-  const r3 = x => Math.round(x * 1000) / 1000;
+    if (m === 'wait') { b.pose = 1; return b; } const l = P.lift; if (!l) return b; return { ...b, yaw: l.yaw + (l.kind === 'gondel' && P.seat >= 4 ? PI : 0), pose: l.t === 2 ? 3 : 4, seil: l.t === 0, seat: P.seat, li: m === 'ride' ? l.i + 1 : 0, pitch: l.t === 2 ? 0 : -.05 }; };
+  const r3 = x => Math.round(x * 1000) / 1000; let tv;
   const packe = () => { const f = meineFigur(); if (!f?.pos) return null; const o = { p: [r3(f.pos.x), r3(f.pos.y), r3(f.pos.z)] }; for (const k of ZAHL) if (typeof f[k] === 'number' && f[k]) o[k] = r3(f[k]); for (const k of FEST) if (typeof f[k] === 'number' && f[k]) o[k] = f[k]; for (const k of JA) if (f[k]) o[k] = 1;
     const v = P.veh?.[P.mode]; if (v?.m) o.f = [P.mode, r3(P.pos.x), r3(P.pos.z), r3(P.yaw), v.drag ? v.kit : -1, v.blade === false ? 0 : 1]; return o; };
 
@@ -63,23 +63,40 @@
 
   // ---------- Die anderen: Figur, Fahrzeug und Namensschild
   const neuerMensch = (id, n, c) => { const ch = G.CHARAKTER?.[Number.isInteger(c) ? c : 0] || G.CHARAKTER?.[0], look = ch ? ch.mach() : P.look; look.ski = 7; look.schnee = .1;
-    const q = { id, name: name1(n), fig: { pos: new THREE.Vector3(0, -999, 0), look, id: 9600 + (nr++ % 90), size: 1.03, pose: 0, amp: 0 }, a: null, b: null, zuletzt: performance.now(), fz: null, tafel: null }; leute.set(id, q); return q; };
+    const q = { id, name: name1(n), fig: { pos: new THREE.Vector3(0, -999, 0), look, id: 9600 + (nr++ % 90), size: 1.03, pose: 0, amp: 0 }, buf: [], d0: undefined, sp: 0, dl: undefined, zuletzt: performance.now(), fz: null, tafel: null }; leute.set(id, q); return q; };
   const weg = (q, still) => { leute.delete(q.id); if (q.tafel) { G.scene.remove(q.tafel); q.tafel.material.map?.dispose(); q.tafel.material.dispose(); } if (q.fz) fzFrei(q.fz, q.id); if (!still && !G.title) G.toast(`${q.name} ist gegangen.`); };
   const gut = f => f && typeof f === 'object' && Array.isArray(f.p) && f.p.length === 3 && f.p.every(x => zahl(x, -9000, 9000)) && ZAHL.every(k => f[k] === undefined || zahl(f[k], -1e7, 1e7)) && FEST.every(k => f[k] === undefined || zahl(f[k], 0, 99))
     && (f.f === undefined || Array.isArray(f.f) && f.f.length === 6 && FZ.includes(f.f[0]) && f.f.slice(1).every(x => zahl(x, -9000, 9000)));
   // Wer im Raum ist, bekommt beim ersten Stand eine Figur. Fremde werden überhört
-  const aufStand = m => { let q = leute.get(m.von); if (!q) { const s = raum?.st === 'spiel' && raum.sp.find(s => s.id === m.von); if (!s) return; q = neuerMensch(s.id, s.n, s.c); } if (!gut(m.f)) return; const t = performance.now(); q.a = q.b; q.b = { t, f: m.f }; q.zuletzt = t; if (m.von === wirt) wirtZeit = t; };
-  const lerp = (a, b, u) => a + (b - a) * u;
-  const misch = (q, zeit) => { const B = q.b, A = q.a && B.t - q.a.t < 1500 && Math.hypot(B.f.p[0] - q.a.f.p[0], B.f.p[2] - q.a.f.p[2]) < 30 ? q.a : B, u = A === B ? 1 : G.clamp((zeit - A.t) / Math.max(1, B.t - A.t), 0, 1.3), f = q.fig, a = A.f, b = B.f;
-    f.pos.set(lerp(a.p[0], b.p[0], u), lerp(a.p[1], b.p[1], u), lerp(a.p[2], b.p[2], u)); for (const k of ZAHL) { const x = a[k] || 0, y = b[k] || 0; f[k] = WINKEL.has(k) ? x + G.angDiff(x, y) * u : lerp(x, y, u); } for (const k of FEST) f[k] = b[k] || 0; f.size ||= 1.03; for (const k of JA) f[k] = !!b[k];
+  // Jede Meldung trägt die Sendezeit z (Uhr des Senders). Gezeichnet wird ein Stück in der Vergangenheit, auf einer weichen Kurve zwischen den Ständen davor und danach.
+  // So ruckelt nichts, wenn die Meldungen unregelmässig ankommen. d0: kleinster Abstand Ankunft minus Sendezeit (Uhrversatz plus schnellste Laufzeit), sp: grösste Verspätung der letzten Sekunden, dl: wie weit zurück gezeichnet wird
+  const aufStand = m => { let q = leute.get(m.von); if (!q) { const s = raum?.st === 'spiel' && raum.sp.find(s => s.id === m.von); if (!s) return; q = neuerMensch(s.id, s.n, s.c); } if (!gut(m.f)) return; const t = performance.now(), z = zahl(m.z, 0, 1e13) ? m.z : t, d = t - z;
+    if (q.d0 === undefined || Math.abs(d - q.d0) > 4000) { q.d0 = d; q.sp = 0; q.dl = undefined; q.buf = []; } else q.d0 = d < q.d0 ? d : q.d0 + (d - q.d0) * .01; q.sp = Math.max(q.sp * .975, Math.min(180, d - q.d0));
+    const B = q.buf; let i = B.length; while (i > 0 && B[i - 1].z > z) i--; if (!(i > 0 && B[i - 1].z === z)) { B.splice(i, 0, { z, f: m.f }); if (B.length > 16) B.shift(); } q.zuletzt = t; if (m.von === wirt) wirtZeit = t; };
+  const lerp = (a, b, u) => a + (b - a) * u, nah = (a, b) => b.z - a.z < 1500 && Math.hypot(b.f.p[0] - a.f.p[0], b.f.p[2] - a.f.p[2]) < 30;
+  // Weiche Kurve durch die Stände (Hermite): Das Tempo an jedem Stand kommt aus den Nachbarn davor und danach, so knickt die Bahn nicht
+  const kurve = (x0, xa, xb, x3, t0, ta, tb, t3, u) => { const T = tb - ta, s = (xb - xa) / T, ma = t0 < ta ? (xb - x0) / (tb - t0) : s, mb = t3 > tb ? (x3 - xa) / (t3 - ta) : s, u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * xa + (u3 - 2 * u2 + u) * T * ma + (3 * u2 - 2 * u3) * xb + (u3 - u2) * T * mb; };
+  const misch = (q, jetzt, dt, roh = dt) => { /* dt: für das Nachführen (höchstens 0.1 s), roh: wirklich vergangene Zeit seit dem letzten Bild */ const B = q.buf, n = B.length, ziel = G.clamp(TAKT * 1.15 + q.sp + 15, 150, 520); q.dl = q.dl === undefined ? ziel : q.dl + (ziel - q.dl) * Math.min(1, dt * 1.2); const zr = jetzt - q.d0 - q.dl;
+    let a, b, u = 1, ex = 0, p0, p3; // ex: ms über den neusten Stand hinaus (kurz weiterfahren, dann stehen)
+    if (n === 1 || zr <= B[0].z) a = b = B[0]; else if (zr >= B[n - 1].z) { b = B[n - 1]; a = nah(B[n - 2], b) ? B[n - 2] : b; ex = a === b ? 0 : Math.min(140, zr - b.z); }
+    else { let i = 1; while (i < n - 1 && B[i].z <= zr) i++; a = B[i - 1]; b = B[i]; if (nah(a, b)) { u = (zr - a.z) / (b.z - a.z); p0 = i > 1 && nah(B[i - 2], a) ? B[i - 2] : a; p3 = i < n - 1 && nah(b, B[i + 1]) ? B[i + 1] : b; } else a = b; } p0 ||= a; p3 ||= b;
+    // g(s): die drei Zahlen vom Ort in Stand s (Figur oder Fahrzeug), o: wo sie im Feld beginnen
+    const ort = (g, o, k) => { const xa = g(a), xb = g(b); if (a === b || !xa) return xb[o + k]; if (ex) return xb[o + k] + (xb[o + k] - xa[o + k]) / (b.z - a.z) * ex; const x0 = g(p0), x3 = g(p3); return kurve((x0 || xa)[o + k], xa[o + k], xb[o + k], (x3 || xb)[o + k], x0 ? p0.z : a.z, a.z, b.z, x3 ? p3.z : b.z, u); };
+    const f = q.fig, af = a.f, bf = b.f, gp = s => s.f.p; let x = ort(gp, 0, 0), y = ort(gp, 0, 1), z = ort(gp, 0, 2);
+    // Wer Lift fährt (li), sitzt hier im nächsten eigenen Sessel oder Bügel: Die Lifte laufen auf jedem Gerät für sich, ohne das schwebt die Figur zwischen zwei Sesseln in der Luft
+    { const l = bf.li ? G.lifts[bf.li - 1] : null; if (l?.owned && l.count > 0) { const n = l.count, dw = G.clamp((x - l.a.x) * l.dir.x + (y + (l.t === 2 ? 2.7 : 0) - l.a.y) * l.dir.y + (z - l.a.z) * l.dir.z, 0, l.L); let k = q.car; if (q.carL !== l || !(k >= 0 && k < n) || Math.abs(l.carrierD(k) - dw) > l.gap * .75 || l.carrierD(k) > l.L - .5) { k = ((Math.round((dw - l.offset) / l.gap) % n) + n) % n; if (l.carrierD(k) > l.L - .5) k = (k + (dw < l.L / 2 ? 1 : n - 1)) % n; q.car = k; q.carL = l; }
+        if (l.carrierD(k) <= l.L) { tv ||= new THREE.Vector3(); l.riderPose(k, bf.seat || 0, tv); x = tv.x; y = tv.y; z = tv.z; } } else q.carL = null; }
+    // Kam nach einem Hänger alles auf einmal, springt der Ort. Der Sprung wird in einer Fünftelsekunde ausgeglichen statt in einem Bild (K: was noch fehlt)
+    { const K = q.K ||= [0, 0, 0], L = q.L, ab = Math.exp(-dt * 9); K[0] *= ab; K[1] *= ab; K[2] *= ab; if (L) { const sx = x + K[0] - L[0], sy = y + K[1] - L[1], sz = z + K[2] - L[2], s = Math.hypot(sx, sy, sz), normal = a === b ? 0 : Math.hypot(bf.p[0] - af.p[0], bf.p[1] - af.p[1], bf.p[2] - af.p[2]) / (b.z - a.z) * roh * 1000; if (roh > .25) K[0] = K[1] = K[2] = 0; /* das Bild stand selber: nichts ausgleichen */ else if (s > normal * 2.5 + .25 && s < 30) { K[0] = L[0] - x; K[1] = L[1] - y; K[2] = L[2] - z; } else if (s >= 30) K[0] = K[1] = K[2] = 0; } x += K[0]; y += K[1]; z += K[2]; if (L) { L[0] = x; L[1] = y; L[2] = z; } else q.L = [x, y, z]; }
+    f.pos.set(x, y, z); for (const k of ZAHL) { const x = af[k] || 0, y = bf[k] || 0; f[k] = WINKEL.has(k) ? x + G.angDiff(x, y) * u : lerp(x, y, u); } for (const k of FEST) f[k] = bf[k] || 0; f.size ||= 1.03; for (const k of JA) f[k] = !!bf[k];
     // Gemeinsame Flotte: Jedes Fahrzeug gibt es einmal. Fährt ein anderer, folgt das Fahrzeug hier seinem Stand
-    const k = b.f?.[0]; if (q.fz && q.fz !== k) { fzFrei(q.fz, q.id); q.fz = null; } const v = k && P.veh?.[k]; if (!v) return;
+    const k = bf.f?.[0]; if (q.fz && q.fz !== k) { fzFrei(q.fz, q.id); q.fz = null; } const v = k && P.veh?.[k]; if (!v) return;
     if (P.mode === k) { if (q.id < ich) { /* beide gleichzeitig eingestiegen: Einer gibt nach */ try { G.exit(); } catch { } G.toast(`${q.name} war schneller.`); } else return; }
-    q.fz = k; v.fern = q.id; const af = a.f?.[0] === k ? a.f : b.f, bf = b.f; v.x = lerp(af[1], bf[1], u); v.z = lerp(af[2], bf[2], u); v.yaw = af[3] + G.angDiff(af[3], bf[3]) * u; v.blade = !!bf[5]; setzKit(v, bf[4]); try { G.rest(v); } catch { } };
+    q.fz = k; v.fern = q.id; const gf = s => s.f.f?.[0] === k ? s.f.f : null, wa = gf(a) || bf.f, wb = bf.f; v.x = ort(gf, 1, 0) + q.K[0]; v.z = ort(gf, 1, 1) + q.K[2]; v.yaw = wa[3] + G.angDiff(wa[3], wb[3]) * u; v.blade = !!wb[5]; setzKit(v, wb[4]); try { G.rest(v); } catch { } };
   const schild = q => { if (!q.tafel) { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.font = '600 34px "Barlow Condensed", "Arial Narrow", Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 7; x.strokeStyle = 'rgba(8,16,30,.9)'; x.strokeText(q.name, 128, 34); x.fillStyle = '#fff'; x.fillText(q.name, 128, 34);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; q.tafel = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false })); q.tafel.renderOrder = 5; G.scene.add(q.tafel); }
     const f = q.fig, d = f.pos.distanceTo(G.cam.position), s = G.clamp(d / 12, .5, 3.4); q.tafel.visible = d < 110 && d > 1.2; q.tafel.position.set(f.pos.x, f.pos.y + (q.fz ? 2.5 : f.pose === 3 ? 1.55 : 2.12) + (s - 1) * .18, f.pos.z); q.tafel.scale.set(2.1 * s, .525 * s, 1); };
-  const figuren = () => { const out = [], zeit = performance.now() - SPAET; for (const q of leute.values()) { if (!q.b) continue; try { misch(q, zeit); schild(q); out.push(q.fig); } catch (e) { console.warn('Koop', e); } } return out; };
+  let figT = 0; const figuren = () => { const out = [], jetzt = performance.now(), roh = (jetzt - (figT || jetzt)) / 1000, dt = Math.min(.1, roh); figT = jetzt; for (const q of leute.values()) { if (!q.buf.length) continue; try { misch(q, jetzt, dt, roh); schild(q); out.push(q.fig); } catch (e) { console.warn('Koop', e); } } return out; };
   { const t0 = G.teamLeute; G.teamLeute = () => leute.size ? [...t0(), ...figuren()] : t0(); }
   // ---------- Events: Rahmen und Ablauf sind fest vorgegeben. Weitere Events hängen sich hier ein
   const EVENTS = {
@@ -297,7 +314,7 @@
     if (t - schneeT > 400) { schneeT = t; try { schneeAbgleich(); } catch (e) { console.warn('Koop', e); } }
     if (t - bauT > 500) { bauT = t; try { bauAbgleich(); const l = JSON.stringify(G.los.pack()); if (l !== losAlt) { losAlt = l; sende('o', { l: G.los.pack() }); } } catch (e) { console.warn('Koop', e); } if (raum.ph === 'wett') { const w = raum.wk; if (rolle === 'wirt' && w && !w.f && t - w.t0 > FRIST + 8000) wkEintrag(wkDran(w), 0); try { ui.tasks(); } catch { } } }
     { const k = FZ.includes(P.mode) ? P.mode : ''; if (fzIn && fzIn !== k) { try { sende('v', { f: fzStand(fzIn) }); } catch { } } fzIn = k; }
-    let f = null; try { f = packe(); } catch { } if (f) { const s = JSON.stringify(f); if (s !== letzter || t - gesendet > 1000) { letzter = s; gesendet = t; sende('p', { f }); } } }, TAKT);
+    let f = null; try { f = packe(); } catch { } if (f) { const s = JSON.stringify(f); if (s !== letzter || t - gesendet > 1000) { letzter = s; gesendet = t; sende('p', { f, z: Math.round(performance.now()) }); } } }, TAKT);
 
   // ---------- Fenster: Koop-Menü und Vorraum auf der Titelseite, Event-Fenster im Spiel. Alle im blauen Stil der anderen Fenster
   const offen = () => ui.open === 'arbeit' ? $('panel')?.querySelector('[data-koop]')?.dataset.koop : null;
