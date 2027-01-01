@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.8 – 1.01.2027
+
+- Koop, Funpark-Event: Die Piste ist vorgegeben (am ersten Schlepplift beim Dorf). Aufgabe «Baue hier einen Funpark für den Event morgen» und Wegpunkt «Funpark hier bauen». Ein Funpark daneben zählt nicht. Steht auch im Erklärfenster
+- Koop, Funpark-Event: Die Event-Piste ist für Gäste gesperrt, sonst fahren am Berg (Sesselbahn, Gondel) nur wenige Gäste Ski
+
 ## 23.7 – 01.01.2027
 
 - Handy und Tablet: Die Sparstufe der Grafik (nach einem Absturz) gilt nur noch bis zum nächsten Start. Jeder neue Start beginnt wieder mit normaler Grafik
