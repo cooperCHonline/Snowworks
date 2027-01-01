@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.0 – 01.01.2027
+
+- Hütte: Neben dem Brennholz stand ein unsichtbares Hindernis mitten auf dem Weg. Jetzt stösst man erst am Brennholz, an den Pfosten und am Scheitstock an
+
 ## 24.9 – 01.01.2027
 
 - Abendaufgaben gehören jetzt immer dir, nie dem Team: auch Garage abschliessen, Tanken und Tafel reparieren

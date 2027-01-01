@@ -17,7 +17,7 @@
     // Kasse
     G.platzBau.init(scene); G.kinder.init(scene);
     // Eigene Hütte
-    G.home = new THREE.Vector3(-39, 0, 30.4); G.platzBau.heim(1); G.addBox(-44, 32, 3.3, 2.9, Math.PI / 2); G.colliders.at(-1).name = 'huette'; G.addBox(-45.1, 26.0, 2.0, .55); /* Holzbeige hinter der Hütte */
+    G.home = new THREE.Vector3(-39, 0, 30.4); G.platzBau.heim(1); G.addBox(-44, 32, 3.3, 2.9, Math.PI / 2); G.colliders.at(-1).name = 'huette';
     // Garage mit einem Tor pro Fahrzeug
     G.garage.init(scene);
     // Schalttafel zum Öffnen
