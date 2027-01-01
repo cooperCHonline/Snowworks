@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.1 – 1.01.2027
+
+- Koop: Alle tragen die gleichen Team-Kleider, jeder Spieler hat eine eigene Helmfarbe (Gelb, Blau, Grün, Weiss), dazu andere Haar- und Brillenfarbe. Punkt in der Helmfarbe am Namensschild und in der Spielerliste
+- Koop, behoben: Das Event-Fenster öffnete sich in der Bauzeit nicht mehr (Fehler seit 22.8)
+
 ## 23.0 – 01.01.2027
 
 - Koop, behoben: Nach einem Sprung (aufs Fahrzeug steigen, an den Start gesetzt werden, aussteigen) blieb die Figur eines Mitspielers für immer neben dem richtigen Ort stehen. Darum fehlte zum Beispiel der Fahrer auf dem Töff. Der Fehler steckte im Ausgleich gegen das Ruckeln aus Version 22.6.
