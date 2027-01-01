@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.4 – 01.01.2027
+
+- Neu auf der Titelseite: «Koop», ein Versuch. Zwei bis vier Spieler spielen zusammen ein Event auf dem fertigen Berg. Einer wählt das Event und bekommt einen Code, die anderen treten damit bei. Im Vorraum drückt jeder «Bereit», dann starten alle gleichzeitig.
+- Erstes Event «Funpark-Wettbewerb»: Start um 13 Uhr, Bauzeit bis alle «Bereit» melden oder bis 17 Uhr. Dann wird es Nacht, dann beginnt der zweite Tag. Ihr seht einander zu Fuss, auf Ski und in den Fahrzeugen.
+- Im Event ist der Berg für alle derselbe frische Freispiel-Berg. Anlagen bauen ist aus, es gibt keine Gäste und keine Angestellten. Niemandes Spielstand wird angefasst, am Ende wird nichts gespeichert.
+- Noch nicht gemeinsam: gespurte Pisten, Funpark-Module, Pfosten und die Fahrzeuge. Auch der Wettbewerb selber folgt. «Skirennen» und «Es hat geschneit» sind als kommende Events sichtbar.
+- Der Versuch «Berg besuchen» aus den Einstellungen (Version 21.1) ist durch das Koop-Menü ersetzt.
+
 ## 21.3 – 1.01.2027
 
 - Saison Schritt 4: Januar bis Saisonschluss, dann beginnt der nächste Winter
