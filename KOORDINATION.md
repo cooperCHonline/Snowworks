@@ -13,6 +13,18 @@ Versionsnummer: immer die nächste freie nach `js/version.js` auf GitHub. Kommt 
 | Chat «Snoworks Games I» | Freispiel-Start, Leben auf dem Platz, Saison, Gestaltung der Fenster | `js/freispiel.js`, `js/saison.js`, `css/bau.css`, `js/start.js`, Bilder | 20.1 bis 21.0, 21.2, 21.3, 21.5, 21.6 |
 | Chat «Snowworks Titelbild Animation» | Titelbild | `js/titelbild.js`, `css/titelbild.css` | 19.6, 19.7 |
 
+## Zwischenstand (01.01.2027, 18:35)
+
+Online ist Version 21.9. Darin steckt alles, was die Chats bis jetzt hochgeladen haben.
+
+- **Koop-Chat, online:** Koop-Menü mit Vorraum (21.4, 21.8, 21.9), gemeinsam bauen und Wettbewerb mit Rangliste (21.7), gemeinsame Pisten (21.8).
+- **Koop-Chat, in Arbeit, noch nicht online:** gemeinsame Flotte (jedes Fahrzeug gibt es einmal). Danach: kleiner Textchat am PC.
+- **«Snoworks Games I», online:** Freispiel-Start mit Frage zuerst (21.5), Start um 09:00 (21.6), Saison und Leute (21.2, 21.3).
+- **«Snoworks Games I», in Arbeit, noch nicht online (soweit bekannt):** Aussehen des Koop-Menüs hochkant, neue Bilder für die Event-Karten. Bitte die Bilder nach `img/koop/` legen und `js/koop.js` nicht ändern.
+- **«Snowworks Titelbild Animation»:** nichts offen. Der dort besprochene Textchat wird vom Koop-Chat gebaut.
+
+Jeder Chat trägt hier selber nach, was er gerade baut, bevor er anfängt.
+
 ## Koop: Schnittstellen für andere Chats
 
 - Das Koop-Fenster baut `js/koop.js` über `ui.panel('arbeit', …)`. Aufbau: `.kg` (zwei Spalten) mit links `.mf.kp.kv` (Vorraum) und rechts `ul.jobs.kj` (Event-Karten). Gestaltung dazu steht in `js/koop.js` selbst. Wer das Aussehen ändern will: nur CSS auf diese Klassen, nicht den Aufbau in `koop.js`.
