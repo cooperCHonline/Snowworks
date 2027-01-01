@@ -44,7 +44,7 @@
     document.body.append(f); (f.querySelector('.main') || f.querySelector('button')).focus(); };
   G.plaetze = { pl, stand, wechsel, loesche, liste };
   // Neue Karriere oder neues Freispiel: die Reserve vom alten Berg darf nie in den neuen geladen werden
-  { const b0 = G.begin; G.begin = sv => { if (!sv) schreib(MORGEN, null); return b0(sv); }; const f0 = G.freiStart; G.freiStart = sv => { if (!sv || !(sv.v >= 4)) schreib('cooper.frei.v1.morgen', null); return f0(sv); }; }
+  { const b0 = G.begin; G.begin = sv => { if (!sv) schreib(MORGEN, null); const r = b0(sv); try { G.bildSpaeter?.schau(); } catch { } /* Bilder der Innenräume am Platz gleich holen, siehe flach.js */ return r; }; const f0 = G.freiStart; G.freiStart = sv => { if (!sv || !(sv.v >= 4)) schreib('cooper.frei.v1.morgen', null); return f0(sv); }; }
   const s0 = ui.start; ui.start = sv => { { const p = pl(), j = neuster(p); if (!lies(KEY) && j >= 0) wechsel(j); } /* der aktive Platz ist leer, ein anderer nicht */ s0(G.loadSave()); const k = G.loadSave(), f0 = G.loadSave(true), f = f0?.v >= 4 ? f0 : null, cont = $('cont'), neu = $('new'), fr = $('frei'); for (const b of [cont, neu, fr]) b?.classList.remove('haupt');
     if (k) { cont.hidden = false; cont.classList.add('haupt'); cont.innerHTML = `Weiterspielen<small></small>`; cont.lastChild.textContent = `Karriere · Tag ${k.day} · ${G.chf(k.cash)}`; cont.onclick = () => { G.audio.start(); G.begin(k); };
       const n = pl().P.filter(Boolean).length + 1; neu.innerHTML = `Spielstände<small>${n} von ${N} Plätzen belegt · neue Karriere</small>`; neu.onclick = () => { G.audio.start(); liste(); }; }
