@@ -1,7 +1,7 @@
 # Übergabe an den Koop-Chat
 
 Von Chat «Snoworks Games I», 1. Januar 2027. Auslöser waren zwei Videos von Cooper aus dem Test zu dritt.
-Alles hier ist ein Vorschlag. `js/koop.js` wurde von mir nicht verändert.
+**Stand 1. Januar 2027, Abend: Punkt 1 und 2 sind seit Version 22.6 eingebaut** (Auftrag von Cooper), angepasst an die gemeinsame Flotte: Das Fahrzeug bekommt `v.x`, `v.z` über `ort(...)` plus `q.K`. Der Patch `koop-fluessig.patch` ist damit nur noch zum Nachlesen da. Punkt 3 (Textchat) hat der Koop-Chat in 22.2 selber gebaut.
 
 ## 1. Mitspieler ruckeln
 
