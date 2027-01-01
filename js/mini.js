@@ -10,6 +10,8 @@
   // Nach einem Absturz startet das Spiel von selbst neu und ist dann noch sparsamer (0 normal, 1 ohne Schatten, 2 kleinstes Bild)
   G.spar = 0;
   if (G.mini) {
+    /* Die Sparstufe gilt nur für diese Sitzung (sessionStorage): Lädt das Handy nach einem Absturz selbst neu, bleibt sie; bei jedem neuen Start beginnt das Spiel wieder mit normaler Grafik */
+    const les = k => { try { return sessionStorage.getItem(k); } catch { return null; } }, setz = (k, v) => { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { } }; try { localStorage.removeItem('cooper.spar'); localStorage.removeItem('cooper.lebt'); } catch { }
     let sp = Math.min(2, +(les('cooper.spar') || 0)); if (!Q.has('test')) {
       // Die Marke bleibt nur stehen, wenn die Seite mitten im Spiel gestorben ist: beim normalen Verlassen wird sie gelöscht
       if (les('cooper.lebt')) { sp = Math.min(2, sp + 1); setz('cooper.spar', String(sp)); } setz('cooper.lebt', '1');
