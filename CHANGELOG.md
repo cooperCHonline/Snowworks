@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.9 – 01.01.2027
+
+- Koop-Menü: vierte Karte «Rettungstag» (folgt), die Events stehen jetzt in zwei Reihen.
+- Eigene Bilder für die Event-Karten lassen sich nach `img/koop/` legen und werden von selbst verwendet.
+- Neu im Repository: `KOORDINATION.md`. Dort steht, welcher Chat für welche Dateien zuständig ist.
+
 ## 21.8 – 01.01.2027
 
 - Koop: Gespurte Pisten sind jetzt gemeinsam. Was einer mit dem Pistenfahrzeug spurt, räumt, fräst oder mit den Ski zerfährt, sehen alle nach einem Augenblick, auch Liftspuren.
