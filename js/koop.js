@@ -28,7 +28,7 @@
 
   // ---------- Leitung
   const empfang = m => { if (!m || typeof m !== 'object' || typeof m.von !== 'string' || m.von === ich || m.von.length > 12 || m.an && m.an !== ich) return;
-    ({ h: aufHallo, r: aufRaum, b: aufBereit, p: aufStand, w: aufWelt, e: aufEnde, s: aufBau, q: aufBauFrage, a: aufBauAlles, t: aufTrick, k: aufSchnee })[m.a]?.(m); };
+    ({ h: aufHallo, r: aufRaum, b: aufBereit, p: aufStand, w: aufWelt, e: aufEnde, s: aufBau, q: aufBauFrage, a: aufBauAlles, t: aufTrick, k: aufSchnee, v: aufFz, o: aufLos })[m.a]?.(m); };
   const verbinde = c => new Promise(ja => { try { sb ||= window.supabase.createClient(ORT, SCHL, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'snowworks.koop' }, realtime: { params: { eventsPerSecond: 20 } } }); } catch { return ja(false); }
     const k = sb.channel('koop-' + c, { config: { broadcast: { self: false, ack: false } } }); k.on('broadcast', { event: 'k' }, m => { try { empfang(m.payload); } catch (e) { console.warn('Koop', e); } });
     const t = setTimeout(() => ja(false), 12000); k.subscribe(s => { if (s === 'SUBSCRIBED') { clearTimeout(t); kanal = k; ja(true); } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT') { clearTimeout(t); ja(false); } }); });
@@ -43,25 +43,39 @@
     if (v?.m) { const c = m === 'cat' || m === 'raupe', o = c && v.m.seat || [0, .30, -.50]; v.m.updateMatrixWorld(); const w = new THREE.Vector3(...o).applyMatrix4(v.m.matrixWorld), e = new THREE.Euler().setFromQuaternion(v.m.quaternion, 'YXZ'); return { pos: w, yaw: e.y, pitch: e.x, roll: e.z - (c ? 0 : P.steer * .16), pose: 3, faehrt: c ? 2 : 1, lenk: P.steer, size: 1 }; }
     const b = { pos: P.pos, yaw: P.yaw, size: 1.03, pose: 0, amp: 0, phase: G.U.uTime.value }; if (m === 'walk') { const t = P.gang || { v: 0, h: 0, r: 0 }; b.phase = P.bob || 0; b.geht = t.v; b.amp = .55 * G.ss(.12, 1.1, t.v); b.hoch = t.h > .02 ? t.h : 0; b.roll = t.r; return b; }
     if (m === 'wait') { b.pose = 1; return b; } const l = P.lift; if (!l) return b; return { ...b, yaw: l.yaw + (l.kind === 'gondel' && P.seat >= 4 ? PI : 0), pose: l.t === 2 ? 3 : 4, seil: l.t === 0, seat: P.seat, pitch: l.t === 2 ? 0 : -.05 }; };
-  const r3 = x => Math.round(x * 1000) / 1000; let tp, tq, ts;
+  const r3 = x => Math.round(x * 1000) / 1000;
   const packe = () => { const f = meineFigur(); if (!f?.pos) return null; const o = { p: [r3(f.pos.x), r3(f.pos.y), r3(f.pos.z)] }; for (const k of ZAHL) if (typeof f[k] === 'number' && f[k]) o[k] = r3(f[k]); for (const k of FEST) if (typeof f[k] === 'number' && f[k]) o[k] = f[k]; for (const k of JA) if (f[k]) o[k] = 1;
-    const v = P.veh?.[P.mode]; if (v?.m) { tp ||= new THREE.Vector3(); tq ||= new THREE.Quaternion(); ts ||= new THREE.Vector3(); v.m.updateMatrixWorld(); v.m.matrixWorld.decompose(tp, tq, ts); o.f = [P.mode, r3(tp.x), r3(tp.y), r3(tp.z), r3(tq.x), r3(tq.y), r3(tq.z), r3(tq.w)]; } return o; };
+    const v = P.veh?.[P.mode]; if (v?.m) o.f = [P.mode, r3(P.pos.x), r3(P.pos.z), r3(P.yaw), v.drag ? v.kit : -1, v.blade === false ? 0 : 1]; return o; };
+
+  // ---------- Gemeinsame Flotte
+  const FZ = ['alt', 'toeff', 'raupe', 'cat', 'fraese'];
+  const setzKit = (v, k) => { k = Number.isInteger(k) && k >= 0 && G.KITS?.[k] && v.hitch ? k : -1; if ((v.drag ? v.kit : -1) === k) return; try { if (v.drag) { v.m.remove(v.drag); v.drag = null; } v.kit = k; if (k >= 0) { v.dy = v.yaw; G.setDrag(v, Math.max(0, v.wide || 0)); } G.tafeln.depot(); } catch (e) { console.warn('Koop', e); } };
+  const fzFrei = (k, id) => { const v = P.veh?.[k]; if (v && v.fern === id) v.fern = null; };
+  const fzStand = k => { const v = P.veh[k]; return [k, r3(v.x), r3(v.z), r3(v.yaw), v.drag ? v.kit : -1, v.blade === false ? 0 : 1]; };
+  const fzOk = a => Array.isArray(a) && a.length >= 6 && FZ.includes(a[0]) && a.slice(1, 6).every(x => zahl(x, -9000, 9000));
+  const fzSetz = a => { const v = P.veh[a[0]]; v.x = a[1]; v.z = a[2]; v.yaw = a[3]; v.blade = !!a[5]; setzKit(v, a[4]); try { G.rest(v); } catch { } };
+  // Jemand ist ausgestiegen: Das Fahrzeug steht genau dort, wo er es abgestellt hat
+  const aufFz = m => { if (raum?.st !== 'spiel' || !mitglied(m.von) || !fzOk(m.f)) return; const k = m.f[0], v = P.veh[k]; if (P.mode === k || v.fern && v.fern !== m.von) return; v.fern = null; const q = leute.get(m.von); if (q?.fz === k) q.fz = null; fzSetz(m.f); };
+  // Abgestellte Anhänger
+  let losAlt = '';
+  const aufLos = m => { if (raum?.st !== 'spiel' || !mitglied(m.von) || !Array.isArray(m.l) || m.l.length > 12) return; const a = m.l.filter(e => Array.isArray(e) && e.length === 4 && Number.isInteger(e[0]) && G.KITS?.[e[0]] && e.slice(1).every(x => zahl(x, -9000, 9000))); try { G.los.load(a); G.tafeln.depot(); losAlt = JSON.stringify(G.los.pack()); } catch (e) { console.warn('Koop', e); } };
+  { const e0 = G.enter; G.enter = k => { if (G.koopEv && raum?.st === 'spiel') { const v = P.veh?.[k], q = v?.fern && leute.get(v.fern); if (q) return void G.toast(`${q.name} fährt schon damit.`); } return e0(k); }; }
 
   // ---------- Die anderen: Figur, Fahrzeug und Namensschild
   const neuerMensch = (id, n, c) => { const ch = G.CHARAKTER?.[Number.isInteger(c) ? c : 0] || G.CHARAKTER?.[0], look = ch ? ch.mach() : P.look; look.ski = 7; look.schnee = .1;
-    const q = { id, name: name1(n), fig: { pos: new THREE.Vector3(0, -999, 0), look, id: 9600 + (nr++ % 90), size: 1.03, pose: 0, amp: 0 }, a: null, b: null, zuletzt: performance.now(), wagen: {}, fz: null, tafel: null }; leute.set(id, q); return q; };
-  const weg = (q, still) => { leute.delete(q.id); if (q.tafel) { G.scene.remove(q.tafel); q.tafel.material.map?.dispose(); q.tafel.material.dispose(); } for (const w of Object.values(q.wagen)) G.scene.remove(w.m); if (!still && !G.title) G.toast(`${q.name} ist gegangen.`); };
+    const q = { id, name: name1(n), fig: { pos: new THREE.Vector3(0, -999, 0), look, id: 9600 + (nr++ % 90), size: 1.03, pose: 0, amp: 0 }, a: null, b: null, zuletzt: performance.now(), fz: null, tafel: null }; leute.set(id, q); return q; };
+  const weg = (q, still) => { leute.delete(q.id); if (q.tafel) { G.scene.remove(q.tafel); q.tafel.material.map?.dispose(); q.tafel.material.dispose(); } if (q.fz) fzFrei(q.fz, q.id); if (!still && !G.title) G.toast(`${q.name} ist gegangen.`); };
   const gut = f => f && typeof f === 'object' && Array.isArray(f.p) && f.p.length === 3 && f.p.every(x => zahl(x, -9000, 9000)) && ZAHL.every(k => f[k] === undefined || zahl(f[k], -1e7, 1e7)) && FEST.every(k => f[k] === undefined || zahl(f[k], 0, 99))
-    && (f.f === undefined || Array.isArray(f.f) && f.f.length === 8 && typeof f.f[0] === 'string' && f.f[0].length < 12 && f.f.slice(1).every(x => zahl(x, -9000, 9000)));
+    && (f.f === undefined || Array.isArray(f.f) && f.f.length === 6 && FZ.includes(f.f[0]) && f.f.slice(1).every(x => zahl(x, -9000, 9000)));
   // Wer im Raum ist, bekommt beim ersten Stand eine Figur. Fremde werden überhört
   const aufStand = m => { let q = leute.get(m.von); if (!q) { const s = raum?.st === 'spiel' && raum.sp.find(s => s.id === m.von); if (!s) return; q = neuerMensch(s.id, s.n, s.c); } if (!gut(m.f)) return; const t = performance.now(); q.a = q.b; q.b = { t, f: m.f }; q.zuletzt = t; if (m.von === wirt) wirtZeit = t; };
   const lerp = (a, b, u) => a + (b - a) * u;
   const misch = (q, zeit) => { const B = q.b, A = q.a && B.t - q.a.t < 1500 && Math.hypot(B.f.p[0] - q.a.f.p[0], B.f.p[2] - q.a.f.p[2]) < 30 ? q.a : B, u = A === B ? 1 : G.clamp((zeit - A.t) / Math.max(1, B.t - A.t), 0, 1.3), f = q.fig, a = A.f, b = B.f;
     f.pos.set(lerp(a.p[0], b.p[0], u), lerp(a.p[1], b.p[1], u), lerp(a.p[2], b.p[2], u)); for (const k of ZAHL) { const x = a[k] || 0, y = b[k] || 0; f[k] = WINKEL.has(k) ? x + G.angDiff(x, y) * u : lerp(x, y, u); } for (const k of FEST) f[k] = b[k] || 0; f.size ||= 1.03; for (const k of JA) f[k] = !!b[k];
-    // Fahrzeug: eine Kopie vom eigenen Modell (teilt Formen und Farben, kostet fast keinen Speicher), ohne Lampen
-    const k = b.f?.[0], v = k && P.veh?.[k]?.m; if (q.fz && q.fz.k !== k) { q.fz.m.visible = false; q.fz = null; } if (!v) return;
-    let w = q.wagen[k]; if (!w) { try { const c = v.clone(); const L = []; c.traverse(o => { if (o.isLight) L.push(o); }); for (const o of L) o.parent?.remove(o); c.visible = true; G.scene.add(c); w = q.wagen[k] = { k, m: c, q: new THREE.Quaternion(), r: new THREE.Quaternion() }; } catch { return; } }
-    q.fz = w; w.m.visible = true; const af = a.f?.[0] === k ? a.f : b.f, bf = b.f; w.m.position.set(lerp(af[1], bf[1], u), lerp(af[2], bf[2], u), lerp(af[3], bf[3], u)); w.q.set(af[4], af[5], af[6], af[7]).normalize(); w.r.set(bf[4], bf[5], bf[6], bf[7]).normalize(); w.m.quaternion.copy(w.q).slerp(w.r, Math.min(1, u)); };
+    // Gemeinsame Flotte: Jedes Fahrzeug gibt es einmal. Fährt ein anderer, folgt das Fahrzeug hier seinem Stand
+    const k = b.f?.[0]; if (q.fz && q.fz !== k) { fzFrei(q.fz, q.id); q.fz = null; } const v = k && P.veh?.[k]; if (!v) return;
+    if (P.mode === k) { if (q.id < ich) { /* beide gleichzeitig eingestiegen: Einer gibt nach */ try { G.exit(); } catch { } G.toast(`${q.name} war schneller.`); } else return; }
+    q.fz = k; v.fern = q.id; const af = a.f?.[0] === k ? a.f : b.f, bf = b.f; v.x = lerp(af[1], bf[1], u); v.z = lerp(af[2], bf[2], u); v.yaw = af[3] + G.angDiff(af[3], bf[3]) * u; v.blade = !!bf[5]; setzKit(v, bf[4]); try { G.rest(v); } catch { } };
   const schild = q => { if (!q.tafel) { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.font = '600 34px "Barlow Condensed", "Arial Narrow", Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 7; x.strokeStyle = 'rgba(8,16,30,.9)'; x.strokeText(q.name, 128, 34); x.fillStyle = '#fff'; x.fillText(q.name, 128, 34);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; q.tafel = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false })); q.tafel.renderOrder = 5; G.scene.add(q.tafel); }
     const f = q.fig, d = f.pos.distanceTo(G.cam.position), s = G.clamp(d / 12, .5, 3.4); q.tafel.visible = d < 110 && d > 1.2; q.tafel.position.set(f.pos.x, f.pos.y + (q.fz ? 2.5 : f.pose === 3 ? 1.55 : 2.12) + (s - 1) * .18, f.pos.z); q.tafel.scale.set(2.1 * s, .525 * s, 1); };
@@ -105,7 +119,7 @@
   addEventListener('pagehide', () => { if (kanal && rolle) sende('e', { g: rolle === 'wirt' ? 'zu' : 'weg' }); });
 
   // ---------- Gastgeber: Raum führen
-  const raumSenden = an => { if (rolle !== 'wirt' || !raum) return; rT = performance.now(); sende('r', { an, ev: raum.ev, st: raum.st, ph: raum.ph, tg: raum.tg, k: raum.k, h: r3(uhrzeit()), sp: raum.sp.map(s => [s.id, s.n, s.c, s.b ? 1 : 0, s.g ? 1 : 0]), bh: bekannt ? bauH : undefined, wk: raum.wk ? { o: raum.wk.o, i: raum.wk.i, f: raum.wk.f, res: raum.wk.res, l: raum.wk.l } : undefined }); for (const s of raum.sp) namen[s.id] = s.n; neuMalen(); };
+  const raumSenden = an => { if (rolle !== 'wirt' || !raum) return; rT = performance.now(); sende('r', { an, ev: raum.ev, st: raum.st, ph: raum.ph, tg: raum.tg, k: raum.k, h: r3(uhrzeit()), sp: raum.sp.map(s => [s.id, s.n, s.c, s.b ? 1 : 0, s.g ? 1 : 0]), bh: bekannt ? bauH : undefined, fl: bekannt ? FZ.map(k => [...fzStand(k), P.mode === k ? ich : P.veh[k].fern || '']) : undefined, wk: raum.wk ? { o: raum.wk.o, i: raum.wk.i, f: raum.wk.f, res: raum.wk.res, l: raum.wk.l } : undefined }); for (const s of raum.sp) namen[s.id] = s.n; neuMalen(); };
   const eindeutig = n => { let m = n, i = 2; while (raum.sp.some(s => s.n === m)) m = `${n.slice(0, 13)} ${i++}`; return m; };
   const raus = (s, grund) => { if (!raum) return; raum.sp = raum.sp.filter(q => q !== s); if (grund) sende('e', { an: s.id, g: grund }); const q = leute.get(s.id); if (q) weg(q, true); if (!G.title && raum.st === 'spiel') G.toast(`${s.n} ist gegangen.`); const w = raum.wk; if (w && !w.f && !mitglied(wkDran(w))) return wkWeiter(); raumSenden(); pruefe(); };
   const phase = (ph, alt = { ...raum }) => { raum.ph = ph; raum.k++; for (const s of raum.sp) s.b = 0; meinB = false; raum.tg = ph === 'wett' ? 2 : 1; raum.h = ph === 'wett' ? WETT : VON; raum.hT = performance.now(); raumSenden(); wechsel(alt); if (ph === 'nacht') setTimeout(() => { if (rolle === 'wirt' && raum?.ph === 'nacht') phase('wett'); }, 7000); };
@@ -129,6 +143,7 @@
     if (!sp.some(s => s.id === ich)) { if (raum) ende('Du bist nicht mehr im Raum.'); return; }
     wirt = m.von; wirtZeit = performance.now(); const alt = raum, k = Number.isInteger(m.k) ? m.k : 0; if (!alt || alt.k !== k) meinB = false;
     raum = { ev: m.ev, st: m.st, ph: ['bau', 'nacht', 'wett'].includes(m.ph) ? m.ph : 'bau', tg: m.tg === 2 ? 2 : 1, k, h: zahl(m.h, 0, 24) ? m.h : VON, hT: performance.now(), sp, wk: wkLies(m.wk) }; for (const s of sp) namen[s.id] = s.n;
+    if (bekannt && Array.isArray(m.fl)) for (const a of m.fl.slice(0, 8)) { if (!fzOk(a) || a[6]) continue; const k = a[0], v = P.veh[k]; if (v.fern || P.mode === k) { flF[k] = 0; continue; } if (Math.hypot(v.x - a[1], v.z - a[2]) < .7 && (v.drag ? v.kit : -1) === a[4]) { flF[k] = 0; continue; } if ((flF[k] = (flF[k] || 0) + 1) >= 2) { flF[k] = 0; fzSetz(a); } }
     if (bekannt && typeof m.bh === 'string') { if (m.bh === bauH) bauFalsch = 0; else if (++bauFalsch >= 3 && performance.now() - bauFrage > 6000) { bauFrage = performance.now(); sende('q', {}); } }
     for (const q of [...leute.values()]) if (!sp.some(s => s.id === q.id)) { weg(q, true); if (!G.title) G.toast(`${q.name} ist gegangen.`); }
     wechsel(alt); wkLokal(); neuMalen(); };
@@ -155,7 +170,7 @@
   // Alle Geräte reagieren gleich auf einen Wechsel: Der Gastgeber ruft es selber auf, die anderen, wenn der neue Raum ankommt
   const wechsel = alt => { if (!raum) return; const a = alt || {};
     if (raum.st === 'laden' && a.st !== 'laden') { try { if (ui.open) ui.close(); } catch { } if (!weltDa) decke('Koop', 'Der Berg wird vorbereitet …'); wT = performance.now(); }
-    if (raum.st === 'spiel' && a.st !== 'spiel') { if (!weltDa || !geladen) return; try { if (G.imMenu) G.modus(false); if (ui.open) ui.close(); } catch { } $('koopV')?.remove(); G.koopEv.still = 0; G.freeze = G.paused = false; platz(); try { $('toasts').textContent = ''; } catch { } try { bauMerk(packAlles()); schneeMerk(); } catch (e) { console.warn('Koop', e); } anzeige(); ui.top(); ui.tasks(true); G.toast(`Es ist ${VON} Uhr. ${EVENTS[raum.ev].bau} Bauzeit bis ${BIS} Uhr.`, 'good'); if (!touch) G.mausFangen?.(); return; }
+    if (raum.st === 'spiel' && a.st !== 'spiel') { if (!weltDa || !geladen) return; try { if (G.imMenu) G.modus(false); if (ui.open) ui.close(); } catch { } $('koopV')?.remove(); G.koopEv.still = 0; G.freeze = G.paused = false; platz(); try { $('toasts').textContent = ''; } catch { } try { bauMerk(packAlles()); schneeMerk(); losAlt = JSON.stringify(G.los.pack()); } catch (e) { console.warn('Koop', e); } anzeige(); ui.top(); ui.tasks(true); G.toast(`Es ist ${VON} Uhr. ${EVENTS[raum.ev].bau} Bauzeit bis ${BIS} Uhr.`, 'good'); if (!touch) G.mausFangen?.(); return; }
     if (raum.st === 'spiel' && a.ph !== raum.ph) { if (raum.ph === 'nacht') { try { if (G.imMenu) G.modus(false); if (ui.open) ui.close(); } catch { } G.freeze = G.paused = true; decke('Gute Nacht', 'Der Tag ist vorbei. Morgen ist der Wettbewerb.'); }
       if (raum.ph === 'wett') { try { if (G.imMenu) G.modus(false); if (ui.open) ui.close(); } catch { } $('koopV')?.remove(); G.freeze = G.paused = false; platz(); anzeige(); ui.tasks(true); G.toast('Guten Morgen! Heute ist der Wettbewerb. Gleich geht es los.', 'good'); if (!touch) G.mausFangen?.(); if (rolle === 'wirt') setTimeout(wkStart, 6000); } } };
 
@@ -185,7 +200,7 @@
   const packAlles = () => { const t = G.tafeln.pack(); return { park: G.park.pack(), p: t.p, n: t.n, f: t.f, w: t.w, s: t.s }; };
   const rein = a => a.map(x => typeof x === 'string' ? x.replace(BOESE, '') : x), schl = a => JSON.stringify(rein(a));
   const tupelOk = a => Array.isArray(a) && a.length >= 2 && a.length <= 12 && a.every(x => x === null || typeof x === 'number' && Number.isFinite(x) && Math.abs(x) < 9000 || typeof x === 'string' && x.length <= 40);
-  let bekannt = null, bauH = '', bauFalsch = 0, bauFrage = 0;
+  let bekannt = null, bauH = '', bauFalsch = 0, bauFrage = 0; const flF = {};
   const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h; };
   const bauMerk = z => { bekannt = {}; let h = ''; for (const c in SAMM) { const K = z[c].map(schl); bekannt[c] = new Set(K); let q = 0; for (const k of K) q = (q + hash(k)) >>> 0; h += `${K.length}.${q.toString(36)} `; } bauH = h; };
   // Eigene Änderungen finden und melden
@@ -242,13 +257,14 @@
     return { o: w.o, i: w.i, f: w.f ? 1 : 0, res, l: Array.isArray(w.l) && typeof w.l[0] === 'string' ? [w.l[0], zahl(w.l[1], 0, 20000) ? Math.round(w.l[1]) : 0] : null }; };
 
   // ---------- Takt: Raum senden (Gastgeber), sich melden (alle anderen), Stand senden, Stille bemerken
-  let letzter = '', gesendet = 0, tick = 0, bauT = 0, schneeT = 0;
+  let letzter = '', gesendet = 0, tick = 0, bauT = 0, schneeT = 0, fzIn = '';
   setInterval(() => { if (!kanal || !rolle) return; const t = performance.now(); if (t - tick > 2500) { /* die Seite stand still (Laden, anderer Tab, Handy gesperrt): Die Stille der anderen zählt erst ab jetzt */ for (const q of leute.values()) q.zuletzt = Math.max(q.zuletzt, t - 2000); if (raum) for (const s of raum.sp) s.zuletzt = Math.max(s.zuletzt || 0, t - 2000); wirtZeit = Math.max(wirtZeit, t - 2000); } tick = t;
     if (rolle === 'wirt' && raum) { for (const s of [...raum.sp]) if (s.id !== ich && t - s.zuletzt > (raum.st === 'laden' && !s.g ? LADEN : STILL)) raus(s, raum.st === 'laden' && !s.g ? 'langsam' : 'still'); if (!raum) return; if (t - rT > 2000) raumSenden(); pruefe(); }
     if (rolle === 'gast') { if (wirt && raum && t - wirtZeit > STILL + 6000) return ende('Die Verbindung zum Gastgeber ist abgebrochen.'); if (raum && t - bT > 2000) { bT = t; sende('b', { b: meinB ? 1 : 0, g: geladen ? 1 : 0, k: raum.k }); } if (raum?.st === 'laden' && !weltDa && t - wT > 4000) { wT = t; hallo(wirt, 1); } }
     if (!raum || raum.st !== 'spiel' || !geladen || G.title || G.stop) return;
     if (t - schneeT > 400) { schneeT = t; try { schneeAbgleich(); } catch (e) { console.warn('Koop', e); } }
-    if (t - bauT > 500) { bauT = t; try { bauAbgleich(); } catch (e) { console.warn('Koop', e); } if (raum.ph === 'wett') { const w = raum.wk; if (rolle === 'wirt' && w && !w.f && t - w.t0 > FRIST + 8000) wkEintrag(wkDran(w), 0); try { ui.tasks(); } catch { } } }
+    if (t - bauT > 500) { bauT = t; try { bauAbgleich(); const l = JSON.stringify(G.los.pack()); if (l !== losAlt) { losAlt = l; sende('o', { l: G.los.pack() }); } } catch (e) { console.warn('Koop', e); } if (raum.ph === 'wett') { const w = raum.wk; if (rolle === 'wirt' && w && !w.f && t - w.t0 > FRIST + 8000) wkEintrag(wkDran(w), 0); try { ui.tasks(); } catch { } } }
+    { const k = FZ.includes(P.mode) ? P.mode : ''; if (fzIn && fzIn !== k) { try { sende('v', { f: fzStand(fzIn) }); } catch { } } fzIn = k; }
     let f = null; try { f = packe(); } catch { } if (f) { const s = JSON.stringify(f); if (s !== letzter || t - gesendet > 1000) { letzter = s; gesendet = t; sende('p', { f }); } } }, TAKT);
 
   // ---------- Fenster: Koop-Menü und Vorraum auf der Titelseite, Event-Fenster im Spiel. Alle im blauen Stil der anderen Fenster
@@ -277,5 +293,5 @@
   // Titelseite: ein eigener Eintrag unter dem Freispiel
   { const f = $('frei'); if (f) { const k = document.createElement('button'); k.id = 'koopK'; k.innerHTML = 'Koop<small>Zusammen mit Freunden, ein Versuch</small>'; k.onclick = () => { try { G.audio.start(); } catch { } menu(); }; f.after(k); } }
 
-  G.koop = { rolle: () => rolle, code: () => code, raum: () => raum && { ...raum, h: uhrzeit(), sp: raum.sp.map(s => ({ ...s, b: s.id === ich && rolle === 'gast' ? (meinB ? 1 : 0) : s.b })) }, leute: () => [...leute.values()].map(q => ({ name: q.name, x: q.fig.pos.x, y: q.fig.pos.y, z: q.fig.pos.z, fahrzeug: q.fz?.k || '', pose: q.fig.pose })), eroeffnen, beitreten, bereit: setzBereit, verlassen, menu, bau: () => bauH, fenster: () => G.koopEv ? evFenster() : raum ? vorraum() : menu() };
+  G.koop = { rolle: () => rolle, code: () => code, raum: () => raum && { ...raum, h: uhrzeit(), sp: raum.sp.map(s => ({ ...s, b: s.id === ich && rolle === 'gast' ? (meinB ? 1 : 0) : s.b })) }, leute: () => [...leute.values()].map(q => ({ name: q.name, x: q.fig.pos.x, y: q.fig.pos.y, z: q.fig.pos.z, fahrzeug: q.fz || '', pose: q.fig.pose })), eroeffnen, beitreten, bereit: setzBereit, verlassen, menu, bau: () => bauH, fenster: () => G.koopEv ? evFenster() : raum ? vorraum() : menu() };
 }

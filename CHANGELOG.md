@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.0 – 01.01.2027
+
+- Koop: gemeinsame Flotte. Jedes Fahrzeug gibt es nur noch einmal für alle. Fährt jemand damit, sehen es die anderen an seinem Ort, und einsteigen geht erst wieder, wenn er ausgestiegen ist. Steigen zwei im selben Augenblick ein, bekommt es einer.
+- Anhänger gehören dazu: angehängte, am Berg abgestellte und die im Unterstand sind für alle gleich.
+- Steht ein Fahrzeug bei jemandem einmal falsch, gleicht es sich nach ein paar Sekunden am Stand des Gastgebers an.
+- Noch nicht gemeinsam: Rettungsschlitten, Verwehungen, die Pflugbreite am Pistenfahrzeug.
+
 ## 21.9 – 01.01.2027
 
 - Koop-Menü: vierte Karte «Rettungstag» (folgt), die Events stehen jetzt in zwei Reihen.
