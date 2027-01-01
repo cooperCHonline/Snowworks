@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.6 – 1.01.2027
+
+- Koop: Mitspieler und ihre Fahrzeuge bewegen sich flüssig statt ruckartig (Sendezeit, Puffer, weiche Kurve)
+- Koop: Wer Lift fährt, sitzt bei den anderen im Sessel oder am Bügel statt daneben in der Luft
+
 ## 22.5 – 01.01.2027
 
 - Koop, Funpark: «Bereit» geht in der Bauzeit erst, wenn eine fahrbare Strecke steht: mindestens eine Schanze und oberhalb ein gespurter Anlauf mit Gefälle. Sonst steht in der Aufgabenliste und im Event-Fenster, was noch fehlt. Der Startpunkt ist mit «Start» markiert.
