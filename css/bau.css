@@ -186,3 +186,13 @@ body.bergan #drehen,body.bau #drehen{display:none!important}
 #bau section.eng .text{font-size:clamp(15px,2.05vh,20px);line-height:1.3}#bau section.eng dl{margin-top:10px;gap:4px}#bau section.eng dl div{font-size:clamp(14px,1.9vh,18px)}#bau section.eng .kauf,#bau section.eng .zust{margin-top:12px;padding-block:6px}#bau section.eng .foe{margin-top:6px}
 /* Menschen: Kopf muss ganz drauf sein */
 #bau .ka img[data-pic=technik],#bau .ka img[data-pic=patrouille],#bau .ka img[data-pic=fahrer]{object-position:50% 16%}
+
+/* Freispiel: sechs Karten in drei Spalten, Tageszeit mit Erklärung (freispiel.js) */
+#modal.arbeit #panel.arbeit .jobs.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+#modal.arbeit #panel.arbeit .jobs.fstart em{color:#dfe8f2}
+#modal.arbeit #panel.arbeit footer button[data-z]{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:40px;padding:2px 0 5px;text-align:left}
+#modal.arbeit #panel.arbeit footer button[data-z] b{font:inherit;letter-spacing:inherit}
+#modal.arbeit #panel.arbeit footer button[data-z] small{font:600 12.5px/1.1 Barlow,Arial,sans-serif;text-transform:none;letter-spacing:0;color:#9fb2c8}
+#modal.arbeit #panel.arbeit footer button[data-z].an{color:#fff;opacity:1;box-shadow:inset 0 -3px var(--g)}
+#modal.arbeit #panel.arbeit footer button[data-z].an small{color:#dfe8f2}
+@media (orientation:portrait) and (max-width:1100px){#modal.arbeit #panel.arbeit .jobs.drei{grid-template-columns:repeat(2,minmax(0,1fr))}}
