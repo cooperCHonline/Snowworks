@@ -53,11 +53,8 @@
   const netz = B => { const m = new THREE.Mesh(B.geo(), stoff()); m.castShadow = !G.mini; m.receiveShadow = true; return m; };
   // Samichlaus, Schmutzli und Esel sind fertige 3D-Modelle: je ein Netz mit eigener Textur (img/modell/<name>.glb), nicht mehr Figur plus aufgesetzte Teile.
   // Das fand Cooper schrecklich («nicht angezogen, sondern draufgesetzt»). Gemacht aus einem Game-Grafik-Bild über Higgsfield 3D, verkleinert mit spiel/werk/glb.sh.
-  // Geladen wird erst, wenn der Tag da ist (js/gltf.js = GLTF-Lader von three.js). h = Höhe in Metern, dreh = Drehung, falls das Modell nicht nach +z schaut
-  const MOD = { samichlaus: { h: 2.16 }, schmutzli: { h: 1.86, hell: .3 }, esel: { h: 1.52 } }, fertig = {}; let lader = null;
-  const modell = (k, dann) => { if (fertig[k]) return dann(fertig[k].clone()); (lader ||= import(new URL('js/gltf.js', document.baseURI).href).then(m => new m.GLTFLoader())).then(L => L.load(`${G.imgBase || 'img/'}modell/${k}.glb?v=1`, g => {
-    const o = g.scene, b = new THREE.Box3().setFromObject(o), s = MOD[k].h / (b.max.y - b.min.y), w = new THREE.Group(); o.scale.setScalar(s); o.position.set(-(b.min.x + b.max.x) / 2 * s, -b.min.y * s, -(b.min.z + b.max.z) / 2 * s); o.rotation.y = MOD[k].dreh || 0;
-    o.traverse(m => { if (!m.isMesh) return; m.castShadow = !G.mini; const a = m.material; m.material = new THREE.MeshStandardMaterial({ map: a.map, roughness: .94, metalness: 0, ...(MOD[k].hell ? { emissive: 0xffffff, emissiveMap: a.map, emissiveIntensity: MOD[k].hell } : {}) }); a.dispose?.(); }); w.add(o); fertig[k] = w; dann(w.clone()); })).catch(e => console.warn('Modell', k, e)); };
+  // Geladen wird erst, wenn der Tag da ist. h = Höhe in Metern
+  const MOD = { samichlaus: { h: 2.16 }, schmutzli: { h: 1.86, hell: .3 }, esel: { h: 1.52 } }, modell = (k, dann) => G.modell(k, dann, MOD[k]); // Lader: modelle.js
 
   // ---------- Wer heute wo steht: [x, z]. Blick zum Platz, wer näher als 9 m kommt, wird angeschaut
   const ORT = { samichlaus: [-4.0, 45.0], schmutzli: [-5.9, 45.8], anna: [-1.4, 46.3], hotelier: [-4.2, 45.1] }, BLICK = -1.98, ESEL = [-8.2, 46.5, -2.25];
