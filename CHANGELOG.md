@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.5 – 01.01.2027
+
+- Koop, Funpark: «Bereit» geht in der Bauzeit erst, wenn eine fahrbare Strecke steht: mindestens eine Schanze und oberhalb ein gespurter Anlauf mit Gefälle. Sonst steht in der Aufgabenliste und im Event-Fenster, was noch fehlt. Der Startpunkt ist mit «Start» markiert.
+- Koop, Wettbewerb: grosse Ansage in der Bildmitte. Wer dran ist, sieht «Du bist dran!» und steht am Start. Der Nächste sieht «Mach dich bereit». In der Aufgabenliste steht, wer als Nächster an den Start kommt.
+
 ## 22.4 – 01.01.2027
 
 - Ski fahren: Stürze sind jetzt gerechnet. Du überschlägst dich je nach Tempo, rutschst den Hang hinunter, bis der Schnee dich bremst, stützt dich ab, stehst quer zum Hang auf und klopfst den Schnee ab. Dann geht es weiter. Mit einer Richtungstaste stehst du schneller auf
