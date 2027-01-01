@@ -1,7 +1,7 @@
-// Weiterspielen genau dort, wo man aufgehört hat: Uhrzeit, Gäste, Kasse, Lifte, Schneehaufen, Fahrzeug und eigener Platz. Dazu das Datum: Tag 1 ist der 1. November
+// Weiterspielen genau dort, wo man aufgehört hat: Uhrzeit, Gäste, Kasse, Lifte, Schneehaufen, Fahrzeug und eigener Platz. Dazu das Datum: Tag 1 ist der 1. Dezember (Kalender der Saison: saison.js)
 {
   const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'], LANG = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], TAG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
-  G.datum = (tag = G.day, lang = false) => { let m = 10, d = tag; while (d > LANG[m]) { d -= LANG[m]; m = (m + 1) % 12; } const w = TAG[(tag - 1) % 7]; return `${lang ? w : w.slice(0, 2)}, ${d}. ${MON[m]}`; };
+  G.datum = (tag = G.day, lang = false) => { let m = 11, d = tag; while (d > LANG[m]) { d -= LANG[m]; m = (m + 1) % 12; } const w = TAG[(tag - 1) % 7]; return `${lang ? w : w.slice(0, 2)}, ${d}. ${MON[m]}`; };
 
   const f = (v, n = 2) => +(+v).toFixed(n), P = G.player;
   G.jetztRaus = () => { if (G.title || !P.pos) return undefined; const S = G.stat, dr = G.garage?.draussen?.(), v = dr && P.veh[dr], da = P.mode === 'ride' || P.mode === 'wait' ? P.lift.loadPos : P.pos;
