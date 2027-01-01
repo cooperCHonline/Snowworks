@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.7 – 01.01.2027
+
+- Handy und Tablet: Die Sparstufe der Grafik (nach einem Absturz) gilt nur noch bis zum nächsten Start. Jeder neue Start beginnt wieder mit normaler Grafik
+
 ## 23.6 – 01.01.2027
 
 - Koop am PC: Beim Start vom Event öffnete sich sofort das Menü. Behoben
