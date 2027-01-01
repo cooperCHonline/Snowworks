@@ -11,13 +11,13 @@ const D={
  hoch:{a:1400/2476,lx:.10,ly:.42,boden:.46,sonne:[1.0,.300,.30],licht:[.2186,.5475,.03],rand:.383,z:[[.375,.008],[.43,.013],[.55,.02],[.69,.036],[.82,.052],[1.04,.08]],
   seil:[[[.375,.3695],[.39,.3645],[.407,.3585],[.43,.3583],[.45,.3595],[.475,.3625],[.50,.3630],[.525,.3625],[.55,.3610],[.575,.3588],[.60,.3560],[.625,.3525],[.64,.3490],[.675,.3444],[.70,.3425],[.725,.3402],[.75,.3380],[.775,.3350],[.80,.3310],[.85,.3230],[.90,.3135],[.95,.3037],[1.0,.2937],[1.08,.277]],
    [[.375,.3702],[.40,.3658],[.42,.3620],[.44,.3620],[.45,.3626],[.475,.3658],[.50,.3672],[.525,.3674],[.55,.3667],[.575,.3653],[.60,.3632],[.625,.3600],[.65,.3570],[.675,.3540],[.70,.3506],[.75,.3467],[.80,.3420],[.85,.3344],[.90,.3263],[.95,.3184],[1.0,.3100],[1.08,.297]]]}};
-let n='',B,W=0,H=0,im,cv,x,q=1,mx=0,my=0,sx=0,sy=0,last=0,aus=false,T=9,tempo=0,gut=0,vor=0,gemalt=false;const K=[new Image(),null];
+let mw=0,mh=0,n='',B,W=0,H=0,im,cv,x,q=1,mx=0,my=0,sx=0,sy=0,last=0,aus=false,T=9,tempo=0,gut=0,vor=0,gemalt=false;const K=[new Image(),null];
 const spielt=()=>typeof G!=='undefined'&&G.title===false,zw=(P,v,i=0,j=1)=>{let a=0;while(a<P.length-2&&P[a+1][i]<=v)a++;const A=P[a],C=P[a+1],k=Math.max(0,Math.min(1,(v-A[i])/(C[i]-A[i])));return A[j]+(C[j]-A[j])*k};
 const weg=()=>{if(aus)return;aus=true;removeEventListener('resize',auf);tb.classList.add('weg');setTimeout(()=>{tb.hidden=true;bn.textContent='';if(cv)cv.width=cv.height=1},400)};
 const fehlt=()=>{window.titelbildDa=false;weg()};
 // Weg am Seil in Kabinenhöhen messen: weit weg fahren die Gondeln langsamer und enger, wie in echt
 for(const k in D)D[k].bahn=D[k].seil.map(P=>{const S=[],E=P[P.length-1][0];let s=0,ox=P[0][0],oy=P[0][1];for(let i=0;i<=160;i++){const X=P[0][0]+(E-P[0][0])*i/160,Y=zw(P,X),z=zw(D[k].z,X);s+=Math.hypot((X-ox)*D[k].a,Y-oy)/z;ox=X;oy=Y;S.push([s,X,Y,z])}return S});
-const auf=()=>{if(aus)return;const w=innerWidth,h=innerHeight,m=h>w*1.05?'hoch':'quer';
+const auf=()=>{if(aus)return;const w=mw=innerWidth,h=mh=innerHeight,m=h>w*1.05?'hoch':'quer';
  if(m!==n){n=m;B=D[m];bn.textContent='';im=new Image();im.alt='';im.style.cssText='left:0;top:0;width:100%;height:100%';im.onload=()=>{if(m===n){tb.classList.add('da');window.titelbildDa=!aus}};im.onerror=()=>{if(m===n)fehlt()};
   const px=Math.max(w,h*B.a)*Math.min(devicePixelRatio||1,2);im.src=ORT+m+(px<(m==='hoch'?1000:1700)||Math.min(w,h)<520?'_m':'')+'.jpg'+V;bn.append(im);cv=document.createElement('canvas');cv.style.cssText='left:0;top:0;width:100%;height:100%';bn.append(cv);x=cv.getContext('2d')}
  H=Math.max(h,w/B.a)*1.03;W=H*B.a;bn.style.cssText=`width:${W}px;height:${H}px;left:${(w-W)*B.lx}px;top:${(h-H)*B.ly}px`;q=Math.min(devicePixelRatio||1,Math.max(1,1800/Math.max(W,H)));cv.width=W*q;cv.height=H*q;gemalt=false};
@@ -34,7 +34,7 @@ const GR=[.52,.045]; // Aufhängepunkt der Kabine im Bild gondel.webp
 // Beim Laden steht das Bild still, das Gerät hat dann genug zu tun. Bewegt wird erst, wenn 25 Bilder nacheinander flüssig kamen, und dann sanft vom gleichen Bild aus
 const laedt=()=>{const l=document.getElementById('load');return!!l&&!l.hidden};
 const setz=()=>{const k=1.012+.010*Math.sin(T*.05);bn.style.transform=`translate3d(${(-sx*.006*W).toFixed(2)}px,${(-sy*.004*W).toFixed(2)}px,0) scale(${k.toFixed(4)})`;mal(T)};
-const lauf=z=>{if(aus)return;if(spielt())return weg();requestAnimationFrame(lauf);if(!cv)return;const d=z-vor;vor=z;
+const lauf=z=>{if(aus)return;if(spielt())return weg();requestAnimationFrame(lauf);if(innerHeight!==mh||innerWidth!==mw)auf();/* das iPhone meldet die neue Höhe nicht immer */if(!cv)return;const d=z-vor;vor=z;
  if(!tempo){if(!gemalt&&K[0].complete&&im.complete){gemalt=true;setz()}gut=!laedt()&&!ruhig&&!document.hidden&&d<45?gut+1:0;if(gut<25)return;tempo=.001;last=z;return}
  if(z-last<31)return;const dt=Math.min(.05,(z-last)/1000);last=z;tempo=Math.min(1,tempo+dt/1.8);T+=dt*tempo;sx+=((mx||Math.sin(T*.16)*.7)-sx)*.05*tempo;sy+=((my||Math.sin(T*.11)*.5)-sy)*.05*tempo;setz()};
 window.titelbildLage=()=>({T,tempo,gemalt});

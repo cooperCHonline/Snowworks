@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.2 – 01.01.2027
+
+- iPhone-App: Der Knopf «Anmelden» steht frei unter der Uhrzeile, das Titelbild reicht bis ganz unten
+
 ## 19.1 – 1.01.2027
 
 - Flüssiger: Figuren in der Ferne werden sparsamer gezeichnet. Du siehst keinen Unterschied, aber es sind rund 1,8 Millionen Dreiecke weniger pro Bild
