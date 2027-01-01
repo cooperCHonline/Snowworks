@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.8 – 1.01.2027
+
+- Neues Koop-Event Skirennen: Steckt zusammen den Lauf aus (Knopf «Tor setzen» oder E), dann fährt jeder gegen die Uhr, so oft er will. Ein verpasstes Tor gibt 2 Sekunden Strafe, die beste Zeit gewinnt. Dauert etwa 7 Minuten
+- Neues Koop-Event Es hat geschneit: Viel Neuschnee am Berg. Spurt zusammen die Pisten und räumt die Wege im Dorf, bevor um 9 Uhr geöffnet wird. Jeder sitzt sofort in einem Fahrzeug. Dauert 6 Minuten
+
 ## 24.7 – 01.01.2027
 
 - Abendaufträge: Skiservice und Abfall kommen nur noch alle 3 bis 4 Tage und immer abwechselnd. Auch Tanken, Tafel und Fundsachen wiederholen sich frühestens nach 3 Tagen
