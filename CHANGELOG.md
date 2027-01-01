@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.1 – 01.01.2027
+
+- Familien und Freunde bleiben zusammen: Sie nehmen denselben Lift und dieselbe Piste, warten unten und oben aufeinander, und wenn jemand stürzt, halten die anderen an. Holt jemand etwas am Kiosk, wartet der Rest in der Nähe
+
 ## 20.0 – 01.01.2027
 
 - Das Ladebild «Berg wird vorbereitet» erscheint nur noch, wenn die Vorbereitung länger als 2 Sekunden dauert. Geht es schneller, bleibt das Bild kurz dunkel, dann beginnt der Anflug.
