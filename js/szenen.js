@@ -32,7 +32,7 @@
   // ---------- Haltungen: werden in people.js nach der normalen Haltung dazugemischt. q siehe pose()
   const hocke = (q, k) => { q.h[1] -= .30 * k; q.h[2] -= .10 * k; q.hr[0] += .45 * k; q.c[0] += .55 * k; q.hd[0] -= .25 * k; }, zu = (a, b, k) => a.map((v, i) => v + ((b[i] ?? 0) - v) * k);
   const arme = (q, l, r, k = 1) => { q.hand = null; q.a[0] = zu(q.a[0], l, k); q.a[1] = zu(q.a[1], r, k); };
-  const UM = { skian: 1, skiaus: 1, angezogen: 1, helfen: 1 }; G.spielPose = (q, g, t) => { if (UM[g.spiel.p]) return G.umziehPose(q, g, t); const z = g.spiel, k = z.k ?? 1, n = (g.id * 37 % 101) / 101, s1 = Math.sin(t * (2.1 + n)), s2 = Math.sin(t * (3.3 + n) + n * 9); q.p = q.p || [];
+  const UM = { skian: 1, skiaus: 1, angezogen: 1, helfen: 1 }; G.spielPose = (q, g, t) => { if (g.spiel.p === 'sturz') return G.sturzPose(q, g, t); if (UM[g.spiel.p]) return G.umziehPose(q, g, t); const z = g.spiel, k = z.k ?? 1, n = (g.id * 37 % 101) / 101, s1 = Math.sin(t * (2.1 + n)), s2 = Math.sin(t * (3.3 + n) + n * 9); q.p = q.p || [];
     switch (z.p) {
       case 'buecken': hocke(q, k); q.hand = [[-.11, lerp(.95, .34, k), .40], [.11, lerp(.95, .34, k), .40]]; break;
       case 'kneten': { const d = .045 + .02 * Math.sin(t * 9); q.c[0] += .08; q.hd[0] += .18; q.hand = [[-d, 1.10, .30], [d, 1.10 + .02 * s2, .30]]; break; }

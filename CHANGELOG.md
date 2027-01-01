@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.4 – 01.01.2027
+
+- Ski fahren: Stürze sind jetzt gerechnet. Du überschlägst dich je nach Tempo, rutschst den Hang hinunter, bis der Schnee dich bremst, stützt dich ab, stehst quer zum Hang auf und klopfst den Schnee ab. Dann geht es weiter. Mit einer Richtungstaste stehst du schneller auf
+
 ## 22.3 – 01.01.2027
 
 - Ski fahren: Beim Bremsen kreuzen sich die Ski nicht mehr. Wer schnell ist, stellt sie parallel quer und bleibt so bis zum Stillstand, wer langsam ist, bremst im Pflug. Am Computer stehen Ski, Sprung und Trick unten nebeneinander statt als Turm vor der Figur
