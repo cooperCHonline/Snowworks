@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.9 – 1.01.2027
+
+- Koop: Rückfrage vor dem Verlassen eines laufenden Events (Achtung: Du kannst danach nicht mehr zurückkehren)
+
 ## 22.8 – 01.01.2027
 
 - Koop: neues Event «Rettungstag». Von 12 bis 16 Uhr liegen überall am Berg Verletzte, immer zwei pro Spieler. Jeder startet auf dem eigenen Töff mit Rettungsschlitten. Wer bringt am meisten Punkte zur Sanität im Tal?
