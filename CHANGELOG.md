@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.0 – 1.01.2027
+
+- Koop, Rettungstag: Dauert jetzt gut 5 Minuten statt 17. Die Uhr läuft in diesem Event schneller (12 bis 16 Uhr), das steht auch im Erklärfenster
+
 ## 23.9 – 01.01.2027
 
 - Am PC: Die Feierabend-Seite nutzt den ganzen Bildschirm, «Weiter» ist unten rechts. In Gesprächen steht «Weiter (E)» auf dem Knopf, und Enter geht auch.
