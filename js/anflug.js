@@ -36,10 +36,10 @@
     n.classList.toggle('gleich', v.n < 4); n.classList.toggle('zu', !!v.innen && t > T1 - .14 && t < T1 + .12); return true; };
   // Du selbst bist von aussen zu sehen
   const g1 = G.playerFigure; G.playerFigure = () => !v ? g1() : !v.fig ? null : v.fuss ? (g1(), { pos: P.pos, yaw: P.yaw, look: P.look, size: 1.03, pose: 0, amp: 0, phase: G.U.uTime.value, nah: true, id: 3 }) : g1();
-  const weg = e => { if (!v) return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && performance.now() - v.s > 350) ende(); }; n.addEventListener('pointerdown', weg); addEventListener('keydown', weg, true);
+  const weg = e => { if (!v) return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && !v.wartet && (e.timeStamp || performance.now()) - v.s > 350) ende(); /* zählt, wann gedrückt wurde: Was während des Ladebilds getippt wurde, überspringt nichts */ }; n.addEventListener('pointerdown', weg); addEventListener('keydown', weg, true);
 
   // ---------- Einhängen. Meldungen und die Arbeitswahl vom Freispiel warten, bis du da bist
   const t1 = G.toast; G.toast = (...a) => halt ? void halt.push(a) : t1(...a); const a1 = ui.arbeit; ui.arbeit = () => { if (v) v.danach = () => a1.call(ui); else a1.call(ui); };
   const b1 = G.begin; G.begin = sv => { if (!sv || G.fast || ruhig.matches || Q.has('test') && !G.anflugTest) return b1(sv); halt = []; try { b1(sv); start(); } catch (e) { const T = halt; halt = v = null; for (const a of T) G.toast(...a); throw e; } };
-  G.anflug = { an: () => !!v, zeit(t) { if (v) { v.t = t; v.steht = 1; } }, los() { halt = []; start(); }, aus() { if (v) ende(); }, plan: () => v };
+  G.anflug = { an: () => !!v, zeit(t) { if (v) { v.t = t; v.steht = 1; } }, /* warte: der Flug steht still und lässt sich nicht überspringen (warmlauf.js bereitet den Berg vor), weiter: jetzt von vorn fliegen */ warte(nah) { if (v) { v.t = nah && v.E ? (v.innen ? T1 + .2 : T2 - .02) : 0; /* nah: die Kamera steht schon fast bei dir, so wird vorbereitet, was du gleich siehst */ v.steht = v.wartet = 1; v.s = performance.now(); } }, weiter() { if (v) { v.steht = v.wartet = 0; v.t = 0; v.n = 0; v.l = v.s = performance.now(); } }, los() { halt = []; start(); }, aus() { if (v) ende(); }, plan: () => v };
 }
