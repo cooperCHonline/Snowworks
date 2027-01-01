@@ -9,7 +9,7 @@
   const im = (b, x, z, m) => { const a = x - b.x, d = z - b.z; return Math.abs(a * b.c - d * b.s) < b.hw + m && Math.abs(a * b.s + d * b.c) < b.hd + m; };
   // Drinnen: Stube, Zentrale, Garage, Unterstand und die grossen Stationen
   const gross = (l, r) => /sessel4|gondel/.test(l.kind) && [l.a, l.b].some(a => Math.hypot(a.x - P.pos.x, a.z - P.pos.z) < r);
-  const innen = () => { const p = P.pos, U = G.unterstandOrt; return G.stubeS?.drin || G.hallenBoden?.(p.x, p.z) != null || (G.daecher || []).some(b => im(b, p.x, p.z, 0)) || U && Math.abs(p.x - U.x) < U.w / 2 && Math.abs(p.z - U.z) < 3.6 || G.lifts.some(l => l.owned && gross(l, P.mode === 'ride' ? 13 : 8)); };
+  const innen = () => { const p = P.pos, U = G.unterstandOrt; return G.stubeS?.drin || G.zentraleDrin?.(p.x, p.z) || G.hallenBoden?.(p.x, p.z) != null || (G.daecher || []).some(b => im(b, p.x, p.z, 0)) || U && Math.abs(p.x - U.x) < U.w / 2 && Math.abs(p.z - U.z) < 3.6 || G.lifts.some(l => l.owned && gross(l, P.mode === 'ride' ? 13 : 8)); };
   // Genaue Arbeit: Eis abschlagen, schaufeln, Schaltschrank, Pfosten und Funpark setzen
   const arbeit = () => P.busy > .12 || G.saison?.redet() || G.setz?.on || G.park?.on || G.lifts.some(l => l.owned && l.engine?.sk && (l.engine.sk.blick > 0 || l.engine.sk.st) && l.checks[0].at.distanceTo(P.pos) < 5);
   // Wie weit die Kamera nach hinten darf, bis eine Wand kommt. u = Richtung nach hinten

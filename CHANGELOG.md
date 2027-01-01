@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.3 – 01.01.2027
+
+- Der Film am Feierabend ist neu: ruhiger, in der Abenddämmerung und mit weichen Übergängen. Nach dem Öffnen um 09:00 stehst du an der Tür der Zentrale und schaust hinaus.
+
 ## 24.2 – 01.01.2027
 
 - Mitarbeiter haben jetzt freie Tage: Alle 2 bis 4 Tage fehlt jemand, manchmal auch mehrere. Am Abend vorher siehst du, wer, und an dem Tag übernimmst du die Arbeit.
