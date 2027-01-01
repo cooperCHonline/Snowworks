@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.1 – 1.01.2027
+
+- Flüssiger: Figuren in der Ferne werden sparsamer gezeichnet. Du siehst keinen Unterschied, aber es sind rund 1,8 Millionen Dreiecke weniger pro Bild
+- Der Wald in der Ferne braucht viel weniger Zeichenbefehle, weil jedes Waldstück jetzt in einem Zug gezeichnet wird
+
 ## 19.0 – 01.01.2027
 
 - Neu warnt das Spiel, wenn der Spielstand nicht gespeichert werden kann, weil der Speicher des Browsers voll oder gesperrt ist (zum Beispiel im privaten Modus). Vorher merkte man das erst, wenn der Fortschritt weg war. Die Meldung kommt alle drei Minuten wieder, bis das Speichern wieder klappt.
