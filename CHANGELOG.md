@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.0 – 1.01.2027
+
+- Rettungsschlitten neu als fertiges 3D-Modell: beladen liegt die Person fest eingepackt in der orangen Plane, leer liegt die Plane gefaltet in der Wanne. Nichts mehr aufgesetzt
+- Auch die Person unter der roten Decke (an der Unfallstelle und auf der Trage vor der Zentrale) ist jetzt ein einziges Modell
+
 ## 20.9 – 1.01.2027
 
 - Feuerwerk an Silvester: im Nachtfilm zum neuen Jahr jetzt farbig und gut sichtbar (war grau und klein)
