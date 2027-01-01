@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.7 – 1.01.2027
+
+- Samichlaus, Schmutzli und Esel sind neu je ein fertiges 3D-Modell mit eigener Textur, nicht mehr aus aufgesetzten Teilen gebaut
+- Heiligabend: Anna steht beim Baum, darunter liegen Geschenke, und das Dorf schenkt dir ein Couvert
+- Urs, der Hotelier vom Alpenrose, ist neu im Dorf: Er warnt dich am Feierabend drei Tage vor der Altjahrswoche und steht an Weihnachten und am 27. Dezember auf dem Platz
+- Silvester: Am Vorabend wird die Fackelabfahrt angesagt, und sobald es dunkel ist, gibt es Feuerwerk, auch im Nachtfilm zum neuen Jahr
+
 ## 20.6 – 01.01.2027
 
 - Mehr Leben auf dem Platz: Eltern ziehen ihr Kind auf dem Schlitten, Kinder machen Schneeengel und der Abdruck bleibt bis am nächsten Tag, Gruppen wärmen sich vor dem Skifahren auf oder besprechen vor dem Pistenplan, wohin es geht
