@@ -28,9 +28,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/app-tab-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app-192.png">
 <link rel="apple-touch-icon" href="img/app-180.png">
-<link rel="modulepreload" href="js/lib/three-0.187.0/three.module.js?v=22.7">
-<link rel="modulepreload" href="js/lib/three-0.187.0/three.core.js?v=22.7">
-<link rel="stylesheet" href="css/schrift.css?v=22.7">
+<link rel="modulepreload" href="js/lib/three-0.187.0/three.module.js?v=22.8">
+<link rel="modulepreload" href="js/lib/three-0.187.0/three.core.js?v=22.8">
+<link rel="stylesheet" href="css/schrift.css?v=22.8">
 <style>
 :root{color-scheme:light;--navy:#12263f;--red:#c62f28;--blue:#1f5fa8;--plate:#fffffff2;--line:#12263f22;--gold:#e9a81c;--good:#2b7d57}
 *{box-sizing:border-box;min-width:0}
@@ -61,7 +61,7 @@ kbd{font:700 15px/1 "Barlow Condensed",Arial,sans-serif;border:2px solid current
 #title nav{display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto}#title button{font-size:24px;padding:12px 26px;border-color:#fff}#title button.main{border-color:var(--red)}#title small{display:block;font:500 15px Barlow,Arial,sans-serif}
 </style>
 <div id="tb" aria-hidden="true"><div></div></div>
-<script src="js/titelbild.js?v=22.7"></script>
+<script src="js/titelbild.js?v=22.8"></script>
 <div id="load"><h1 style="text-align:center"><small class="co">Cooper’s</small>Snowworks</h1><div><i id="bar"></i></div><p id="loadT">Spiel wird geladen</p></div>
 <div id="title" hidden><header><h1><small class="co">Cooper’s</small>Snowworks</h1></header><nav><button id="cont" class="main">Weiterspielen<small></small></button><button id="new">Neues Spiel</button></nav></div>
 
@@ -186,152 +186,152 @@ kbd{font:700 15px/1 "Barlow Condensed",Arial,sans-serif;border:2px solid current
 @media (max-width:760px){#money{grid-template-columns:auto;padding:6px 11px}#cash{font-size:21px}#clock{font-size:21px}#dayT{font-size:12px}#when{column-gap:8px}#rep .st{width:65px;height:13px;-webkit-mask-size:13px 13px;mask-size:13px 13px}#title h1{font-size:19.5vw}#panel.shop h2{font-size:25px}#shopCash{font-size:20px}#heute{grid-row:auto;grid-column:auto;font-size:13px}#rep{grid-column:auto}#when{padding:5px 11px}#wxI svg{width:26px}.sp{grid-template-columns:1fr;gap:12px}.reihe_ ul li{width:196px}.reihe_ ul img{height:98px}.reihe_.voll{flex-direction:column;gap:16px}.reihe_.voll>div{border:0;padding:0;width:auto!important}#panel.kiosk blockquote{font-size:22px}.essen{grid-template-columns:1fr 1fr}.kiosk footer{flex-wrap:wrap}.kiosk footer .tablar{flex-basis:100%}.warte{font-size:26px}}
 @media (max-height:700px) and (min-width:761px){.reihe_ ul img{height:84px}#panel.shop{max-height:calc(100vh - 150px)}.reihe_ .k p{font-size:13px}.saeulen figure>div{height:96px}}
 </style>
-<link rel="stylesheet" href="css/modus.css?v=22.7">
-<link rel="stylesheet" href="css/hud.css?v=22.7">
-<link rel="stylesheet" href="css/bau.css?v=22.7"><link rel="stylesheet" href="css/nacht.css?v=22.7"><link rel="stylesheet" href="css/titelbild.css?v=22.7"><link rel="stylesheet" href="css/einleitung.css?v=22.7"><link rel="stylesheet" href="css/feierabend.css?v=22.7">
-<link rel="stylesheet" href="css/charakter.css?v=22.7">
-<link rel="stylesheet" href="css/menue.css?v=22.7"><link rel="stylesheet" href="css/billett.css?v=22.7"><link rel="stylesheet" href="css/zeiger.css?v=22.7"><link rel="stylesheet" href="css/strategie.css?v=22.7"><link rel="stylesheet" href="css/abend.css?v=22.7"><link rel="stylesheet" href="css/gesichter.css?v=22.7">
-<link rel="stylesheet" href="css/test.css?v=22.7"><link rel="stylesheet" href="css/knoepfe.css?v=22.7"><link rel="stylesheet" href="css/fenster.css?v=22.7">
+<link rel="stylesheet" href="css/modus.css?v=22.8">
+<link rel="stylesheet" href="css/hud.css?v=22.8">
+<link rel="stylesheet" href="css/bau.css?v=22.8"><link rel="stylesheet" href="css/nacht.css?v=22.8"><link rel="stylesheet" href="css/titelbild.css?v=22.8"><link rel="stylesheet" href="css/einleitung.css?v=22.8"><link rel="stylesheet" href="css/feierabend.css?v=22.8">
+<link rel="stylesheet" href="css/charakter.css?v=22.8">
+<link rel="stylesheet" href="css/menue.css?v=22.8"><link rel="stylesheet" href="css/billett.css?v=22.8"><link rel="stylesheet" href="css/zeiger.css?v=22.8"><link rel="stylesheet" href="css/strategie.css?v=22.8"><link rel="stylesheet" href="css/abend.css?v=22.8"><link rel="stylesheet" href="css/gesichter.css?v=22.8">
+<link rel="stylesheet" href="css/test.css?v=22.8"><link rel="stylesheet" href="css/knoepfe.css?v=22.8"><link rel="stylesheet" href="css/fenster.css?v=22.8">
 <div id="modal" hidden><div id="panel" role="dialog" aria-modal="true"></div></div>
 <div id="night"><p id="nightT"></p></div>
-<script src="js/util.js?v=22.7"></script>
-<script src="js/mini.js?v=22.7"></script>
+<script src="js/util.js?v=22.8"></script>
+<script src="js/mini.js?v=22.8"></script>
 <script src="js/terrain.js?d=85f34b"></script>
-<script src="js/geo.js?v=22.7"></script>
-<script src="js/modelle.js?v=22.7"></script>
+<script src="js/geo.js?v=22.8"></script>
+<script src="js/modelle.js?v=22.8"></script>
 <script src="js/figur.js?d=0b6785"></script>
-<script src="js/gang.js?v=22.7"></script>
-<script src="js/tritt.js?v=22.7"></script>
-<script src="js/people.js?v=22.7"></script>
-<script src="js/charakter.js?v=22.7"></script>
-<script src="js/machines.js?v=22.7"></script>
-<script src="js/gear.js?v=22.7"></script>
-<script src="js/ski.js?v=22.7"></script>
-<script src="js/flach.js?v=22.7"></script>
-<script src="js/fraese.js?v=22.7"></script>
-<script src="js/raupenfraese.js?v=22.7"></script>
-<script src="js/world.js?v=22.7"></script>
-<script src="js/boden.js?v=22.7"></script>
-<script src="js/natur.js?v=22.7"></script>
-<script src="js/nebelmeer.js?v=22.7"></script>
-<script src="js/fx.js?v=22.7"></script>
-<script src="js/stiebt.js?v=22.7"></script>
-<script src="js/huts.js?v=22.7"></script>
-<script src="js/holzbeige.js?v=22.7"></script>
-<script src="js/holzschild.js?v=22.7"></script>
-<script src="js/sportladen.js?v=22.7"></script>
-<script src="js/haeuser.js?v=22.7"></script>
-<script src="js/kleinbauten.js?v=22.7"></script>
-<script src="js/platz.js?v=22.7"></script>
-<script src="js/bauten.js?v=22.7"></script>
-<script src="js/automat.js?v=22.7"></script>
-<script src="js/raupe.js?v=22.7"></script>
-<script src="js/toeffs.js?v=22.7"></script>
-<script src="js/blinklicht.js?v=22.7"></script>
-<script src="js/autos.js?v=22.7"></script>
-<script src="js/pistenfahrzeug.js?v=22.7"></script>
-<script src="js/stube.js?v=22.7"></script>
-<script src="js/baeume.js?v=22.7"></script>
-<script src="js/snow.js?v=22.7"></script>
-<script src="js/schneise.js?v=22.7"></script>
-<script src="js/park.js?v=22.7"></script>
-<script src="js/kits.js?v=22.7"></script>
-<script src="js/walze.js?v=22.7"></script>
-<script src="js/decke.js?v=22.7"></script>
-<script src="js/pisten.js?v=22.7"></script>
-<script src="js/schilder.js?v=22.7"></script>
-<script src="js/nav.js?v=22.7"></script>
-<script src="js/rettung.js?v=22.7"></script>
-<script src="js/dorfplatz.js?v=22.7"></script>
-<script src="js/kinder.js?v=22.7"></script>
-<script src="js/apres.js?v=22.7"></script>
-<script src="js/lampen.js?v=22.7"></script>
-<script src="js/strasse.js?v=22.7"></script>
-<script src="js/dorf.js?v=22.7"></script>
-<script src="js/panorama.js?v=22.7"></script>
-<script src="js/map.js?v=22.7"></script>
-<script src="js/ziele.js?v=22.7"></script>
-<script src="js/anlagen.js?v=22.7"></script>
-<script src="js/stationen.js?v=22.7"></script>
-<script src="js/antriebe.js?v=22.7"></script>
-<script src="js/bahnen.js?v=22.7"></script>
-<script src="js/stationgross.js?v=22.7"></script>
-<script src="js/lifts.js?v=22.7"></script>
-<script src="js/shop.js?v=22.7"></script>
-<script src="js/guests.js?v=22.7"></script>
-<script src="js/fahrstil.js?v=22.7"></script>
-<script src="js/gehwege.js?v=22.7"></script>
-<script src="js/liftgassen.js?v=22.7"></script>
-<script src="js/gruppen.js?v=22.7"></script>
-<script src="js/szenen.js?v=22.7"></script>
-<script src="js/regungen.js?v=22.7"></script>
-<script src="js/umziehen.js?v=22.7"></script>
-<script src="js/player.js?v=22.7"></script>
-<script src="js/sturz.js?v=22.7"></script>
-<script src="js/skifahren.js?v=22.7"></script>
-<script src="js/stoss.js?v=22.7"></script>
-<script src="js/schritt.js?v=22.7"></script>
-<script src="js/audio.js?v=22.7"></script>
-<script src="js/klang.js?v=22.7"></script>
-<script src="js/musik.js?v=22.7"></script>
-<script src="js/game.js?v=22.7"></script>
-<script src="js/pult.js?v=22.7"></script>
-<script src="js/zentrale.js?v=22.7"></script>
-<script src="js/freigabe.js?v=22.7"></script>
-<script src="js/betrieb.js?v=22.7"></script>
-<script src="js/menue.js?v=22.7"></script>
-<script src="js/setzen.js?v=22.7"></script>
-<script src="js/modus.js?v=22.7"></script>
-<script src="js/ecken.js?v=22.7"></script>
-<script src="js/vollbild.js?v=22.7"></script>
-<script src="js/werkstatt.js?v=22.7"></script>
-<script src="js/garage.js?v=22.7"></script>
-<script src="js/weiter.js?v=22.7"></script>
-<script src="js/treue.js?v=22.7"></script>
-<script src="js/billett.js?v=22.7"></script>
-<script src="js/andrang.js?v=22.7"></script>
-<script src="js/personal.js?v=22.7"></script>
-<script src="js/gesichter.js?v=22.7"></script>
-<script src="js/tagesablauf.js?v=22.7"></script>
-<script src="js/baumenu.js?v=22.7"></script>
-<script src="js/bergmenu.js?v=22.7"></script>
-<script src="js/freispiel.js?v=22.7"></script>
-<script src="js/himmelnacht.js?v=22.7"></script>
-<script src="js/nacht.js?v=22.7"></script>
-<script src="js/vorspann.js?v=22.7"></script>
-<script src="js/anflug.js?v=22.7"></script>
-<script src="js/introfilm.js?v=22.7"></script>
-<script src="js/halme.js?v=22.7"></script>
-<script src="js/kamera.js?v=22.7"></script>
-<script src="js/cockpit.js?v=22.7"></script>
-<script src="js/schatten.js?v=22.7"></script>
-<script src="js/filmeffekt.js?v=22.7"></script>
-<script src="js/baufilm.js?v=22.7"></script>
-<script src="js/uebergabe.js?v=22.7"></script>
-<script src="js/pistennamen.js?v=22.7"></script>
-<script src="js/strategie.js?v=22.7"></script>
-<script src="js/feierabend.js?v=22.7"></script>
-<script src="js/schlussfilm.js?v=22.7"></script>
-<script src="js/auftraege.js?v=22.7"></script>
-<script src="js/auftrag_klein.js?v=22.7"></script>
-<script src="js/auftrag_rennen.js?v=22.7"></script>
-<script src="js/auftrag_dorf.js?v=22.7"></script>
-<script src="js/auftrag_gross.js?v=22.7"></script>
-<script src="js/auftrag_helfer.js?v=22.7"></script>
-<script src="js/abend.js?v=22.7"></script>
-<script src="js/test.js?v=22.7"></script>
-<script src="js/knoepfe.js?v=22.7"></script>
-<script src="js/einleitung.js?v=22.7"></script>
-<script src="js/saison.js?v=22.7"></script>
-<script src="js/vorbild.js?v=22.7"></script>
-<script src="js/warmlauf.js?v=22.7"></script>
-<script src="js/notfall.js?v=22.7"></script>
-<script src="js/version.js?v=22.7"></script>
-<script src="js/lib/supabase.js?v=22.7"></script>
-<script src="js/konto.js?v=22.7"></script>
-<script src="js/start.js?v=22.7"></script>
-<script src="js/koop.js?v=22.7"></script>
-<script src="js/schnell.js?v=22.7"></script>
+<script src="js/gang.js?v=22.8"></script>
+<script src="js/tritt.js?v=22.8"></script>
+<script src="js/people.js?v=22.8"></script>
+<script src="js/charakter.js?v=22.8"></script>
+<script src="js/machines.js?v=22.8"></script>
+<script src="js/gear.js?v=22.8"></script>
+<script src="js/ski.js?v=22.8"></script>
+<script src="js/flach.js?v=22.8"></script>
+<script src="js/fraese.js?v=22.8"></script>
+<script src="js/raupenfraese.js?v=22.8"></script>
+<script src="js/world.js?v=22.8"></script>
+<script src="js/boden.js?v=22.8"></script>
+<script src="js/natur.js?v=22.8"></script>
+<script src="js/nebelmeer.js?v=22.8"></script>
+<script src="js/fx.js?v=22.8"></script>
+<script src="js/stiebt.js?v=22.8"></script>
+<script src="js/huts.js?v=22.8"></script>
+<script src="js/holzbeige.js?v=22.8"></script>
+<script src="js/holzschild.js?v=22.8"></script>
+<script src="js/sportladen.js?v=22.8"></script>
+<script src="js/haeuser.js?v=22.8"></script>
+<script src="js/kleinbauten.js?v=22.8"></script>
+<script src="js/platz.js?v=22.8"></script>
+<script src="js/bauten.js?v=22.8"></script>
+<script src="js/automat.js?v=22.8"></script>
+<script src="js/raupe.js?v=22.8"></script>
+<script src="js/toeffs.js?v=22.8"></script>
+<script src="js/blinklicht.js?v=22.8"></script>
+<script src="js/autos.js?v=22.8"></script>
+<script src="js/pistenfahrzeug.js?v=22.8"></script>
+<script src="js/stube.js?v=22.8"></script>
+<script src="js/baeume.js?v=22.8"></script>
+<script src="js/snow.js?v=22.8"></script>
+<script src="js/schneise.js?v=22.8"></script>
+<script src="js/park.js?v=22.8"></script>
+<script src="js/kits.js?v=22.8"></script>
+<script src="js/walze.js?v=22.8"></script>
+<script src="js/decke.js?v=22.8"></script>
+<script src="js/pisten.js?v=22.8"></script>
+<script src="js/schilder.js?v=22.8"></script>
+<script src="js/nav.js?v=22.8"></script>
+<script src="js/rettung.js?v=22.8"></script>
+<script src="js/dorfplatz.js?v=22.8"></script>
+<script src="js/kinder.js?v=22.8"></script>
+<script src="js/apres.js?v=22.8"></script>
+<script src="js/lampen.js?v=22.8"></script>
+<script src="js/strasse.js?v=22.8"></script>
+<script src="js/dorf.js?v=22.8"></script>
+<script src="js/panorama.js?v=22.8"></script>
+<script src="js/map.js?v=22.8"></script>
+<script src="js/ziele.js?v=22.8"></script>
+<script src="js/anlagen.js?v=22.8"></script>
+<script src="js/stationen.js?v=22.8"></script>
+<script src="js/antriebe.js?v=22.8"></script>
+<script src="js/bahnen.js?v=22.8"></script>
+<script src="js/stationgross.js?v=22.8"></script>
+<script src="js/lifts.js?v=22.8"></script>
+<script src="js/shop.js?v=22.8"></script>
+<script src="js/guests.js?v=22.8"></script>
+<script src="js/fahrstil.js?v=22.8"></script>
+<script src="js/gehwege.js?v=22.8"></script>
+<script src="js/liftgassen.js?v=22.8"></script>
+<script src="js/gruppen.js?v=22.8"></script>
+<script src="js/szenen.js?v=22.8"></script>
+<script src="js/regungen.js?v=22.8"></script>
+<script src="js/umziehen.js?v=22.8"></script>
+<script src="js/player.js?v=22.8"></script>
+<script src="js/sturz.js?v=22.8"></script>
+<script src="js/skifahren.js?v=22.8"></script>
+<script src="js/stoss.js?v=22.8"></script>
+<script src="js/schritt.js?v=22.8"></script>
+<script src="js/audio.js?v=22.8"></script>
+<script src="js/klang.js?v=22.8"></script>
+<script src="js/musik.js?v=22.8"></script>
+<script src="js/game.js?v=22.8"></script>
+<script src="js/pult.js?v=22.8"></script>
+<script src="js/zentrale.js?v=22.8"></script>
+<script src="js/freigabe.js?v=22.8"></script>
+<script src="js/betrieb.js?v=22.8"></script>
+<script src="js/menue.js?v=22.8"></script>
+<script src="js/setzen.js?v=22.8"></script>
+<script src="js/modus.js?v=22.8"></script>
+<script src="js/ecken.js?v=22.8"></script>
+<script src="js/vollbild.js?v=22.8"></script>
+<script src="js/werkstatt.js?v=22.8"></script>
+<script src="js/garage.js?v=22.8"></script>
+<script src="js/weiter.js?v=22.8"></script>
+<script src="js/treue.js?v=22.8"></script>
+<script src="js/billett.js?v=22.8"></script>
+<script src="js/andrang.js?v=22.8"></script>
+<script src="js/personal.js?v=22.8"></script>
+<script src="js/gesichter.js?v=22.8"></script>
+<script src="js/tagesablauf.js?v=22.8"></script>
+<script src="js/baumenu.js?v=22.8"></script>
+<script src="js/bergmenu.js?v=22.8"></script>
+<script src="js/freispiel.js?v=22.8"></script>
+<script src="js/himmelnacht.js?v=22.8"></script>
+<script src="js/nacht.js?v=22.8"></script>
+<script src="js/vorspann.js?v=22.8"></script>
+<script src="js/anflug.js?v=22.8"></script>
+<script src="js/introfilm.js?v=22.8"></script>
+<script src="js/halme.js?v=22.8"></script>
+<script src="js/kamera.js?v=22.8"></script>
+<script src="js/cockpit.js?v=22.8"></script>
+<script src="js/schatten.js?v=22.8"></script>
+<script src="js/filmeffekt.js?v=22.8"></script>
+<script src="js/baufilm.js?v=22.8"></script>
+<script src="js/uebergabe.js?v=22.8"></script>
+<script src="js/pistennamen.js?v=22.8"></script>
+<script src="js/strategie.js?v=22.8"></script>
+<script src="js/feierabend.js?v=22.8"></script>
+<script src="js/schlussfilm.js?v=22.8"></script>
+<script src="js/auftraege.js?v=22.8"></script>
+<script src="js/auftrag_klein.js?v=22.8"></script>
+<script src="js/auftrag_rennen.js?v=22.8"></script>
+<script src="js/auftrag_dorf.js?v=22.8"></script>
+<script src="js/auftrag_gross.js?v=22.8"></script>
+<script src="js/auftrag_helfer.js?v=22.8"></script>
+<script src="js/abend.js?v=22.8"></script>
+<script src="js/test.js?v=22.8"></script>
+<script src="js/knoepfe.js?v=22.8"></script>
+<script src="js/einleitung.js?v=22.8"></script>
+<script src="js/saison.js?v=22.8"></script>
+<script src="js/vorbild.js?v=22.8"></script>
+<script src="js/warmlauf.js?v=22.8"></script>
+<script src="js/notfall.js?v=22.8"></script>
+<script src="js/version.js?v=22.8"></script>
+<script src="js/lib/supabase.js?v=22.8"></script>
+<script src="js/konto.js?v=22.8"></script>
+<script src="js/start.js?v=22.8"></script>
+<script src="js/koop.js?v=22.8"></script>
+<script src="js/schnell.js?v=22.8"></script>
 <script>
 {
   const bar = document.getElementById('bar'), txt = document.getElementById('loadT');
