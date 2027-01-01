@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.5 – 02.01.2027
+
+- Gäste auf der Piste: Nach einem harmlosen Sturz setzen sie sich auf und stehen dann auf, statt plötzlich wieder zu fahren
+- Snowboarder setzen sich am Pistenrand in den Schnee, das Brett quer vor sich
+- Wer vorne fährt, schaut zurück zur Familie. Nach einem Sprung wird gejubelt, Kinder machen das Flugzeug, und wer nah an dir vorbeifährt, winkt manchmal
+- In der Liftschlange und bei einer Pause am Pistenrand schauen sich Leute einer Gruppe an und nicken
+
 ## 25.4 – 02.01.2027
 
 - Gäste tragen ihre Ski nicht mehr alle gleich: auf der rechten oder linken Schulter, senkrecht in der Hand, unter dem Arm, in jeder Hand einen, Kinder drücken sie an den Bauch
