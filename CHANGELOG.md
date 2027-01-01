@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.2 – 01.01.2027
+
+- Koop: kleiner Textchat. Am PC öffnet Enter eine Zeile unten rechts, nochmals Enter sendet, Esc schliesst. Höchstens drei Zeilen, nach 8 Sekunden weg. Handy und Tablet zeigen die Nachrichten als Meldung. Gespeichert wird nichts.
+- Koop: Beim Gehen dreht sich die Figur jetzt auch bei den anderen in Laufrichtung.
+- Koop: Ladebild mit Balken und Text, was gerade passiert (Berg aufbauen, Grafik vorbereiten, warten auf die anderen).
+- Behoben: Hielt jemand das Handy beim Laden hochkant, blieb das Laden für alle rund zwei Minuten hängen. Jetzt erscheint der Hinweis «Dreh dein Handy quer» über dem Ladebild.
+
 ## 22.1 – 1.01.2027
 
 - Koop: vier neue Bilder für die Event-Karten (Funpark, Skirennen, Neuschnee, Rettung)
