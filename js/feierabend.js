@@ -69,6 +69,7 @@
     if (gr && K.length < 3) K.push(gr.preis ? tipp('data-p', '<em>%</em>', gr.titel, `${gr.grund} Das kostet dich nichts.`) : `<div class="tp">${'<em>!</em>'}<span><b>${gr.titel}</b><small>${gr.grund}</small></span></div>`);
     if (!K.length && ziel) K.push(tipp(`data-z="${ziel.s.id}"`, bild(ziel.s), 'Jetzt lohnt sich Sparen', `${ziel.grund} Dir fehlen noch ${chf(ziel.p - G.cash)}. <strong>${heisst(ziel.s)}, ${G.chf(ziel.p)}</strong>`));
     const AL = (G.abend?.liste() || []).filter(q => !q.ok);
+    { const st = G.saison?.tipp?.(); if (st) K.unshift(tipp('data-sa', st.bild, st.titel, st.text)); } // Vorwarnung vor vollen Tagen (saison.js)
     ui.panel('sum', `<div id="fab"><header><div><h2>Feierabend, Tag ${G.day}</h2><p>${urteil(s, B, net)}${G.saison?.abendZeile() ? ` <b class="sa">${G.saison.abendZeile()}</b>` : ''}</p></div><button class="main" data-x>Weiter</button></header>
       <div class="sp2"><section class="tag"><div class="nr">${nr('Gäste', s.gaeste, gest ? dg ? `${mehr(dg)} als gestern` : 'wie gestern' : '', dg < 0 ? 'm' : dg > 0 ? 'p' : '')}${nr('Einnahmen', chf(sum), '')}${nr('Gewinn', chf(net), `Ausgaben ${G.chf(raus)}`, net < 0 ? 'mm' : '')}</div>
         ${T.length ? `<div class="bal" aria-hidden="true">${T.map(q => `<i class="${q[2]}" style="flex:${Math.round(q[1])}"></i>`).join('')}</div><p class="leg3">${T.map(q => `<span class="${q[2]}">${q[0]} <b>${G.chf(q[1])}</b></span>`).join('')}</p>` : ''}
