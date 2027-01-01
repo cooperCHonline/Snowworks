@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.5 – 1.01.2027
+
+- Freispiel: zuerst die Frage, erst nach der Wahl laden Berg und Anflug
+- Freispiel: Lift und Kiosk entfallen, Frei haben heisst Freies Spiel
+- Freispiel: Tageszeit mit Erklärung (Morgen, Tag, Abend)
+
 ## 21.4 – 01.01.2027
 
 - Neu auf der Titelseite: «Koop», ein Versuch. Zwei bis vier Spieler spielen zusammen ein Event auf dem fertigen Berg. Einer wählt das Event und bekommt einen Code, die anderen treten damit bei. Im Vorraum drückt jeder «Bereit», dann starten alle gleichzeitig.
