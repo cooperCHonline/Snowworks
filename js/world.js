@@ -268,15 +268,21 @@
       if (dist > 1200) for (let i = 0; i < m - 1; i++) { edge(o + i, o + i + 1); edge(o + (m - 1) * m + i, o + (m - 1) * m + i + 1); edge(o + i * m, o + (i + 1) * m); edge(o + i * m + m - 1, o + (i + 1) * m + m - 1); }
     }
     for (const B of buckets) { if (!B.I.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(B.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(B.P.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(B.I); const o = new THREE.Mesh(g, fm); o.matrixAutoUpdate = false; scene.add(o); }
-    // See
+    // Höhe des Geländes als Bild (10 km breit, rund 27 m pro Punkt): für das Eis am Seeufer und das Nebelmeer (nebelmeer.js)
+    { const n = G.mini ? 256 : 384, a = new Uint16Array(n * n), b = 10240; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) a[j * n + i] = THREE.DataUtils.toHalfFloat(G.height(CX + ((i + .5) / n - .5) * b, CZ + ((j + .5) / n - .5) * b)); const t = G.talH = new THREE.DataTexture(a, n, n, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; }
+    // See: in der Mitte offenes, dunkles Wasser, zum Ufer hin Eis mit Schnee. So hat er eine natürliche Form statt eines harten dunklen Ovals
     const lake = new THREE.Mesh(new THREE.PlaneGeometry(1900, 700, 1, 1).rotateX(-Math.PI / 2), G.share(new THREE.MeshBasicMaterial({ color: 0xffffff }), s => {
-      s.uniforms.uN = { value: nt }; s.uniforms.uTime = U.uTime; s.uniforms.uZen = U.uZen; s.uniforms.uHor = U.uHor;
+      s.uniforms.uN = { value: nt }; s.uniforms.uTime = U.uTime; s.uniforms.uZen = U.uZen; s.uniforms.uHor = U.uHor; s.uniforms.uTalH = { value: G.talH };
       s.vertexShader = 'varying vec3 vW2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW2 = (modelMatrix * vec4(position, 1.)).xyz;');
-      s.fragmentShader = 'varying vec3 vW2; uniform sampler2D uN; uniform float uTime; uniform vec3 uZen, uHor;\n' + s.fragmentShader.replace('#include <colorspace_fragment>', `
+      s.fragmentShader = 'varying vec3 vW2; uniform sampler2D uN, uTalH; uniform float uTime; uniform vec3 uZen, uHor;\n' + s.fragmentShader.replace('#include <colorspace_fragment>', `
         vec2 w = texture2D(uN, vW2.xz * .006 + uTime * .002).xy + texture2D(uN, vW2.zx * .011 - uTime * .0025).xy - 1.;
         vec3 V = normalize(vW2 - cameraPosition), Rr = reflect(V, normalize(vec3(w.x * .18, 1., w.y * .18)));
         float fr = .25 + .75 * pow(1. - max(-V.y, 0.), 4.); vec3 rc = mix(uHor, uZen, smoothstep(0., .5, Rr.y)) * .82;
-        gl_FragColor = vec4(mix(uZen * vec3(.10, .22, .30), rc, fr) + uFogSun * pow(max(dot(Rr, uSunDir), 0.), 90.), 1.);`);
+        vec3 wasser = mix(uZen * vec3(.10, .22, .30), rc, fr) + uFogSun * pow(max(dot(Rr, uSunDir), 0.), 90.);
+        float tf = vW2.y - texture2D(uTalH, (vW2.xz - vec2(${CX}., ${CZ}.)) / 10240. + .5).r, fl = texture2D(uN, vW2.xz * .0031).r, sch = texture2D(uN, vW2.zx * .0011 + .3).g; // Wassertiefe, Flecken, Eisschollen
+        float eis = 1. - smoothstep(2.3, 4.3, tf + (fl - .5) * 1.7), rand = 1. - smoothstep(4.35, 5.25, tf + (sch - .5) * 2.2);
+        vec3 schnee = mix(uHor, vec3(1.), .14) * (.97 + .05 * fl), blank = mix(uHor, uZen, .3) * vec3(.80, .91, .98);
+        gl_FragColor = vec4(mix(mix(wasser, blank, rand * .85), schnee, eis), 1.);`);
     }));
     lake.position.set(-1350, -79, 600); scene.add(lake);
   };
