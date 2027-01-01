@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.4 – 02.01.2027
+
+- Gäste tragen ihre Ski nicht mehr alle gleich: auf der rechten oder linken Schulter, senkrecht in der Hand, unter dem Arm, in jeder Hand einen, Kinder drücken sie an den Bauch
+- Gäste gehen jeder auf seine Art: eigenes Tempo je Gruppe, eigene Haltung, sie schauen sich um, reden unterwegs miteinander und zeigen mit der freien Hand, Kinder hüpfen
+
 ## 25.3 – 2.01.2027
 
 - Koop, Schlafen ohne Knöpfe (Funpark und Es hat geschneit): In der Hütte ans Bett, und du schläfst sofort. Die Seite zeigt, wer schläft und wer noch wach ist. Liegen alle im Bett, geht es weiter
