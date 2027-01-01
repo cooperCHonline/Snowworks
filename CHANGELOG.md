@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.0 – 01.01.2027
+
+- Neu warnt das Spiel, wenn der Spielstand nicht gespeichert werden kann, weil der Speicher des Browsers voll oder gesperrt ist (zum Beispiel im privaten Modus). Vorher merkte man das erst, wenn der Fortschritt weg war. Die Meldung kommt alle drei Minuten wieder, bis das Speichern wieder klappt.
+
 ## 18.9 – 01.01.2027
 
 - iPhone-App auf dem Home-Bildschirm: kein heller Streifen und kein Springen mehr unten, Titel und Knöpfe oben stehen frei unter der Uhrzeile
