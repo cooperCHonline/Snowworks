@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.2 – 1.01.2027
+
+- Die Leute im Dorf reagieren auf deinen Berg: Ruth, die Gemeindepräsidentin, meldet sich beim ersten neuen Lift und bringt einen Beitrag der Gemeinde
+- Lena, die Skilehrerin, meldet sich, wenn zum ersten Mal 100 Gäste an einem Tag da waren, und Köbi, der Bauer, wenn deine Pisten gross über seine Wiese gehen
+- Sie melden sich am Feierabend bei den Tipps und stehen am Tag danach auf dem Platz, wo du sie ansprechen kannst
+
 ## 21.1 – 01.01.2027
 
 - Versuch «Zusammen spielen»: In den Einstellungen (ganz unten) kannst du deinen Berg öffnen und bekommst einen Code mit fünf Zeichen. Ein Freund gibt den Code bei sich ein und besucht deinen Berg. Ihr seht einander beim Laufen, Skifahren und in den Fahrzeugen, mit Namen über dem Kopf. Bis zu drei Besucher.
