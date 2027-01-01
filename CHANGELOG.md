@@ -2,6 +2,15 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.8 – 01.01.2027
+
+- Koop: neues Event «Rettungstag». Von 12 bis 16 Uhr liegen überall am Berg Verletzte, immer zwei pro Spieler. Jeder startet auf dem eigenen Töff mit Rettungsschlitten. Wer bringt am meisten Punkte zur Sanität im Tal?
+- Fängt jemand an zu bergen, ist die Person für die anderen gesperrt («rettet diese Person schon»). Nach jedem Abliefern taucht irgendwo eine neue verletzte Person auf.
+- Punkte: unten am Berg 1, in der Mitte 2, oben 3. Um 16 Uhr gibt es keine neuen Verletzten mehr, wer geladen hat, darf noch abliefern. Dann wird der «Retter des Tages» gekürt.
+- Bei jeder verletzten Person stehen Helfer und winken. Wegpunkte zeigen alle Verletzten mit ihren Punkten.
+- Im Rettungstag hat jeder eigene Fahrzeuge, im Funpark-Event bleibt die gemeinsame Flotte. Der Übergabe-Film bei der Sanität entfällt im Event.
+- Der Hinweis «Version … ist da» ist jetzt klein und dunkel statt gross und gelb. Er steht weiter oben in der Mitte und lädt beim Antippen neu.
+
 ## 22.7 – 1.01.2027
 
 - Koop-Menü: Auf jeder Event-Karte stehen unter dem Titel drei Sätze, worum es geht (nur Gestaltung)
