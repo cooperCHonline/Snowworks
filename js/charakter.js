@@ -15,7 +15,7 @@
   const KEY = 'snowworks.charakter', ARM = [[0xd96a1c, 0x2a2420], [0xc8141c, 0xb08a52], [0xe8c80e, 0x2a2420], [0x1c1e23, 0xb08a52], [0x222429, 0x2a2420], [0x1c1e23, 0x2a2420], [0xd0121c, 0x2a2420]];
   let nr = 1; try { const n = +(localStorage.getItem(KEY) ?? 1); if (G.CHARAKTER[n]) nr = n; } catch { }
   G.charakter = { get nr() { return nr; }, get name() { return G.CHARAKTER[nr].name; },
-    zieh() { const P = G.player; if (!P?.look) return; P.look = G.CHARAKTER[nr].mach(); P.tools?.farbe(...ARM[nr]); },
+    zieh() { const P = G.player; if (!P?.look) return; let k = null; try { k = G.koop?.meinLook?.(); } catch { } /* im Koop-Event: Team-Kleider mit eigener Helmfarbe (koop.js), die eigene Wahl gilt danach wieder */ P.look = k || G.CHARAKTER[nr].mach(); P.tools?.farbe(...ARM[k ? 1 : nr]); },
     set(n) { if (!G.CHARAKTER[n]) return; nr = n; try { localStorage.setItem(KEY, n); } catch { } G.charakter.zieh(); } };
   // Auswahl: sieben Bilder nebeneinander, fertig gerechnet (img/ch_0.webp bis ch_6.webp)
   G.charakterWahl = () => { const ui = G.ui; G.freeze = true; ui.panel('arbeit', `<header><h2>Charakter</h2><p>Antippen und weiterspielen.</p></header><ul class="jobs charak">${G.CHARAKTER.map((c, i) => `<li><button data-c="${i}" class="${i === nr ? 'an' : ''}" aria-pressed="${i === nr}"><img src="img/leute/figur${i}.webp" alt=""><b>${c.name}</b></button></li>`).join('')}</ul><footer><button data-x class="main">Zurück</button></footer>`);

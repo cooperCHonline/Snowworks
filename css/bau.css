@@ -216,3 +216,5 @@ body.bergan #drehen,body.bau #drehen{display:none!important}
 #modal.arbeit #panel.arbeit .kq button.main{background:#ffc933;color:#0b1728}
 #modal.arbeit #panel.arbeit .kq button[data-ja]{background:#a8281f;color:#fff}
 #modal.arbeit #panel.arbeit .kq button:disabled{opacity:.6}
+/* Koop: Punkt in der Helmfarbe vor dem Namen in der Spielerliste (koop.js, spieler()) */
+#modal.arbeit #panel.arbeit .ks i{display:inline-block;width:.72em;height:.72em;margin-right:.45em;border-radius:50%;box-shadow:0 0 0 2px #0b172899;vertical-align:-.04em}
