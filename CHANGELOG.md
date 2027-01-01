@@ -2,6 +2,15 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.7 – 01.01.2027
+
+- Abendaufträge: Skiservice und Abfall kommen nur noch alle 3 bis 4 Tage und immer abwechselnd. Auch Tanken, Tafel und Fundsachen wiederholen sich frühestens nach 3 Tagen
+
+## 24.6 – 01.01.2027
+
+- Aufgabenliste: Macht ein Mitarbeiter die Arbeit, steht dort jetzt immer sein Name in Blau, zum Beispiel «Nina holt die verletzte Person» oder «Tellerlift: Reto repariert den Lift». Rot sind nur noch Aufgaben, die du selber machen musst
+- Die Meldung bei einer Störung sagt, wenn Reto schon unterwegs ist
+
 ## 24.5 – 1.01.2027
 
 - Ski: Schanzen und Rampen werfen dich jetzt von selbst, höher und weiter als die Piste. Leertaste (Knopf Sprung) halten gibt noch mehr. Auch auf der Piste springst du höher und weiter
