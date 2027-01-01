@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.6 – 01.01.2027
+
+- Mehr Leben auf dem Platz: Eltern ziehen ihr Kind auf dem Schlitten, Kinder machen Schneeengel und der Abdruck bleibt bis am nächsten Tag, Gruppen wärmen sich vor dem Skifahren auf oder besprechen vor dem Pistenplan, wohin es geht
+
 ## 20.5 – 01.01.2027
 
 - Die Leute wirken lebendiger: Atem in der kalten Luft, ab und zu rutscht jemand auf dem Platz aus und die anderen lachen, Kinder winken dir zu, wenn du mit dem Bully oder Schneetöff vorbeifährst. Wer wartet, klopft Schnee ab, streckt sich oder richtet den Helm
