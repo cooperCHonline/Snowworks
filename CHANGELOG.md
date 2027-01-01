@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.6 – 01.01.2027
+
+- Koop am PC: Beim Start vom Event öffnete sich sofort das Menü. Behoben
+
 ## 23.5 – 01.01.2027
 
 - Koop: Das Erklärfenster vor jedem Event zeigt jetzt das Bild vom Event neben dem Text
