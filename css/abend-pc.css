@@ -17,4 +17,8 @@
 #panel #fab h3{font-size:calc(var(--e)*3.3)!important;margin-bottom:calc(var(--e)*1.6)}
 #panel #fab .tp{grid-template-columns:calc(var(--e)*9.5) minmax(0,1fr) auto;gap:calc(var(--e)*2.2);margin-bottom:calc(var(--e)*1.4);padding:calc(var(--e)*1.4) calc(var(--e)*2.2)}#panel #fab .tp.id{grid-template-columns:minmax(0,1fr)}
 #fab .tp b{font-size:calc(var(--e)*2.9)}#fab .tp small{margin-top:calc(var(--e)*.4);font-size:calc(var(--e)*2.05);line-height:1.34}#fab .tp small strong{margin-top:calc(var(--e)*.4)}#fab .tp img{height:auto}#fab .tp>i{font-size:calc(var(--e)*4)}#fab .tp em{font-size:calc(var(--e)*4.4)}
+/* hat morgen jemand frei (freitage.js), rückt die linke Spalte etwas zusammen */
+#fab .tag:has(.fri){gap:calc(var(--e)*2.8)}#panel #fab .tag:has(.fri) .leg3{margin-top:calc(var(--e)*-1.2)}#fab .fri .kopf{width:calc(var(--e)*5.6);height:calc(var(--e)*5.6)}#fab .fri .kopf+.kopf{margin-left:calc(var(--e)*-1.6)}
 }
+/* runde Gesichter in den Tipps auch auf dem Handy rund */
+#fab .tp img{height:auto}
