@@ -206,7 +206,7 @@ body.bergan #drehen,body.bau #drehen{display:none!important}
 #modal.arbeit #panel.arbeit .kg .jobs.kj span::after{display:block;margin-top:2px;color:#e6edf5;font:500 clamp(11.5px,1.8vh,15px)/1.25 Barlow,Arial,sans-serif}
 #modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=park] span::after{content:"Baut zusammen einen Funpark. Am nächsten Tag messt ihr euch beim Event. Der beste Trick gewinnt."}
 #modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=rennen] span::after{content:"Steckt zusammen einen Lauf aus. Dann fährt jeder gegen die Uhr. Die beste Zeit gewinnt."}
-#modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=schnee] span::after{content:"Über Nacht ist viel Schnee gefallen. Räumt und spurt zusammen den Berg. Schafft ihr es bis zur Öffnung?"}
+#modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=schnee] span::after{content:"Alle Pisten und Pfosten sind weg. Baut den Berg zusammen neu auf, so wie ihr wollt. Am nächsten Tag kommen die Gäste."}
 #modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=rettung] span::after{content:"Auf den Pisten gibt es Verletzte. Bringt sie zusammen sicher ins Tal. Jede Minute zählt."}
 /* Rückfrage beim Verlassen eines Koop-Events (js/koopfrage.js): alles in der Mitte, oben das Bild vom Event, darunter wer noch im Event ist */
 #modal.arbeit #panel.arbeit .kq{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1.9vh,18px);text-align:center}
