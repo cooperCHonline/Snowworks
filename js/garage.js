@@ -5,6 +5,8 @@
   const PL = [['fraese', 3.0, 31.6], ['alt', 3.9, 31.0], ['toeff', 3.9, 31.0], ['raupe', 3.8, 32.4], ['cat', 6.3, 33.6]]; { let x = CX + W / 2 - .45; for (const p of PL) { p.x = x - p[1] / 2; x -= p[1]; } }
   // Das Dach: die Kamera bleibt davor oder darunter
   G.daecher = [{ x: CX, z: CZ, hw: W / 2 + 1.1, hd: D / 2 + 1.5, c: 1, s: 0 }];
+  // So nah steht ein Fahrzeug nach dem «rausholen» am Tor: hinten bleiben rund 1,5 m (Wunsch von Cooper). Hängt der Rettungsschlitten dran, braucht es mehr Platz
+  const vorTor = (k, schlitten) => schlitten ? 20.5 : { alt: 23.4, toeff: 23.3, raupe: 24.9, cat: 22.5, fraese: 25.2 }[k] ?? HOF;
   const platz = k => PL.find(p => p[0] === k), hat = k => k === 'alt' || k === 'fraese' || !!G.up[k], name = k => ({ alt: 'Alter Schneetöff', toeff: G.TOEFF?.[P.veh.toeff.art || 0]?.n || 'Neuer Schneetöff', raupe: 'Raupenwagen', cat: 'Pistenfahrzeug', fraese: 'Schneefräse' })[k], der = k => ({ alt: 'den alten Schneetöff', toeff: 'den neuen Schneetöff', raupe: 'den Raupenwagen', cat: 'das Pistenfahrzeug', fraese: 'die Schneefräse' })[k], pron = k => ({ cat: 'es', fraese: 'sie' })[k] || 'ihn';
 
   const bauen = () => {
@@ -45,7 +47,7 @@
     draussen: () => PL.map(p => p[0]).find(k => hat(k) && !P.veh[k].drin) || null,
     nah: () => { const p = P.pos; return Math.abs(p.x - CX) < W / 2 + 4 && p.z > Z0 - 13 && p.z < CZ + D / 2; },
     // Ein Klick genügt: was noch draussen ist, steht danach von selbst wieder drin
-    raus(k) { const v = P.veh[k], p = platz(k), d = ga.draussen(); if (P.mode === 'ski') G.toggleSki(); if (P.veh[P.mode]) G.exit(); if (P.mode !== 'walk') return; if (d && d !== k) ga.stell(d); v.x = p.x; v.z = k === 'cat' ? 13.6 : k === 'fraese' ? HOF + 1 : HOF; v.yaw = PI; v.drin = false; if (v.hitch) v.dy = PI; { const r = G.rett.S?.[0], dran = r && r.an === v && !r.g; G.rest(v); G.enter(k); if (dran && v.hitch) G.rett.holen(v); /* der Rettungsschlitten steht gerade hinter dem Töff */ } P.los = { t: 0 }; G.audio.tuer(); const T = matchMedia('(pointer:coarse)').matches; G.toast(`${d && d !== k ? `${name(d)} ist versorgt. ` : ''}Du sitzt ${k === 'fraese' ? 'an der Schneefräse' : k === 'cat' ? 'im Pistenfahrzeug' : k === 'raupe' ? 'im Raupenwagen' : 'auf dem Schneetöff'}. ${T ? 'Stick nach vorne: losfahren' : 'W: losfahren'}`, 'good'); if (k === 'fraese' && !G.fraese.neu) { G.fraese.neu = 1; G.toast('Fahr in den Tiefschnee. Mit «Auswurf» wählst du, wohin der Schnee fliegt.'); } },
+    raus(k) { const v = P.veh[k], p = platz(k), d = ga.draussen(); if (P.mode === 'ski') G.toggleSki(); if (P.veh[P.mode]) G.exit(); if (P.mode !== 'walk') return; if (d && d !== k) ga.stell(d); v.x = p.x; const r = G.rett.S?.[0], dran = r && r.an === v && !r.g; v.z = vorTor(k, dran); v.yaw = PI; v.drin = false; if (v.hitch) v.dy = PI; { G.rest(v); G.enter(k); if (dran && v.hitch) G.rett.holen(v); /* der Rettungsschlitten steht gerade hinter dem Töff */ } P.los = { t: 0 }; G.audio.tuer(); const T = matchMedia('(pointer:coarse)').matches; G.toast(`${d && d !== k ? `${name(d)} ist versorgt. ` : ''}Du sitzt ${k === 'fraese' ? 'an der Schneefräse' : k === 'cat' ? 'im Pistenfahrzeug' : k === 'raupe' ? 'im Raupenwagen' : 'auf dem Schneetöff'}. ${T ? 'Stick nach vorne: losfahren' : 'W: losfahren'}`, 'good'); if (k === 'fraese' && !G.fraese.neu) { G.fraese.neu = 1; G.toast('Fahr in den Tiefschnee. Mit «Auswurf» wählst du, wohin der Schnee fliegt.'); } },
     // Vor dem Tor aussteigen, das Fahrzeug steht danach auf seinem Platz
     versorgen(k) { ga.zu = false; const v = P.veh[k]; if (P.mode === k) { G.exit(); } ga.stell(k); P.v = 0; P.pos.x = platz(k).x; P.pos.z = Z0 - 2.2; P.pos.y = G.height(P.pos.x, P.pos.z); P.yaw = 0; P.camYaw = P.camPitch = 0; G.audio.tuer(); G.toast(`${name(k)} steht in der Garage.`, 'good'); G.save?.(); },
     holen(k) { ga.stell(k); G.toast(`${name(k)} ist wieder in der Garage.`, 'good'); G.save?.(); },
@@ -57,5 +59,5 @@
   ga.ort = { CX, CZ, W, D, Z0 };
   const $ = id => document.getElementById(id);
   // Wer sonst in ein Fahrzeug steigt (Freispiel, Aufgaben), räumt die andern automatisch auf
-  const e0 = G.enter; G.enter = k => { for (const [n] of PL) if (n !== k && !P.veh[n].drin) ga.stell(n); const v = P.veh[k]; if (v.drin) { v.drin = false; if (drin(v.x, v.z, 1)) { v.x = platz(k).x; v.z = k === 'cat' ? 13.6 : HOF; v.yaw = PI; if (v.hitch) v.dy = PI; G.rest(v); } } e0(k); };
+  const e0 = G.enter; G.enter = k => { for (const [n] of PL) if (n !== k && !P.veh[n].drin) ga.stell(n); const v = P.veh[k]; if (v.drin) { v.drin = false; if (drin(v.x, v.z, 1)) { v.x = platz(k).x; v.z = vorTor(k); v.yaw = PI; if (v.hitch) v.dy = PI; G.rest(v); } } e0(k); };
 }

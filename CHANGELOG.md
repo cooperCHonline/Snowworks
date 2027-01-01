@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.1 – 01.01.2027
+
+- Fahrzeuge stehen nach dem Rausholen knapp vor dem Tor. Während eines Auftrags geht die Uhr langsamer, und der Liftschluss wartet, bis du fertig bist. Wer fertig geredet hat, lässt sich an diesem Tag nicht mehr ansprechen. Abfallsäcke stehen bei Kiosk, Haus und Werkstatt.
+
 ## 24.0 – 1.01.2027
 
 - Koop, Rettungstag: Dauert jetzt gut 5 Minuten statt 17. Die Uhr läuft in diesem Event schneller (12 bis 16 Uhr), das steht auch im Erklärfenster
