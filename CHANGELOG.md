@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.1 – 01.01.2027
+
+- Versuch «Zusammen spielen»: In den Einstellungen (ganz unten) kannst du deinen Berg öffnen und bekommst einen Code mit fünf Zeichen. Ein Freund gibt den Code bei sich ein und besucht deinen Berg. Ihr seht einander beim Laufen, Skifahren und in den Fahrzeugen, mit Namen über dem Kopf. Bis zu drei Besucher.
+- Der Besucher spielt auf einer Kopie des Bergs. Uhrzeit und Wetter kommen vom Gastgeber. Gäste, Aufgaben und Geld sind noch nicht gemeinsam.
+- Der eigene Spielstand des Besuchers bleibt unberührt, auf dem Gerät und online. Kaufen, schlafen und Feierabend gibt es im Besuch nicht. Der Besuch endet, wenn der Gastgeber schliesst, ein neuer Tag beginnt oder die Verbindung abbricht.
+- Beide brauchen dieselbe Version. Sonst erscheint ein Hinweis.
+
 ## 21.0 – 1.01.2027
 
 - Rettungsschlitten neu als fertiges 3D-Modell: beladen liegt die Person fest eingepackt in der orangen Plane, leer liegt die Plane gefaltet in der Wanne. Nichts mehr aufgesetzt

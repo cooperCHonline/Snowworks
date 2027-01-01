@@ -35,6 +35,7 @@
     f.append(d); document.body.append(f); d.querySelector('button').focus();
   });
   const name = () => { return user?.user_metadata?.name || user?.email?.split('@')[0] || 'Spieler'; };
+  G.kontoName = () => user?.user_metadata?.name || ''; // für koop.js: nur der selbst gewählte Spielername, nie ein Teil der E-Mail-Adresse
   const zeig = () => { const m = user && marke(), k = document.createElement('small'); knopf.textContent = user ? name() : 'Anmelden'; k.textContent = user ? m && !m.offen ? 'Online gespeichert' : 'Angemeldet' : 'Spielstand online sichern'; knopf.append(k); knopf.classList.toggle('an', !!user); knopf.hidden = false; };
   const kurz = d => { const k = d?.format === 2 ? d.karriere : d, f = d?.format === 2 && d.frei; const n = d?.format === 2 ? (d.plaetze?.P || []).filter(Boolean).length : 0; return [k && `Karriere Tag ${k.day}, ${G.chf(k.cash)}`, n && (n === 1 ? 'ein weiterer Berg' : `${n} weitere Berge`), f && 'freies Spiel'].filter(Boolean).join(' + ') || 'leer'; };
   const titelNeu = () => { if (G.ready && G.title !== false) G.ui.start(G.loadSave()); };
@@ -54,7 +55,7 @@
     schreib(MARKE, { user: id, zeit: data[0].geaendert, offen: JSON.stringify(hol()) !== vorher }); stand = 'Online gespeichert.';
   };
   const speichern = () => {
-    if (!user || !bereit || gestoppt || !marke()) return Promise.resolve();
+    if (!user || !bereit || gestoppt || !marke() || G.besuch) return Promise.resolve();
     if (laeuft) return laeuft.then(() => marke()?.offen ? speichern() : 0);
     clearTimeout(uhr); uhr = 0; zuletzt = Date.now();
     let gut = true;
@@ -85,7 +86,7 @@
 
   // Nach jedem Speichern im Spiel auch online, höchstens alle 10 Sekunden
   const alt = G.save;
-  G.save = () => { const o = alt(), m = lies(MARKE); if (!user && !knopf.hidden && !G.frei && G.title === false && G.day >= 2 && !lies('snowworks.kontoTipp')) { schreib('snowworks.kontoTipp', 1); G.toast('Tipp: Mit einem Konto ist dein Berg auch online gesichert. Anmelden kannst du auf der Titelseite oben rechts.'); } if (m) { schreib(MARKE, { ...m, offen: true }); if (user && !uhr) uhr = setTimeout(speichern, Math.max(500, PAUSE - (Date.now() - zuletzt))); } return o; };
+  G.save = () => { const o = alt(); if (G.besuch) return o; /* zu Besuch auf einem fremden Berg (koop.js): der eigene Stand bleibt, wie er ist */ const m = lies(MARKE); if (!user && !knopf.hidden && !G.frei && G.title === false && G.day >= 2 && !lies('snowworks.kontoTipp')) { schreib('snowworks.kontoTipp', 1); G.toast('Tipp: Mit einem Konto ist dein Berg auch online gesichert. Anmelden kannst du auf der Titelseite oben rechts.'); } if (m) { schreib(MARKE, { ...m, offen: true }); if (user && !uhr) uhr = setTimeout(speichern, Math.max(500, PAUSE - (Date.now() - zuletzt))); } return o; };
   // Auf der Titelseite wurde ein Spielstand gewechselt oder gelöscht: auch online nachführen
   G.kontoGeaendert = () => { const m = lies(MARKE); if (!m) return; schreib(MARKE, { ...m, offen: true }); zeig(); if (user && !uhr) uhr = setTimeout(() => speichern().then(zeig), 1500); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && user && G.title === false && G.ready) { G.save(); speichern(); } });

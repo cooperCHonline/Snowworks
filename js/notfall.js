@@ -26,7 +26,7 @@
   // Liegt der Spielstand nach dem Speichern wirklich auf dem Gerät? Ist der Speicher des Browsers voll oder gesperrt, merkt man es sonst erst, wenn alles weg ist.
   // Auch das Konto lädt nur hoch, was auf dem Gerät liegt. Die Warnung bleibt 18 Sekunden und kommt alle 3 Minuten wieder, bis es wieder klappt
   { let gewarnt = 0, zettel = null; const sag = (t, c, ms) => { const e = document.createElement('p'); e.textContent = t; e.className = c; e.setAttribute('role', 'alert'); $('toasts')?.prepend(e); setTimeout(() => e.remove(), ms); return e; };
-    const s1 = G.save; G.save = () => { const o = s1(); if (!o || aus || G.title !== false || G.fast) return o; let da = false; try { da = !!localStorage.getItem(key())?.includes('"zeit":' + o.zeit); } catch { }
+    const s1 = G.save; G.save = () => { const o = s1(); if (!o || aus || G.title !== false || G.fast || G.besuch /* Besucher speichern absichtlich nichts, siehe koop.js */) return o; let da = false; try { da = !!localStorage.getItem(key())?.includes('"zeit":' + o.zeit); } catch { }
       if (da) { if (gewarnt) { gewarnt = 0; zettel?.remove(); sag('Gut: Dein Spielstand wird wieder gespeichert.', 'good', 8000); } } else if (!gewarnt || Date.now() - gewarnt > 18e4) { gewarnt = Date.now(); zettel = sag('Achtung: Dein Spielstand kann gerade nicht gespeichert werden. Der Speicher des Browsers ist voll oder gesperrt, zum Beispiel im privaten Modus.', 'bad', 18000); } return o; }; }
 
   // Weiterspielen nach einem Fehler
