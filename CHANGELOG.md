@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.4 – 1.01.2027
+
+- Auch die Gästebilder bei den Rückmeldungen sind jetzt Game-Grafik statt Fotos
+
 ## 20.3 – 1.01.2027
 
 - Saison: Der Winter hat jetzt einen Kalender ab dem 1. Dezember. Besondere Tage werden am Vorabend im Gute-Nacht-Fenster angesagt, stehen in der Nacht beim Datum und haben am Morgen ein eigenes Fenster
