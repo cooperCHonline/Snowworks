@@ -1,0 +1,20 @@
+/* Feierabend am Computer: über die ganze Höhe verteilt, grössere Schrift, Luft zwischen den Zahlen, «Weiter» unten rechts (Wunsch von Cooper). Handy und Tablet bleiben wie in abend.css.
+   --e wächst mit dem Bildschirm und richtet sich nach der kleineren Seite, damit es auch auf sehr breiten Bildschirmen stimmt */
+@media (min-width:1000px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+#modal.sum #panel.sum:has(#fab){--e:min(1vh,.5625vw);padding-top:calc(var(--e)*4.5);padding-bottom:calc(var(--e)*4)}
+#panel #fab{position:relative;display:flex;flex-direction:column;box-sizing:border-box;max-width:calc(var(--e)*172);min-height:100%;padding-bottom:calc(var(--e)*8.4)}
+#panel #fab header{position:static;display:block;padding:0}
+#panel #fab h2{font-size:calc(var(--e)*7.8)}
+#panel #fab p{font-size:calc(var(--e)*2.35);line-height:1.4}#panel #fab header p{margin-top:calc(var(--e)*1.6)}
+#panel #fab .main{position:absolute;right:0;bottom:0;min-width:calc(var(--e)*27);min-height:calc(var(--e)*7);font-size:calc(var(--e)*3.4)}
+#fab .sp2{margin:auto 0;padding:calc(var(--e)*2.5) 0 calc(var(--e)*1);grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:calc(var(--e)*10)}
+#fab .tag{display:flex;flex-direction:column;gap:calc(var(--e)*4.6)}
+#fab .nr{gap:calc(var(--e)*4)}#fab .nr>div{flex:none}
+#fab .nr span,#fab .nr small{font-size:calc(var(--e)*2.15);white-space:nowrap}#fab .nr strong{font-size:calc(var(--e)*6);line-height:1.15}
+#fab .bal{height:calc(var(--e)*2.8);margin:0}#panel #fab .leg3{gap:calc(var(--e)*.8) calc(var(--e)*3.4);margin-top:calc(var(--e)*-3)}#fab .leg3 span::before{width:.6em;height:.6em;margin-right:.45em}
+#fab .sti{margin:0;gap:calc(var(--e)*2.2)}#fab .sti svg{width:calc(var(--e)*6);height:calc(var(--e)*6)}#fab .sti p b,#fab .abe b{font-size:1.08em}
+#panel #fab .sti button{min-height:calc(var(--e)*5.4);min-width:calc(var(--e)*9);padding:0 calc(var(--e)*2);font-size:calc(var(--e)*2.5)}#panel #fab .abe{margin:0}
+#panel #fab h3{font-size:calc(var(--e)*3.3)!important;margin-bottom:calc(var(--e)*1.6)}
+#panel #fab .tp{grid-template-columns:calc(var(--e)*9.5) minmax(0,1fr) auto;gap:calc(var(--e)*2.2);margin-bottom:calc(var(--e)*1.4);padding:calc(var(--e)*1.4) calc(var(--e)*2.2)}#panel #fab .tp.id{grid-template-columns:minmax(0,1fr)}
+#fab .tp b{font-size:calc(var(--e)*2.9)}#fab .tp small{margin-top:calc(var(--e)*.4);font-size:calc(var(--e)*2.05);line-height:1.34}#fab .tp small strong{margin-top:calc(var(--e)*.4)}#fab .tp img{height:auto}#fab .tp>i{font-size:calc(var(--e)*4)}#fab .tp em{font-size:calc(var(--e)*4.4)}
+}

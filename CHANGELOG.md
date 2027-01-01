@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.9 – 01.01.2027
+
+- Am PC: Die Feierabend-Seite nutzt den ganzen Bildschirm, «Weiter» ist unten rechts. In Gesprächen steht «Weiter (E)» auf dem Knopf, und Enter geht auch.
+
 ## 23.8 – 1.01.2027
 
 - Koop, Funpark-Event: Die Piste ist vorgegeben (am ersten Schlepplift beim Dorf). Aufgabe «Baue hier einen Funpark für den Event morgen» und Wegpunkt «Funpark hier bauen». Ein Funpark daneben zählt nicht. Steht auch im Erklärfenster
