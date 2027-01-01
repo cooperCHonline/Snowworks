@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.7 – 02.01.2027
+
+- Gäste stellen die Ski vor sich auf den Boden, wenn sie stehen bleiben, zum Beispiel an der Kasse
+- Auf dem Lift schauen sie zur Person daneben, nicken beim Reden, schauen hinunter und winken dir manchmal zu
+- Gute Fahrer streifen in der Kurve mit der Hand den Schnee, kleine Kinder fahren mit den Händen auf den Knien
+- Zum Vergleichen: Mit ?ohneart am Ende der Adresse sind alle neuen Eigenarten der Gäste aus
+
 ## 25.6 – 02.01.2027
 
 - Gäste am Parkplatz: Wer mit dem Auto kommt, streckt sich nach der Fahrt und nimmt die Ski heraus. Beim Heimgehen werden die Ski wieder eingeladen
