@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.3 – 1.01.2027
+
+- Saison Schritt 4: Januar bis Saisonschluss, dann beginnt der nächste Winter
+- Dreikönigstag, Januarloch, Dorfrennen, Sportferien, Fasnacht, Saisonschluss
+- Fasnacht: Wimpel und Konfetti auf dem Platz
+
 ## 21.2 – 1.01.2027
 
 - Die Leute im Dorf reagieren auf deinen Berg: Ruth, die Gemeindepräsidentin, meldet sich beim ersten neuen Lift und bringt einen Beitrag der Gemeinde
