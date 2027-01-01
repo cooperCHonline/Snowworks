@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.2 – 01.01.2027
+
+- Mitarbeiter haben jetzt freie Tage: Alle 2 bis 4 Tage fehlt jemand, manchmal auch mehrere. Am Abend vorher siehst du, wer, und an dem Tag übernimmst du die Arbeit.
+
 ## 24.1 – 01.01.2027
 
 - Fahrzeuge stehen nach dem Rausholen knapp vor dem Tor. Während eines Auftrags geht die Uhr langsamer, und der Liftschluss wartet, bis du fertig bist. Wer fertig geredet hat, lässt sich an diesem Tag nicht mehr ansprechen. Abfallsäcke stehen bei Kiosk, Haus und Werkstatt.

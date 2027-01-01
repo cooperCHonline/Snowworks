@@ -10,7 +10,7 @@
 
   // ---------- Helfer: Ein Lohn bis zu einem Viertel vom Gewinn ist gut tragbar. Vorher sagt der Berater, ab wann es so weit ist
   const TEIL = .25, HILFT = { technik: ['Reto', 'macht am Morgen den Kontrollgang und repariert Störungen', 'Kontrollgang und Störungen machst du noch selber'], patrouille: ['Nina', 'holt Verletzte vom Berg und macht am Abend die Schlusskontrolle', 'Verletzte holst du noch selber ab'], fahrer: ['Sepp', 'präpariert in der Nacht deine Pisten, am Morgen ist alles frisch', 'Die Pisten fährst du noch selber'] };
-  const helfer = () => { const g = schnitt(), o = []; for (const id of ['technik', 'patrouille', 'fahrer']) { const s = von(id), [wer, was, selber] = HILFT[id], da = G.team(id), q = M.bedarf(s), ab = r10(s.w / TEIL); o.push({ id, s, wer, was, selber, da, q, ab, geht: !da && !q && g >= ab, teil: g > 0 ? s.w / g : 9 }); } return o; };
+  const helfer = () => { const g = schnitt(), o = []; for (const id of ['technik', 'patrouille', 'fahrer']) { const s = von(id), [wer, was, selber] = HILFT[id], da = G.team(id) || G.freitage?.heute(id), q = M.bedarf(s), ab = r10(s.w / TEIL); o.push({ id, s, wer, was, selber, da, q, ab, geht: !da && !q && g >= ab, teil: g > 0 ? s.w / g : 9 }); } return o; };
 
   // ---------- Vorschläge sammeln: Zweck, Grund und wie dringend. Ein Vorschlag je Zweck
   const wirkung = q => { const n = Math.round(q.n), g = r10(q.g), T = []; if (n >= 1) T.push(`${n} ${n === 1 ? 'Gast' : 'Gäste'}`); if (g >= 10) T.push(G.chf(g)); return T.length ? `Bringt etwa ${T.join(' und ')} mehr am Tag.` : ''; };
@@ -75,6 +75,7 @@
         ${T.length ? `<div class="bal" aria-hidden="true">${T.map(q => `<i class="${q[2]}" style="flex:${Math.round(q[1])}"></i>`).join('')}</div><p class="leg3">${T.map(q => `<span class="${q[2]}">${q[0]} <b>${G.chf(q[1])}</b></span>`).join('')}</p>` : ''}
         ${s.gaeste ? `<div class="sti">${G.gesicht(l, 40)}<p><b>${B.wieder} von ${s.gaeste} kommen wieder</b>${satzS}</p></div>` : ''}
         ${bu ? `<div class="sti bu2"><p><b>${bu.verein} möchte morgen kommen</b>${bu.n} Leute, ${chf(bu.zahlt)}</p>${bu.ja ? '<em>Zugesagt</em>' : '<button data-ja>Ja</button><button data-nein>Nein</button>'}</div>` : ''}
+        ${G.freitage?.abend() || ''}
         ${AL.length ? `<p class="abe"><b>Heute Abend noch möglich</b>${AL.map(q => q.n).join(', ')}</p>` : ''}</section>
       <section class="rat"><h3>Tipps</h3>${K.length ? K.slice(0, 3).join('') : weiter()}</section></div></div>`);
     $('panel').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, nochmal = () => { const y = roll(); neu(); roll(y); };
