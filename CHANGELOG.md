@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.1 – 1.01.2027
+
+- Koop: vier neue Bilder für die Event-Karten (Funpark, Skirennen, Neuschnee, Rettung)
+- Koop-Menü: Code-Feld und Knopf auffälliger, Meldung gross und rot (nur Gestaltung)
+- Freispiel-Start im Koop: kein Fenster, keine Begrüssung
+
 ## 22.0 – 01.01.2027
 
 - Koop: gemeinsame Flotte. Jedes Fahrzeug gibt es nur noch einmal für alle. Fährt jemand damit, sehen es die anderen an seinem Ort, und einsteigen geht erst wieder, wenn er ausgestiegen ist. Steigen zwei im selben Augenblick ein, bekommt es einer.
