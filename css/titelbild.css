@@ -9,3 +9,5 @@
 @media(orientation:portrait){#title nav button,#title nav button.main{font-size:clamp(23px,6.4vw,36px);padding-block:5px}#title nav small{font-size:15px}}
 /* Balken gleitet auf der Grafikkarte weiter, auch wenn das Gerät gerade rechnet */
 #load i{width:100%;transform:scaleX(.08);transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
+/* Luft zwischen Name und Knöpfen, wo früher der Satz stand */
+@media(orientation:landscape){#title header{padding-bottom:clamp(18px,11vh,64px)}}

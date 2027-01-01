@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.7 – 01.01.2027
+
+- Titelbild: mehr Abstand zwischen Name und Knöpfen
+
 ## 19.6 – 01.01.2027
 
 - Titelbild ohne Satz unter dem Namen, und das iPhone vergrössert Texte im Spiel nicht mehr von selbst
