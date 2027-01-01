@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.6 – 02.01.2027
+
+- Gäste am Parkplatz: Wer mit dem Auto kommt, streckt sich nach der Fahrt und nimmt die Ski heraus. Beim Heimgehen werden die Ski wieder eingeladen
+- Nach dem Anziehen der Ski richten manche noch die Brille, schieben die Ski hin und her oder stampfen, andere fahren sofort los
+- Unterwegs bleibt ab und zu jemand stehen: Brille richten, aufs Handy schauen, zum Berg zeigen. Eltern warten, wenn das Kind zurückbleibt, und holen danach wieder auf
+
 ## 25.5 – 02.01.2027
 
 - Gäste auf der Piste: Nach einem harmlosen Sturz setzen sie sich auf und stehen dann auf, statt plötzlich wieder zu fahren

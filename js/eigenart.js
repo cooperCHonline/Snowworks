@@ -3,13 +3,15 @@
 // 2. Gehen: eigenes Tempo je Gruppe, eigene Haltung und eigener Armschwung. Unterwegs schaut man sich um, redet mit der Person daneben und zeigt mit der freien Hand, Kinder hüpfen
 // 3. Ski fahren: Nach einem Sturz setzt man sich auf und steht auf statt einfach wieder zu fahren. Snowboarder sitzen am Pistenrand. Wer vorne fährt, schaut zurück zur Familie,
 //    nach einem Sprung wird gejubelt, Kinder machen das Flugzeug, und wer nah an dir vorbeifährt, winkt manchmal
+// 4. Nicht einfach da: Am Parkplatz streckt man sich nach der Fahrt und nimmt die Ski aus dem Auto, beim Heimgehen lädt man sie wieder ein. Nach dem Anziehen der Ski
+//    richtet man die Brille, schiebt die Ski hin und her oder stampft. Unterwegs bleibt ab und zu jemand stehen: Brille richten, aufs Handy schauen, zum Berg zeigen, aufs Kind warten
 // Liegt aussen um guests.js, gruppen.js und szenen.js herum: Nur wer gerade nichts anderes spielt (g.spiel leer), bekommt die Eigenart. Gerechnet wird wenig: Ziele nur alle 0,4 Sekunden
 {
   const W = G.Guest.prototype, PI = Math.PI, { lerp, ss, clamp } = G, hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }, zeit = () => G.U.uTime.value;
   // Tragarten: 0 rechte Schulter (wie bisher), 1 senkrecht in der rechten Hand, 2 unter dem rechten Arm, 3 in jeder Hand ein Ski, 4 an den Bauch gedrückt (Kinder), 5 linke Schulter
   const neu = g => { const h = k => hash((g.id + 1) * 1.37 + k * 7.1), kind = !!g.child || (g.size || 1) < .85, t = h(1);
     return { p: 'ea', kind, trag: g.look?.brett ? 0 : kind ? (t < .5 ? 4 : t < .78 ? 1 : 0) : t < .30 ? 0 : t < .48 ? 5 : t < .70 ? 1 : t < .88 ? 2 : 3,
-      halt: h(2), schwung: .65 + .7 * h(3), breit: .88 + .34 * h(4), neugier: h(5), gern: h(6), huepft: kind && h(7) < .5, blick: 0, nick: 0, rede: 0, zu: 0, nz: 0, rz: 0, T: h(9) * .4, sitz: 0, juhu: 0, flug: 0, fl: 0, mutig: h(10), gruss: 0 }; };
+      halt: h(2), schwung: .65 + .7 * h(3), breit: .88 + .34 * h(4), neugier: h(5), gern: h(6), huepft: kind && h(7) < .5, blick: 0, nick: 0, rede: 0, zu: 0, nz: 0, rz: 0, T: h(9) * .4, sitz: 0, juhu: 0, flug: 0, fl: 0, mutig: h(10), gruss: 0, bk: 0, str: 0, pk: 0, pa: 0, nk: 0, na: 0, eil: 0 }; };
   const art = g => g.ea || (g.ea = neu(g));
 
   // ---------- Haltung. q = Gelenke aus people.js (nach Gang und Tragen), e = Eigenart
@@ -31,11 +33,15 @@
     if (e.juhu > 0) { const k = Math.min(1, e.juhu * 5, (1.25 - e.juhu) * 7); q.hand = null; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; q.a[i] = mi(q.a[i], [-2.7 + .14 * Math.sin(t * 10 + i), 0, s * .5, -.25], k); q.p[i] = mi(q.p[i], [.5, 0, s * .4], k); } q.hd[0] -= .12 * k; }
     if (e.fl > .02 && !g.sturz) { const k = e.fl, w = Math.sin(t * 2.3 + g.id); for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; q.a[i] = mi(q.a[i], [-.05, 0, s * (1.38 + .16 * w * s), -.06], k); q.p[i] = mi(q.p[i], [1.5, 0, s * .2], k); } q.c[2] += .10 * w * k; } };
   const halte = (q, g, t) => { const e = g.spiel, a = Math.min(1, (g.amp || 0) / .55), ph = g.phase || 0; if (e.w1 !== undefined && g.state === 'fall') return aufstehen(q, e);
-    if (g.pose) { if (g.pose < 3) { fahre(q, g, e, t); q.hd[1] += e.blick; q.c[1] += e.blick * (g.pose === 2 ? .32 : .2); q.hd[0] += e.nick * (.5 + .5 * Math.sin(t * 5.2)) * .16; } return; }
+    if (g.pose) { if (g.pose < 3) { fahre(q, g, e, t); if (e.nk > .01) { const k = e.nk, w = Math.sin(t * 7); if (e.na === 0) { q.hand = null; q.a[1] = mi(q.a[1], [-2.05 + .05 * Math.sin(t * 5), -.30, -.05, -1.95], k); q.p[1] = mi(q.p[1], [.35, 0, .15], k); q.hd[0] += .10 * k; } else if (e.na === 1) { q.f[0][2] += .15 * w * k; q.f[1][2] -= .15 * w * k; q.hd[0] += .28 * k; q.c[0] += .08 * k; } else for (let i = 0; i < 2; i++) q.f[i][1] += Math.max(0, Math.sin(t * 6.5 + i * PI)) * .09 * k; } q.hd[1] += e.blick; q.c[1] += e.blick * (g.pose === 2 ? .32 : .2); q.hd[0] += e.nick * (.5 + .5 * Math.sin(t * 5.2)) * .16; } return; }
     // Gang: vor- oder zurückgelehnt, breit oder schmal, Kinder hüpfen
     q.c[0] += (e.halt - .45) * .10 * a; for (const f of q.f) f[0] *= lerp(1, e.breit, a); if (e.huepft && a > .2) { const h = Math.abs(Math.sin(ph)) * .04 * a; q.h[1] += h; for (const f of q.f) f[1] += h * .6; }
+    // Am Auto: strecken, dann die Ski herausnehmen oder hineinlegen (bk = wie weit gebückt)
+    if (e.bk > .01 || e.str > .01) { const b = e.bk, k = e.str; q.h[1] -= .10 * b; q.hr[0] += .22 * b; q.c[0] += .50 * b - .16 * k; q.hd[0] += .15 * b - .16 * k; if (k > .01) { q.hand = null; for (let i = 0; i < 2; i++) q.a[i] = mi(q.a[i], [-2.85, 0, (i ? 1 : -1) * .35, -.35 + .1 * Math.sin(t * 2 + i)], k); } if (!g.traegt) { if (b > .05) q.hand = [[-.14, lerp(.95, .78, b), .30 + .18 * b], [.14, lerp(.95, .78, b), .30 + .18 * b]]; return; } }
     let frei = g.traegt ? tragen(q, g, e, a, ph) : 2; if (g.traegt && !e.trag) frei = 0; /* frei: welcher Arm nichts hält. 0 links, 1 rechts, 2 beide, -1 keiner */
     if (frei === 2) for (const A of q.a) A[0] *= e.schwung;
+    // Stehen bleiben: mit der freien Hand die Brille richten, aufs Handy schauen, zum Berg zeigen, das Kind herwinken
+    if (e.pk > .01) { const k = e.pk, i = frei === 2 ? 1 : frei, s = i ? 1 : -1, A = e.pa === 0 ? [-2.05 + .05 * Math.sin(t * 5), -s * .30, -s * .05, -1.95] : e.pa === 1 ? [-.72, -s * .35, s * .10, -1.55] : e.pa === 2 ? [-1.55 + .04 * Math.sin(t * 3), 0, s * .35, -.05] : [-1.0 + .22 * Math.sin(t * 6), 0, s * .30, -1.2]; if (i >= 0) { q.a[i] = mi(q.a[i], A, k); if (q.hand) q.hand[i] = null; } q.hd[0] += (e.pa === 1 ? .32 : e.pa === 2 ? -.12 : 0) * k; }
     // Kopf: zur Person daneben, in die Runde, beim Zuhören nicken
     q.hd[1] += e.blick; q.hd[0] += e.nick * (.5 + .5 * Math.sin(t * 5.2)) * .16; q.c[1] += e.blick * .22;
     // Reden: die freie Hand zeigt und wippt
@@ -64,10 +70,33 @@
     const k = Math.min(1, dt * 5); e.blick += (e.zu - e.blick) * k; e.nick += (e.nz - e.nick) * k; e.fl += ((e.flz || 0) - e.fl) * Math.min(1, dt * 3); if (Math.abs(e.blick) > .03 || e.nick > .03 || e.fl > .02) an = true; if (an) g.spiel = e; };
   // Nach einem harmlosen Sturz: 1,2 s liegen, dann aufsetzen und aufstehen, bis es bei 3,2 s weitergeht (guests.js)
   const liegt = (g, e) => { const t = g.t; if (g.hurt || t < 1.2) { e.w1 = undefined; return; } e.w1 = ss(1.2, 1.75, t); e.w2 = ss(2.1, 3.0, t); g.sturz = false; g.pose = 1; g.amp = 0; g.roll = (g.look.brett ? .9 : .9) * (1 - ss(1.3, 1.9, t)); g.pitch = hang(g) * e.w1 * (1 - e.w2); g.spiel = e; if (!e.puff && t > 2.7) { e.puff = 1; G.puff?.(g.pos.x, g.pos.y + .5, g.pos.z, 3, .3); } };
-  const u0 = W.update; W.update = function (dt) { if (this.spiel === this.ea) this.spiel = null; u0.call(this, dt); if (G.fast || this.spiel || this.hidden) return; const s = this.state;
+  // ---------- Kurze Einlagen. Solange eine läuft, wartet der normale Ablauf (true)
+  const still = (g, dt) => { g.amp = G.damp(g.amp, 0, 8, dt); g.geht = G.damp(g.geht || 0, 0, 8, dt); g.hidden = false; g.pos.y = G.surf(g.pos.x, g.pos.z); if (g.wave > 0) g.wave -= dt; }, drehen = (g, y, dt, v = 3) => { g.yaw += G.angDiff(g.yaw, y) * Math.min(1, dt * v); }, sicht = (g, d) => { const c = G.cam.position; return Math.abs(g.pos.x - c.x) < d && Math.abs(g.pos.z - c.z) < d; };
+  const einlage = (g, e, dt) => {
+    if (e.an) { const a = e.an; a.t += dt; if (g.state !== 'park') { e.an = null; e.bk = e.str = 0; return false; } g.t = Math.max(g.t, .2); still(g, dt); g.pose = 0; drehen(g, a.y, dt); e.str = a.s ? ss(.25, .7, a.t) * (1 - ss(a.d - .6, a.d - .15, a.t)) : 0; e.bk = ss(a.d, a.d + .5, a.t) * (1 - ss(a.d + .75, a.d + 1.3, a.t)); g.traegt = a.t > a.d + .6; g.spiel = e; if (a.t > a.d + 1.35) { e.an = null; e.bk = e.str = 0; g.t = 0; } return true; }
+    if (e.ab) { const a = e.ab; a.t += dt; if (g.state !== 'leave') { e.ab = null; e.bk = 0; return false; } still(g, dt); g.pose = 0; drehen(g, a.y, dt, 4); e.bk = ss(.3, .85, a.t) * (1 - ss(1.1, 1.6, a.t)); g.traegt = a.t < .95; g.skis = false; g.spiel = e; if (a.t > 1.7) { e.ab = null; e.bk = 0; e.abDa = true; return false; } return true; }
+    if (e.nach) { const a = e.nach; a.t += dt; if (g.state !== 'toLift' || !G.liftOpen) { e.nach = null; e.nk = 0; return false; } still(g, dt); g.pose = 1; g.steht = false; e.na = a.art; e.nk = Math.min(1, a.t * 4, (a.d - a.t) * 4); g.spiel = e; if (a.t > a.d) { e.nach = null; e.nk = 0; return false; } return true; }
+    if (e.pause) { const a = e.pause; a.t += dt; if (g.state !== 'weg' && g.state !== 'leave' || G.phase !== 'betrieb' || g.ausw) { e.pause = null; e.pk = 0; return false; } still(g, dt); g.pose = 0; g.traegt = !g.skis; e.pa = a.art; e.blick *= 1 - Math.min(1, dt * 4); g.spiel = e;
+      if (a.art === 3) { const c = a.kind; drehen(g, Math.atan2(c.pos.x - g.pos.x, c.pos.z - g.pos.z), dt); if (a.aus === undefined && (a.t > 7 || c.gone || c.state !== g.state || (c.pos.x - g.pos.x) ** 2 + (c.pos.z - g.pos.z) ** 2 < 2.2)) a.aus = a.t; e.pk = a.aus === undefined ? Math.min(1, a.t * 3.5) : Math.max(0, 1 - (a.t - a.aus) * 3.5); if (a.aus !== undefined && a.t > a.aus + .3) { e.pause = null; e.pk = 0; return false; } return true; }
+      if (a.art === 2) drehen(g, a.y, dt, 2); e.pk = Math.max(0, Math.min(1, a.t * 3.5, (a.d - a.t) * 3.5)); if (a.t > a.d) { e.pause = null; e.pk = 0; e.eil = 3.5; return false; } return true; }
+    return false; };
+  const u0 = W.update; W.update = function (dt) { if (this.spiel === this.ea) this.spiel = null; const um = this.um;
+    if (!G.fast) { let e = this.ea; const st = this.state;
+      // Ankunft mit dem Auto: zum Auto schauen, strecken, Ski herausnehmen. Die Gruppe nacheinander
+      if (st === 'park' && !this.eaDa) { this.eaDa = true; if (!this.g.her && G.phase === 'betrieb' && sicht(this, 110)) { e = art(this); const n = Math.max(0, this.g.m.indexOf(this)); e.an = { t: 0, d: .5 + 1.6 * hash(this.id + 5) + n * .55, s: !e.kind && hash(this.id + 6) < .45, y: (hash(this.id + 7) - .5) * .7 }; } }
+      // Heimfahrt: die Ski ins Auto legen
+      else if (st === 'leave' && e && !e.abDa && !e.ab && !this.g.her && this.exit && !this.way?.length && (this.exit[0] - this.pos.x) ** 2 + (this.exit[1] - this.pos.z) ** 2 < .16 && sicht(this, 110)) e.ab = { t: 0, y: (hash(this.id + 7) - .5) * .7 };
+      if (e && (e.an || e.ab || e.nach || e.pause) && einlage(this, e, dt)) return; }
+    u0.call(this, dt); if (this.ea?.abDa && this.state === 'leave') this.traegt = false; /* die Ski sind schon im Auto */ if (G.fast || this.spiel || this.hidden) return; const s = this.state;
+    // Ski frisch angezogen: die einen richten noch etwas, die anderen fahren gleich los
+    if (um && um.art === 'an' && !this.um && this.skis && s === 'toLift' && !this.look.brett) { const e = art(this), k = hash(this.id + 11) * 4 | 0; if (k < 3) e.nach = { t: 0, d: 1.1 + 1.7 * hash(this.id + 12), art: k }; }
     if (s === 'ski') { const e = art(this); if (e.w1 !== undefined) { e.w1 = undefined; e.puff = 0; } return faehrt(this, e, dt); } if (s === 'fall') return liegt(this, art(this)); if (this.pose > 1 || !GEHT[s]) return; const e = art(this); this.spiel = e;
+    if (e.eil > 0) e.eil -= dt;
+    // Unterwegs stehen bleiben: selten, und nur wo du es siehst. Eltern warten, wenn das Kind zurückbleibt
+    if ((s === 'weg' || s === 'leave') && !this.skis && this.amp > .45 && G.phase === 'betrieb' && (e.pT = (e.pT ?? 12 + 75 * Math.random()) - dt) < 0) { e.pT = 40 + 70 * Math.random(); if (sicht(this, 55) && !this.ausw) { let kind = null; if (!e.kind) for (const o of this.g.m) if (o.child && o.state === s && !o.gone && !o.ea?.pause) { const d = (o.pos.x - this.pos.x) ** 2 + (o.pos.z - this.pos.z) ** 2; if (d > 5 && d < 120 && (o.pos.x - this.pos.x) * Math.sin(this.yaw) + (o.pos.z - this.pos.z) * Math.cos(this.yaw) < 0) kind = o; /* nur wenn das Kind hinten ist */ }
+        const frei = !this.traegt || e.trag < 3 || e.trag === 5; e.pause = kind ? { t: 0, d: 9, art: 3, kind } : { t: 0, d: 1.7 + 1.6 * Math.random(), art: frei ? Math.random() * 3 | 0 : 2, y: PI + (Math.random() - .5) * 1.1 }; } }
     if ((e.T -= dt) < 0) { e.T = .4; ziele(this, e); } const k = Math.min(1, dt * 4.5); e.blick += (e.zu - e.blick) * k; e.nick += (e.nz - e.nick) * k; e.rede += (e.rz - e.rede) * k; };
   // Tempo: Jede Gruppe geht ihr eigenes Tempo, in der Schlange (geh) bleibt alles gleich
-  const w0 = W.walk; W.walk = function (tx, tz, dt, sp = 2) { if (!this.direkt && !G.fast) sp *= this.g.tempo ||= .80 + .30 * Math.random(); return w0.call(this, tx, tz, dt, sp); };
+  const w0 = W.walk; W.walk = function (tx, tz, dt, sp = 2) { if (!this.direkt && !G.fast) sp *= (this.g.tempo ||= .80 + .30 * Math.random()) * (this.ea?.eil > 0 ? 1.28 : 1); return w0.call(this, tx, tz, dt, sp); };
   G.eigenart = { neu, art };
 }
