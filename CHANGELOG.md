@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.2 – 01.01.2027
+
+- Leben auf dem Platz: Gäste machen eine Schneeballschlacht, bauen einen Schneemann, fotografieren sich, schwatzen oder suchen ihren Handschuh. Ihre Ski stecken dabei im Schnee. Schaust du bei der Schneeballschlacht zu, triffst dich vielleicht auch ein Ball
+
 ## 20.1 – 01.01.2027
 
 - Familien und Freunde bleiben zusammen: Sie nehmen denselben Lift und dieselbe Piste, warten unten und oben aufeinander, und wenn jemand stürzt, halten die anderen an. Holt jemand etwas am Kiosk, wartet der Rest in der Nähe
