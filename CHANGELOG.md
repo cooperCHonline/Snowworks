@@ -2,6 +2,31 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.1 – 01.01.2027
+
+- Familien und Freunde bleiben zusammen: Sie nehmen denselben Lift und dieselbe Piste, warten unten und oben aufeinander, und wenn jemand stürzt, halten die anderen an. Holt jemand etwas am Kiosk, wartet der Rest in der Nähe
+
+## 20.0 – 01.01.2027
+
+- Das Ladebild «Berg wird vorbereitet» erscheint nur noch, wenn die Vorbereitung länger als 2 Sekunden dauert. Geht es schneller, bleibt das Bild kurz dunkel, dann beginnt der Anflug.
+- Das Ladebild deckt jetzt ganz. Vorher schien das Spiel dahinter leicht durch.
+
+## 19.9 – 01.01.2027
+
+- Keine Smileys mehr über den Köpfen der Leute. Wie zufrieden die Gäste waren, siehst du am Feierabend
+
+## 19.8 – 01.01.2027
+
+- Weniger Stocken am Anfang: Nach «Weiterspielen» und im Freispiel erscheint kurz das Ladebild «Berg wird vorbereitet» mit Balken (höchstens 10 Sekunden). Dahinter lädt das Spiel die ganze Umgebung in den Grafikchip, statt wie bisher häppchenweise in den ersten Sekunden beim Spielen. Der Anflug beginnt erst danach. Bei einer neuen Karriere passiert dasselbe leise hinter dem Intro-Film.
+
+## 19.7 – 01.01.2027
+
+- Titelbild: mehr Abstand zwischen Name und Knöpfen
+
+## 19.6 – 01.01.2027
+
+- Titelbild ohne Satz unter dem Namen, und das iPhone vergrössert Texte im Spiel nicht mehr von selbst
+
 ## 19.5 – 01.01.2027
 
 - Die 3D-Technik und die Schrift liegen jetzt im Spiel selbst und kommen nicht mehr von jsDelivr und Google Fonts. Das Spiel startet so auch in Netzen, die diese Dienste sperren, und diese Dienste sehen beim Laden keine Adressen der Spieler mehr. Am Aussehen ändert sich nichts.

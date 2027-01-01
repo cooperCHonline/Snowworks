@@ -25,6 +25,7 @@
   const sicht = (ax, az, bx, bz) => { const l = Math.hypot(bx - ax, bz - az), n = Math.ceil(l / .45); for (let i = 1; i < n; i++) { const c = zelle(ax + (bx - ax) * i / n, az + (bz - az) * i / n); if (c >= 0 && zu[c]) return false; } return true; };
   // Alle paar Sekunden schauen, ob etwas gebaut oder umgestellt wurde
   let tS = -99; const pruefen = () => { const t = G.U.uTime.value; if (zu && Math.abs(t - tS) < 4) return; tS = t; let s = G.colliders.length + '|' + (G.up.teppich ? 1 : 0) + G.lifts.map(l => l.owned ? l.kind : '').join(); for (const k in G.player.veh) { const v = G.player.veh[k]; if (v.m?.visible && G.player.mode !== k) s += k + Math.round(v.x / 2) + ',' + Math.round(v.z / 2); } if (s === sig) return; sig = s; raster(); felder.clear(); };
+  G.platzFrei = (x, z) => { const c = zelle(x, z); return c >= 0 && !!zu && !zu[c]; }; // steht dort nichts im Weg?
   // Nächster Punkt auf dem Weg von (x, z) nach (tx, tz). null = geradeaus, undefined = ausserhalb oder noch nicht gerechnet
   G.gehweg = (x, z, tx, tz, v = 0, neben = 0) => {
     pruefen(); const a = zelle(x, z), b = zelle(tx, tz); if (a < 0 || b < 0) return undefined; const l = Math.hypot(tx - x, tz - z); if (l < 9 && sicht(x, z, tx, tz)) return null;
@@ -37,7 +38,7 @@
   // Aus Häusern hinaus, auch wenn sich jemand durchzwängt. Steht das Ziel selber dicht am Haus, bleibt es erreichbar
   G.vorDieWand = (p, tx, tz) => { for (const b of G.colliders) { if (b.nur || Math.max(b.hw, b.hd) < 1.2) continue; const u = p.x - b.x, v = p.z - b.z; if (Math.abs(u) + Math.abs(v) > (b.hw + b.hd) * 1.5 + 1) continue; const r = .16, lx = u * b.c - v * b.s, lz = u * b.s + v * b.c, ox = b.hw + r - Math.abs(lx), oz = b.hd + r - Math.abs(lz); if (ox <= 0 || oz <= 0) continue; { const m = tx - b.x, n = tz - b.z; if (Math.abs(m * b.c - n * b.s) < b.hw + r && Math.abs(m * b.s + n * b.c) < b.hd + r) continue; } const qx = ox < oz ? Math.sign(lx || 1) * (b.hw + r) : lx, qz = ox < oz ? lz : Math.sign(lz || 1) * (b.hd + r); p.x = b.x + qx * b.c + qz * b.s; p.z = b.z - qx * b.s + qz * b.c; } };
   // Abstand halten: Wer zu Fuss unterwegs ist, weicht dem Nächsten aus. Schlangen bleiben, wie sie sind
-  const GEHT = { weg: 1, leave: 1, stau: 1, toLift: 1, kasse: 1 };
+  const GEHT = { weg: 1, leave: 1, stau: 1, toLift: 1, kasse: 1, treff: 1 };
   G.abstand = dt => { if (G.fast) return; const M = new Map(), L = []; for (const g of G.guests) { if (!GEHT[g.state] || g.state === 'toLift' && g.lift?.queue.includes(g) || g.state === 'kasse' && g.amp < .2) continue; L.push(g); const k = Math.floor(g.pos.x) * 4096 + Math.floor(g.pos.z); const a = M.get(k); a ? a.push(g) : M.set(k, [g]); }
     for (const g of L) { const i = Math.floor(g.pos.x), j = Math.floor(g.pos.z); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (const o of M.get((i + a) * 4096 + j + b) || []) { if (o.id <= g.id) continue; const dx = g.pos.x - o.pos.x, dz = g.pos.z - o.pos.z, d = Math.hypot(dx, dz) || .01, m = g.g === o.g ? .62 : .95; if (d >= m) continue; const s = Math.min(.5, (m - d) * 3 * dt) / d; g.pos.x += dx * s; g.pos.z += dz * s; o.pos.x -= dx * s; o.pos.z -= dz * s; } } };
   // Ankunft: Parkplatz, Bushaltestelle, Hotel und Dorf. Eine Gruppe geht am Schluss dorthin zurück, wo sie hergekommen ist

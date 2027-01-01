@@ -1,17 +1,18 @@
 // Grosse Bilder für Innenräume (Stube, Werkstatt, Läden, Schaltschrank) kommen erst, wenn das Haus steht und man in der Nähe ist.
 // Vorher lädt sie niemand: Die Titelseite braucht weniger Daten, und ein Laden, den es noch nicht gibt, belegt keinen Grafikspeicher.
-// G.bildSpaeter(los, r): los() startet das Laden (meist «bild.src = ...»). Zurück kommt { auch(ding), jetzt() }: ding ist ein 3D-Teil vom Haus oder eine Funktion, die es liefert.
+// G.bildSpaeter(los, r): los() startet das Laden (meist «bild.src = ...») und gibt am besten das Bild zurück, dann weiss der Ladebalken vor dem Spielstart, wann es da ist. Zurück kommt { auch(ding), jetzt() }: ding ist ein 3D-Teil vom Haus oder eine Funktion, die es liefert.
 // Geladen wird, sobald im Spiel eines der Teile sichtbar ist und Kamera oder Spielfigur näher als r Meter sind. Mit ?test kommt alles gleich beim Spielstart (Bilder für Vergleiche), ausser mit ?spaeter
 {
   const Q = new URLSearchParams(location.search), sofort = Q.has('test') && !Q.has('spaeter'); let W = [], box = null, mitte = null;
-  const hol = e => { if (e.ok) return; e.ok = true; try { e.los(); } catch (x) { console.warn('Bild', x); } };
+  let unterwegs = 0; const da = () => { unterwegs = Math.max(0, unterwegs - 1); };
+  const hol = e => { if (e.ok) return; e.ok = true; try { const i = e.los(); if (i instanceof HTMLImageElement && !i.complete) { unterwegs++; i.addEventListener('load', da, { once: true }); i.addEventListener('error', da, { once: true }); } } catch (x) { console.warn('Bild', x); } };
   const sichtbar = o => { for (let p = o; p; p = p.parent) { if (!p.visible) return false; if (p === G.scene) return true; } return false; };
   const nah = (e, c) => { for (const q of e.D) { let d = null; try { d = typeof q === 'function' ? q() : q; } catch { } if (!d?.isObject3D || !sichtbar(d)) continue; box ||= new THREE.Box3(); mitte ||= new THREE.Vector3(); box.setFromObject(d); if (box.isEmpty()) d.getWorldPosition(mitte); else box.getCenter(mitte); for (const p of c) if (p && Math.hypot(mitte.x - p.x, mitte.z - p.z) < e.r) return true; } return false; };
   const schau = () => { if (!W.length || !G.ready || !G.scene) return; const spielt = G.title === false || window.titelbildDa === false /* Titelseite zeigt ausnahmsweise die 3D-Welt */; if (!spielt) return; const c = [G.cam?.position, G.player?.pos]; /* Kamera oder Spielfigur in der Nähe (im Film ist die Kamera anderswo) */ if (!c[0] && !c[1]) return;
     for (const e of W) if (!e.ok && (sofort || !e.D.length || nah(e, c))) hol(e); W = W.filter(e => !e.ok); };
   { let zuletzt = 0; const takt = t => { requestAnimationFrame(takt); if (t - zuletzt > 250) { zuletzt = t; schau(); } }; requestAnimationFrame(takt); } /* im Takt der Bilder: ruht, wenn das Fenster nicht zu sehen ist */
   G.bildSpaeter = (los, r = 150) => { const e = { los, r, D: [], ok: false }; W.push(e); return { auch(d) { if (d && !e.ok) e.D.push(d); return this; }, jetzt() { hol(e); } }; };
-  G.bildSpaeter.offen = () => W.length; G.bildSpaeter.schau = schau; /* für Tests: sofort nachsehen */
+  G.bildSpaeter.offen = () => W.length; G.bildSpaeter.schau = schau; /* für Tests: sofort nachsehen */ G.bildSpaeter.unterwegs = () => unterwegs; /* angefordert, aber noch nicht da (warmlauf.js wartet darauf) */
 }
 // Kleine Sachen als fertige Bilder auf flachen oder leicht gebogenen Flächen: Flaschen, Werkzeug, Schubladen, Geräte. Ein Bild pro Ort, darin liegen alle Teile nebeneinander.
 // Felder = { name: [links, oben, breit, hoch] } in Bildpunkten eines Blattes, das BW breit und BH hoch ist
@@ -27,7 +28,7 @@ G.flach = (Felder, BW, BH) => {
 // Material dazu. o: rauh, hell (Farbe), glut (leuchtet mit dem Bild), durch (Bild mit Durchsicht). Mehrere Materialien teilen sich ein Bild
 G.flachMat = (datei, ...O) => {
   const M = O.map(o => { const m = new THREE.MeshStandardMaterial({ color: 0x8a7a6a, roughness: o.rauh ?? .7 }); if (o.durch) { m.alphaTest = .5; m.visible = false; } return m; }), i = new Image();
-  i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = G.low ? 2 : 8; t.needsUpdate = true; M.forEach((m, k) => { m.map = t; m.visible = true; m.color.set(O[k].hell ?? 0xffffff); if (O[k].glut) { m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = O[k].glut; } m.needsUpdate = true; }); }; const los = () => { i.src = (G.imgBase || 'img/') + datei; }, sp = O.map(o => o.spaeter).filter(Boolean); if (sp.length) { const l = G.bildSpaeter(los, O.find(o => o.nah)?.nah ?? 150); sp.forEach(d => l.auch(d)); } else los(); /* spaeter: 3D-Teil vom Haus, siehe G.bildSpaeter */
+  i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = G.low ? 2 : 8; t.needsUpdate = true; M.forEach((m, k) => { m.map = t; m.visible = true; m.color.set(O[k].hell ?? 0xffffff); if (O[k].glut) { m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = O[k].glut; } m.needsUpdate = true; }); }; const los = () => { i.src = (G.imgBase || 'img/') + datei; return i; }, sp = O.map(o => o.spaeter).filter(Boolean); if (sp.length) { const l = G.bildSpaeter(los, O.find(o => o.nah)?.nah ?? 150); sp.forEach(d => l.auch(d)); } else los(); /* spaeter: 3D-Teil vom Haus, siehe G.bildSpaeter */
   // glutbild: eigenes Bild fürs Leuchten in der Nacht (nur die Scheiben), geht mit der Dämmerung an
   O.forEach((o, k) => { if (!o.glutbild) return; const e = new Image(); e.onload = () => { const t = new THREE.Texture(e); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; const m = M[k]; m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = 0; m.needsUpdate = true; setInterval(() => { m.emissiveIntensity = (G.U?.uNight?.value || 0) * (o.nacht ?? 1); }, 400); }; e.src = (G.imgBase || 'img/') + o.glutbild; }); return M.map(m => G.share(m));
 };
