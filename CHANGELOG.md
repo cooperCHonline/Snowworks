@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.4 – 1.01.2027
+
+- Neu liegt an vielen Tagen ein Nebelmeer im Tal: Dorf und Skigebiet sind in der Sonne, darunter die Nebeldecke. Am Morgen steht sie hoch, am Mittag sinkt sie und reisst auf
+- Vom Gipfel siehst du jetzt über das Nebelmeer bis zu den Bergen. Am Morgen und am Abend leuchtet es in den Farben des Himmels
+- An klaren Tagen siehst du bis zum See. Er hat jetzt Eis am Ufer und Eisschollen statt eines dunklen Ovals
+
 ## 19.3 – 01.01.2027
 
 - Schnellerer Start: Die Bilder für Stube, Werkstatt, Sportladen, Käserei, Fondue-Gondel und Schaltschrank werden nicht mehr vor der Titelseite geladen, sondern erst beim Spielstart. Bis zur Titelseite sind das am PC rund 3,5 MB und am Handy rund 1,3 MB weniger. Im Spiel sieht alles gleich aus.
