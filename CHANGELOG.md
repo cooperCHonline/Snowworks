@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.7 – 1.01.2027
+
+- Koop-Menü: Auf jeder Event-Karte stehen unter dem Titel drei Sätze, worum es geht (nur Gestaltung)
+
 ## 22.6 – 1.01.2027
 
 - Koop: Mitspieler und ihre Fahrzeuge bewegen sich flüssig statt ruckartig (Sendezeit, Puffer, weiche Kurve)
