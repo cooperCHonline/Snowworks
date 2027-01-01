@@ -2,6 +2,13 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.7 – 01.01.2027
+
+- Koop, Funpark-Wettbewerb: Funpark-Module, Pfosten, Tafeln, Wegweiser und Netze baut ihr jetzt gemeinsam. Was einer setzt, versetzt oder wegnimmt, sehen alle sofort. Geht eine Meldung verloren, gleicht sich der Stand nach ein paar Sekunden von selbst an.
+- Koop, Tag 2: Der Wettbewerb läuft. Einer nach dem anderen, drei Runden reihum, die Reihenfolge wird ausgelost. Wer dran ist, startet auf Ski oberhalb vom Park und hat 100 Sekunden für einen Trick. Die anderen stehen zu Beginn neben dem Park und schauen zu.
+- Am Schluss die Rangliste mit allen Versuchen: Es zählt der beste Trick, bei Gleichstand die Summe.
+- Noch nicht gemeinsam: gespurte Pisten und die Fahrzeuge.
+
 ## 21.6 – 1.01.2027
 
 - Freispiel: Tageszeit entfernt, Start immer am Morgen um 09:00
