@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.2 – 1.01.2027
+
+- Koop, Rückfrage beim Verlassen: Text in der Mitte, oben das Bild vom Event, darunter wer noch im Event ist
+
 ## 23.1 – 1.01.2027
 
 - Koop: Alle tragen die gleichen Team-Kleider, jeder Spieler hat eine eigene Helmfarbe (Gelb, Blau, Grün, Weiss), dazu andere Haar- und Brillenfarbe. Punkt in der Helmfarbe am Namensschild und in der Spielerliste
