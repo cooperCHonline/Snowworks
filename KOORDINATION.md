@@ -11,7 +11,7 @@ Versionsnummer: immer die nächste freie nach `js/version.js` auf GitHub. Kommt 
 | Koop-Chat | Koop-Modus: Menü, Vorraum, Events, Verbindung, gemeinsame Pisten und Bauten, Wettbewerb | `js/koop.js` (ganz). Kleine Haken in `js/konto.js` (`G.besuch`, `G.kontoName`) und `js/notfall.js` (`G.besuch`) | 21.1, 21.4, 21.7, 21.8 |
 | Koop-Chat | Konto, Ladebild, Notfall, Service Worker, eigene Schrift und 3D-Technik | `js/konto.js`, `js/warmlauf.js`, `js/notfall.js`, `js/schnell.js`, `sw.js`, `js/flach.js` | 18.7 bis 20.0 |
 | Chat «Snoworks Games I» | Freispiel-Start, Leben auf dem Platz, Saison, Gestaltung der Fenster, Bilder der Koop-Events | `js/freispiel.js`, `js/saison.js`, `css/bau.css`, `js/start.js`, Bilder (auch `img/koop/`), Ordner `uebergabe/` | 20.1 bis 21.0, 21.2, 21.3, 21.5, 21.6, 22.1 |
-| Chat «Snowworks Titelbild Animation» | Titelbild | `js/titelbild.js`, `css/titelbild.css` | 19.6, 19.7 |
+| Chat «Snowworks Titelbild Animation» | Titelbild, selber Ski fahren (Bremsen, Sturz), Verhalten der Gäste (Gruppen, Szenen auf dem Platz, Ski an- und ausziehen), Lage der Knöpfe unten am PC | `js/titelbild.js`, `css/titelbild.css`, `js/skifahren.js`, `js/sturz.js` (kommt), `js/gruppen.js`, `js/szenen.js`, `js/regungen.js`, `js/umziehen.js`, `js/tritt.js`, Haltungen in `js/people.js`, `css/knoepfe.css` | 19.6, 19.7, 19.9 bis 20.8, 22.3 |
 
 ## Zwischenstand (01.01.2027, 18:35)
 
@@ -22,7 +22,7 @@ Online ist Version 21.9. Darin steckt alles, was die Chats bis jetzt hochgeladen
 - **«Snoworks Games I», online:** Freispiel-Start mit Frage zuerst (21.5), Start um 09:00 (21.6), Saison und Leute (21.2, 21.3).
 - **«Snoworks Games I», online seit 22.1:** vier Bilder für die Event-Karten in `img/koop/` (park, rennen, schnee, rettung). Im Koop-Menü Code-Feld und Knopf auffälliger und die Meldung gross und rot, nur Gestaltung am Ende von `css/bau.css` auf `.kv input[name=code]`, `.kv button[data-kp=hin]`, `.kv .kf`. `G.freiStart(sv)` ohne zweiten Wert: im Koop und beim Besuch kein Fenster, keine Begrüssung. `js/koop.js` ist nicht verändert.
 - **«Snoworks Games I», Übergabe an den Koop-Chat (1.1.2027, Videos von Cooper aus dem Test zu dritt):** Ursache und ausgerechneter Vorschlag für die ruckelnden Mitspieler und für den Mitspieler, der im Lift neben dem Sessel schwebt. Siehe `uebergabe/LIES_MICH.md` mit Patch und Rechentest. Bitte übernehmen oder verwerfen, ich baue es nicht selber ein.
-- **«Snowworks Titelbild Animation»:** nichts offen. Der dort besprochene Textchat wird vom Koop-Chat gebaut.
+- **«Snowworks Titelbild Animation», online seit 22.3:** Bremsen ohne gekreuzte Ski, Skiknöpfe am PC nebeneinander. **In Arbeit:** Sturz mit Fallen, Rutschen und Aufstehen (`js/sturz.js`, `js/skifahren.js`). Hinweis für den Koop-Chat: `G.skiFigur()` liefert neu auch `halt_` (Seite beim Querstellen, 1 oder -1) und `hang` (Steigung). Ohne diese Werte sieht die Figur der Mitspieler trotzdem richtig aus, nur die Seite stimmt nicht immer.
 
 Jeder Chat trägt hier selber nach, was er gerade baut, bevor er anfängt.
 

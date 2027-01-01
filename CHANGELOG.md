@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 22.3 – 01.01.2027
+
+- Ski fahren: Beim Bremsen kreuzen sich die Ski nicht mehr. Wer schnell ist, stellt sie parallel quer und bleibt so bis zum Stillstand, wer langsam ist, bremst im Pflug. Am Computer stehen Ski, Sprung und Trick unten nebeneinander statt als Turm vor der Figur
+
 ## 22.2 – 01.01.2027
 
 - Koop: kleiner Textchat. Am PC öffnet Enter eine Zeile unten rechts, nochmals Enter sendet, Esc schliesst. Höchstens drei Zeilen, nach 8 Sekunden weg. Handy und Tablet zeigen die Nachrichten als Meldung. Gespeichert wird nichts.

@@ -3,7 +3,7 @@
 // W oder Stick nach vorn: anschieben, ab 12 km/h Hocke (weniger Luftwiderstand, träger). S: bremsen, langsam im Pflug, schnell mit quer gestellten Ski.
 // Leertaste halten und loslassen: Sprung, je länger geladen, desto höher. In der Luft: A, D drehen, W, S Salto, Q Grab. Sauber landen gibt Punkte, sonst Sturz
 {
-  const P = G.player, PI = Math.PI, MERK = 'snowworks.tricks', S = P.sk = { vx: 0, vz: 0, vf: 0, hocke: 0, brems: 0, quer: 0, pflug: 0, lade: 0, flip: 0, flipV: 0, zeig: 0, vis: 0, grab: 0, grabT: 0, grabArt: '', sturz: 0, rutsch: 0, pkt: 0 };
+  const P = G.player, PI = Math.PI, MERK = 'snowworks.tricks', S = P.sk = { vx: 0, vz: 0, vf: 0, hocke: 0, brems: 0, quer: 0, pflug: 0, art: 0, seite: 1, lade: 0, flip: 0, flipV: 0, zeig: 0, vis: 0, grab: 0, grabT: 0, grabArt: '', sturz: 0, rutsch: 0, pkt: 0 };
   let N, fp, best = 0; try { best = +JSON.parse(localStorage.getItem(MERK))?.best || 0; } catch { }
   const sgn = Math.sign, abs = Math.abs;
 
@@ -17,7 +17,8 @@
     const p = P.pos, K = G.keys, U = G.up, tw = G.rett.tow, n = G.normal(p.x, p.z, N ||= new THREE.Vector3(), 1), st = G.snow.at(p.x, p.z), off = st[1], dp = G.snow.depth(p.x, p.z), liegt = S.sturz > 0;
     if (P.v !== S.vf) { S.vx = Math.sin(P.yaw) * P.v; S.vz = Math.cos(P.yaw) * P.v; } /* jemand anders hat das Tempo gesetzt (anhalten, versetzen) */ if (G.paused) S.vx = S.vz = 0; if (liegt) { ix = iy = 0; S.sturz -= dt; }
     P.steer = G.damp(P.steer, ix * (tw ? .8 : 1), tw ? 4 : 6, dt); let vx = S.vx, vz = S.vz; const sp = Math.hypot(vx, vz);
-    S.hocke = G.damp(S.hocke, !tw && !P.air && iy > .6 && sp > 3.4 ? 1 : 0, 7, dt); S.brems = G.damp(S.brems, !P.air && iy < -.2 ? Math.min(1, -iy) : 0, 9, dt); { const q = G.ss(2.5, 7, sp); S.quer = G.damp(S.quer, tw ? 0 : S.brems * q, 8, dt); S.pflug = S.brems * (1 - q); }
+    S.hocke = G.damp(S.hocke, !tw && !P.air && iy > .6 && sp > 3.4 ? 1 : 0, 7, dt); S.brems = G.damp(S.brems, !P.air && iy < -.2 ? Math.min(1, -iy) : 0, 9, dt); { // Wer schnell bremst, stellt die Ski quer und bleibt so bis zum Stillstand. Nur wer schon langsam ist, bremst im Pflug. Nie beides durcheinander
+      if (S.brems < .1 || P.air) S.art = 0; else if (!S.art) { S.art = sp > 3.6 && !tw ? 2 : 1; S.seite = abs(P.steer) > .12 ? sgn(P.steer) : S.seite || 1; } const q = S.art === 2 ? S.brems * G.ss(0, .8, sp + S.quer) : 0; S.quer = G.damp(S.quer, q, S.art === 2 ? 7 : 4.5, dt); S.pflug = G.damp(S.pflug, S.art === 1 ? S.brems * G.ss(.25, 1.1, sp) : 0, 7, dt); }
     if (K.Space && !tw && !P.air && !liegt) S.lade = Math.min(1, S.lade + dt / .45);
     let f0 = Math.sin(P.yaw), f1 = Math.cos(P.yaw), vf = vx * f0 + vz * f1;
 
@@ -27,7 +28,7 @@
       f0 = Math.sin(P.yaw); f1 = Math.cos(P.yaw); const r0 = f1, r1 = -f0; vf = vx * f0 + vz * f1; let vl = vx * r0 + vz * r1; const gx = 9.02 * n.x, gz = 9.02 * n.z, gf = gx * f0 + gz * f1;
       // Längs: Hangabtrieb, Gleitreibung (im Tiefschnee mehr), Luft, Verlust in der Kurve, Bremse, Anschieben
       let a = gf - sgn(vf) * (.30 + off * (U.ski2 ? .25 : .8) + (1 - st[0]) * .12) * (U.ski1 ? .7 : 1) - (U.ski1 ? .0075 : .011) * (1 - .5 * S.hocke) * vf * abs(vf) - abs(P.steer) * vf * .11 * (1 - .4 * S.hocke);
-      if (iy > .2 && vf < 3.4 && !liegt) a += 3.4 * iy; a -= sgn(vf) * S.brems * (tw ? 5 : 5.2 + 3.0 * G.ss(2.5, 7, sp)) * (1 - .2 * off); if (liegt) a -= sgn(vf) * 8;
+      if (iy > .2 && vf < 3.4 && !liegt) a += 3.4 * iy; a -= sgn(vf) * S.brems * (tw ? 5 : 4.2 + 4.6 * S.quer) * (1 - .2 * off); if (liegt) a -= sgn(vf) * 8;
       const v0 = vf; vf += a * dt; if ((iy < -.2 || liegt) && v0 * vf < 0) vf = 0; if (abs(vf) < .06 && abs(gf) < .32 && iy <= .2) vf = 0; vf = G.clamp(vf, tw ? 0 : -2, tw ? 17 : (U.ski1 ? 30 : 24) + 6 * S.hocke);
       // Quer: Die Kante hält bis zur Haftgrenze, darüber rutscht man. Auf der Piste mehr Halt als im Tiefschnee
       const halt = liegt ? 4 : tw ? 40 : 15.5 - 6 * off + (U.ski1 ? 1.5 : 0); vl += (gx * r0 + gz * r1) * dt; vl = abs(vl) <= halt * dt ? 0 : vl - sgn(vl) * halt * dt; S.rutsch = G.damp(S.rutsch, Math.min(1, abs(vl) / 3.5), 10, dt);
@@ -71,9 +72,9 @@
 
   // Eigene Figur von aussen. Der Salto dreht um die Körpermitte, nicht um die Füsse
   const fig = { size: 1.03, nah: true, id: 3, skill: .9 };
-  G.skiFigur = () => { const a = S.zeig, liegt = S.sturz > 0, q = liegt ? 0 : S.quer, y = P.yaw + S.vis + q * 1.25; fp ||= new THREE.Vector3(); const s = Math.sin(a) * .85, c = (1 - Math.cos(a)) * .85; fig.pos = a ? fp.set(P.pos.x - Math.sin(y) * s, P.pos.y + c, P.pos.z - Math.cos(y) * s) : P.pos;
-    fig.yaw = y; fig.pitch = (liegt ? 0 : P.bpitch) + a; fig.roll = liegt ? .9 * Math.min(1, (1.9 - S.sturz) * 6) * Math.min(1, S.sturz * 3) : P.roll - q * .20; fig.v = P.v; fig.inAir = P.air > .12; fig.land = P.land; fig.amp = P.pose === 1 && Math.abs(P.v) > .3 ? .5 : 0; fig.phase = G.U.uTime.value * 5; fig.pose = P.pose; fig.zieht = !!G.rett.tow; fig.look = P.look;
-    fig.hocke = S.hocke; fig.pflug = S.pflug; fig.halt = q; fig.duck = P.air ? 0 : S.lade; fig.grab = S.grab; fig.sturz = liegt && S.sturz > .35; return fig; };
+  G.skiFigur = () => { const a = S.zeig, liegt = S.sturz > 0, q = liegt ? 0 : S.quer, y = P.yaw + S.vis - q * 1.32 * S.seite; fp ||= new THREE.Vector3(); const s = Math.sin(a) * .85, c = (1 - Math.cos(a)) * .85; fig.pos = a ? fp.set(P.pos.x - Math.sin(y) * s, P.pos.y + c, P.pos.z - Math.cos(y) * s) : P.pos;
+    fig.yaw = y; fig.pitch = (liegt ? 0 : P.bpitch * (1 - q)) + a; fig.hang = Math.tan(Math.abs(P.bpitch || 0)); fig.roll = liegt ? .9 * Math.min(1, (1.9 - S.sturz) * 6) * Math.min(1, S.sturz * 3) : P.roll * (1 - q) + q * S.seite * (.10 + .24 * Math.min(1, Math.abs(P.v) / 9)); fig.v = P.v; fig.inAir = P.air > .12; fig.land = P.land; fig.amp = P.pose === 1 && Math.abs(P.v) > .3 ? .5 : 0; fig.phase = G.U.uTime.value * 5; fig.pose = P.pose; fig.zieht = !!G.rett.tow; fig.look = P.look;
+    fig.hocke = S.hocke; fig.pflug = S.pflug; fig.halt = q; fig.halt_ = S.seite; fig.duck = P.air ? 0 : S.lade; fig.grab = S.grab; fig.sturz = liegt && S.sturz > .35; return fig; };
   G.trickRekord = () => best;
 
   // Knöpfe fürs Handy: Sprung (halten und loslassen) und Trick. Nur auf Ski sichtbar

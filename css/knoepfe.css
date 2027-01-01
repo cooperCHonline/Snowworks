@@ -19,6 +19,8 @@ body[data-fz] #dock.kn #speed{grid-area:1/4}body[data-fz] #dock.kn #tPut{grid-ar
 body[data-menu] #dock.kn{display:none!important}
 /* Zu Fuss und auf Ski: Handlung oben, darunter Tempo und Ski */
 body:not([data-fz]) #dock.kn #tools{flex-direction:column;align-items:center;gap:var(--l)}
+/* Am Computer nebeneinander, sonst steht ein Turm vor der eigenen Figur */
+body:not([data-fz]):not(.klein) #dock.kn #tools{flex-direction:row;flex-wrap:nowrap;align-items:flex-end;justify-content:center}body:not([data-fz]):not(.klein) #dock.kn #tools #speed{order:-1;align-self:center}
 /* Tablet und Handy */
 body.klein #dock.kn{--k:84px;--b:74px;--a:118px;--s:31px;--f:13.5px;max-width:none}
 body.klein:not([data-fz]) #dock.kn{flex-direction:column;align-items:flex-end}body.klein:not([data-fz]) #dock.kn #tools{align-items:flex-end;flex-wrap:nowrap;max-width:none}body.klein:not([data-fz]) #dock.kn #act{min-height:48px;max-width:min(236px,60vw);padding:8px 15px 8px 12px;text-align:left}body.klein #dock.kn #setz{justify-content:flex-end;max-width:min(520px,72vw)}
