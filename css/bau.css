@@ -198,3 +198,13 @@ body.bergan #drehen,body.bau #drehen{display:none!important}
 #modal.arbeit #panel.arbeit .kv button[data-kp=hin]{min-width:0;min-height:48px;padding:0 11px;background:#ffc933!important;color:#0b1728!important;font:700 19px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em}
 #modal.arbeit #panel.arbeit .kv button[data-kp=hin]:disabled{opacity:.65}
 #modal.arbeit #panel.arbeit .kv .kf{margin:2px 0 0;padding:8px 12px;background:#a8281f;border-left:6px solid #ffc933;color:#fff;font:700 clamp(17px,3vh,22px)/1.2 Barlow,Arial,sans-serif}
+/* Koop-Menü, Event-Karten: unter dem Titel drei Sätze, worum es geht (Wunsch von Cooper). Der Aufbau kommt aus koop.js und bleibt, wie er ist: Die eigene Zeile der Karte (Kurztext oder «Folgt») steht gelb, die drei Sätze hängen als ::after daran. Neues Event: hier eine Zeile mit seinem data-ev ergänzen */
+#modal.arbeit #panel.arbeit .kg .jobs.kj button:not([aria-label]){display:grid;grid-template-columns:minmax(0,1fr);align-content:end;justify-items:start;padding:0 clamp(9px,1.2vw,20px) clamp(7px,1.5vh,16px)}
+#modal.arbeit #panel.arbeit .kg .jobs.kj button::before{background:linear-gradient(0deg,#091220f7 0%,#091220e6 42%,#0912204d 76%,#09122000 100%)}
+#modal.arbeit #panel.arbeit .kg .jobs.kj b{position:relative;left:auto;right:auto;bottom:auto;z-index:2;margin:0 0 2px;font-size:clamp(18px,3.5vh,34px)!important}
+#modal.arbeit #panel.arbeit .kg .jobs.kj span{display:block!important;position:relative;left:auto;right:auto;bottom:auto;z-index:2;max-width:none;padding:0;white-space:normal;overflow:visible;text-align:left;color:#ffc933;font:700 clamp(11.5px,1.8vh,15px)/1.2 Barlow,Arial,sans-serif}
+#modal.arbeit #panel.arbeit .kg .jobs.kj span::after{display:block;margin-top:2px;color:#e6edf5;font:500 clamp(11.5px,1.8vh,15px)/1.25 Barlow,Arial,sans-serif}
+#modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=park] span::after{content:"Baut zusammen einen Funpark. Am nächsten Tag messt ihr euch beim Event. Der beste Trick gewinnt."}
+#modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=rennen] span::after{content:"Steckt zusammen einen Lauf aus. Dann fährt jeder gegen die Uhr. Die beste Zeit gewinnt."}
+#modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=schnee] span::after{content:"Über Nacht ist viel Schnee gefallen. Räumt und spurt zusammen den Berg. Schafft ihr es bis zur Öffnung?"}
+#modal.arbeit #panel.arbeit .kg .jobs.kj button[data-ev=rettung] span::after{content:"Auf den Pisten gibt es Verletzte. Bringt sie zusammen sicher ins Tal. Jede Minute zählt."}
