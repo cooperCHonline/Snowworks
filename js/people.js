@@ -133,6 +133,7 @@
     if (g.trage) { q.c[0] += .03; q.hand = [[-.31, .80, g.trage], [.31, .80, g.trage]]; } // Sanitäter an der Trage: hinten greift man nach vorne, vorne nach hinten
     if (g.schiebt) { q.c[0] += .16; q.hd = [-.02, lookY * .5, 0]; q.hand = [[-.255, 1.00, .36], [.255, 1.00, .36]]; } // hinter der Schneefräse
     if (g.zieht && (k === 1 || k === 2)) { const y = k === 2 ? .80 : .86, z = k === 2 ? .02 : .0; q.hand = [[-.315, y, z], [.315, y, z]]; q.p = [[1.42, 0, -.02], [1.42, 0, .02]]; }
+    if (g.spiel) G.spielPose(q, g, t); // Szenen auf dem Platz, siehe szenen.js
     if (wave) { q.hand = null; q.a[1] = [G.lerp(q.a[1][0], -2.7, wave), 0, G.lerp(q.a[1][2], .55 + Math.sin(T * 11) * .28, wave), G.lerp(q.a[1][3], -.35, wave)]; q.hd[1] *= 1 - wave; }
     return q;
   };
