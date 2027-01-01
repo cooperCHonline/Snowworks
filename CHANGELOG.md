@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.3 – 1.01.2027
+
+- Saison: Der Winter hat jetzt einen Kalender ab dem 1. Dezember. Besondere Tage werden am Vorabend im Gute-Nacht-Fenster angesagt, stehen in der Nacht beim Datum und haben am Morgen ein eigenes Fenster
+- Samichlaus (Tag 6): Er steht mit Schmutzli und dem Esel auf dem Platz, man kann beide ansprechen, und es kommen mehr Familien
+- Advent (Tag 7, 14 und 21): Der Tannenbaum auf dem Platz bekommt Lichter und einen Stern, danach Lichterketten, jede Woche etwas mehr. Anna steht beim Baum
+- Neue Zeile «Saison» im Menü: die nächsten besonderen Tage und wen du im Dorf schon getroffen hast
+- Porträts vom Team in Game-Grafik statt als Foto
+
 ## 20.2 – 01.01.2027
 
 - Leben auf dem Platz: Gäste machen eine Schneeballschlacht, bauen einen Schneemann, fotografieren sich, schwatzen oder suchen ihren Handschuh. Ihre Ski stecken dabei im Schnee. Schaust du bei der Schneeballschlacht zu, triffst dich vielleicht auch ein Ball

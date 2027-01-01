@@ -1,6 +1,6 @@
 # Snowworks
 
-Version 20.2 ([alle Versionen](CHANGELOG.md))
+Version 20.3 ([alle Versionen](CHANGELOG.md))
 
 3D-Spiel im Browser: Baue dein eigenes Skigebiet. Ziehe Pisten durch den Tiefschnee, repariere den alten Schlepplift und wachse bis zur Sesselbahn.
 
