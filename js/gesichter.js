@@ -2,7 +2,7 @@
 {
   const ORT = 'img/leute/', TEAM = Object.values(G.TEAM).flat(), W = new RegExp(`(^|[^A-Za-zÄÖÜäöü])(${TEAM.join('|')})(?![A-Za-zäöü])`);
   const zahl = t => { let h = 7; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d) >>> 0; return (h ^ h >>> 13) >>> 0; };
-  const NEU = '?v=2'; // Porträts in Game-Grafik statt Fotos (1.1.2027): neue Adresse, sonst zeigt das Lager auf dem Gerät noch eine Weile das alte Bild
+  const NEU = '?v=3'; // Porträts in Game-Grafik statt Fotos (1.1.2027): neue Adresse, sonst zeigt das Lager auf dem Gerät noch eine Weile das alte Bild
   G.kopfBild = (name, g = 56, c = '') => `<img class="kopf ${c}" src="${ORT}${name.toLowerCase()}.webp${NEU}" alt="" width="${g}" height="${g}">`;
   // Gast: gleicher Name, gleiches Gesicht. Familien 0 bis 2, Frauen 3 bis 5, Männer 6 bis 8
   const gast = n => { const h = zahl(n); return `gast${/^Familie/.test(n) ? h % 3 : /^Frau/.test(n) ? 3 + h % 3 : /^Herr/.test(n) ? 6 + h % 3 : h % 9}`; };
