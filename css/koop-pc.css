@@ -1,0 +1,18 @@
+/* Koop-Menü am Computer: Man sitzt weiter weg als am Handy, darum grössere Texte (Wunsch von Cooper). Handy und Tablet bleiben genau wie in koop.js und bau.css */
+@media (min-width:1000px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+html #modal.arbeit #panel.arbeit:has([data-koop]) header p{max-width:none;font-size:clamp(19px,2.5vh,34px);line-height:1.35}
+html #modal.arbeit #panel.arbeit .kg{gap:clamp(14px,1.5vw,30px)}
+html #modal.arbeit #panel.arbeit .mf.kv{flex-basis:clamp(360px,31%,760px)}
+/* links: Name, Code, Spieler, Bereit */
+html #modal.arbeit #panel.arbeit .kp .kw,html #modal.arbeit #panel.arbeit .kp .kf{font-size:clamp(18px,2.3vh,31px);line-height:1.4}
+html #modal.arbeit #panel.arbeit .kp .kw:not(.kf){color:#dbe5f0}
+html #modal.arbeit #panel.arbeit .kp .ks{font-size:clamp(18px,2.2vh,30px);padding:.6em .75em}
+html #modal.arbeit #panel.arbeit .kp .mz [role=group] button{font-size:clamp(20px,2.5vh,34px);min-height:clamp(50px,5.4vh,76px)}
+html #modal.arbeit #panel.arbeit .kv input{font-size:clamp(19px,2.3vh,31px);min-height:clamp(50px,5.4vh,76px)}
+html #modal.arbeit #panel.arbeit .kv input[name=code]{font-size:clamp(25px,3vh,42px)}
+/* rechts: Event-Karten */
+html #modal.arbeit #panel.arbeit .kg .jobs.kj b{font-size:clamp(26px,4.2vh,60px)!important;margin-bottom:.12em}
+html #modal.arbeit #panel.arbeit .kg .jobs.kj span{font-size:clamp(17px,2.25vh,31px);line-height:1.25}
+html #modal.arbeit #panel.arbeit .kg .jobs.kj span::after{font-size:1em;line-height:1.32;margin-top:.2em}
+html #modal.arbeit #panel.arbeit .kg .jobs.kj button::before{background:linear-gradient(0deg,#091220fa 0%,#091220ec 46%,#09122059 78%,#09122000 100%)}
+}
