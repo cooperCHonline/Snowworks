@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.9 – 01.01.2027
+
+- Abendaufgaben gehören jetzt immer dir, nie dem Team: auch Garage abschliessen, Tanken und Tafel reparieren
+- Dafür sind es weniger: höchstens 2 pro Abend und höchstens 7 in 5 Tagen. An manchen Abenden gibt es keine
+
 ## 24.8 – 1.01.2027
 
 - Neues Koop-Event Skirennen: Steckt zusammen den Lauf aus (Knopf «Tor setzen» oder E), dann fährt jeder gegen die Uhr, so oft er will. Ein verpasstes Tor gibt 2 Sekunden Strafe, die beste Zeit gewinnt. Dauert etwa 7 Minuten
