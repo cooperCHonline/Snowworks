@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 18.8 – 01.01.2027
+
+- Speicherplätze: Ein seltener, aber ernster Fehler ist behoben. Nach einem Platzwechsel konnte das Spiel nach mehreren Abstürzen den Berg vom anderen Platz laden und den aktuellen Platz damit überschreiben. Die Notfall-Reserve vom Morgen gehört jetzt immer zum richtigen Berg und wird beim Platzwechsel, beim Löschen, bei einer neuen Karriere und beim Übernehmen des Online-Stands verworfen.
+
 ## 18.7 – 01.01.2027
 
 - Anmeldung: Wenn der Server ein Problem hat (zum Beispiel beim Verschicken der Mail für «Passwort vergessen»), steht das jetzt klar da. Vorher hiess es fälschlich «Prüf die Verbindung».

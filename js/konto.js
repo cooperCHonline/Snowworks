@@ -9,7 +9,7 @@
   const schreib = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { } };
   // Karriere und freies Spiel liegen online zusammen in einer Zeile
   const hol = () => { const k = lies(KEY), f = lies(KEY_FREI), p = lies(PL); return k || f || p ? { format: 2, karriere: k, frei: f, ...(p ? { plaetze: p } : {}) } : null; };
-  const setz = d => { const alt = d && d.format !== 2; schreib(KEY, alt ? d : d?.karriere); schreib(KEY_FREI, alt ? null : d?.frei); if (!d || 'plaetze' in d) schreib(PL, d?.plaetze ?? null); /* ein Stand von einer älteren Fassung kennt die Plätze nicht: dann bleiben die von hier */ };
+  const setz = d => { const alt = d && d.format !== 2; schreib(KEY, alt ? d : d?.karriere); schreib(KEY_FREI, alt ? null : d?.frei); if (!d || 'plaetze' in d) schreib(PL, d?.plaetze ?? null); schreib(KEY + '.morgen', null); schreib(KEY_FREI + '.morgen', null); /* die Reserve vom Morgen (notfall.js) gehörte zum alten Stand */ /* ein Stand von einer älteren Fassung kennt die Plätze nicht: dann bleiben die von hier */ };
   let sb = null, user = null, stand = '', bereit = false, laeuft = null, uhr = 0, zuletzt = 0, gestoppt = false;
 
   // ---------- Fenster und Knopf

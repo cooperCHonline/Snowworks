@@ -25,7 +25,7 @@
 
   // Weiterspielen nach einem Fehler
   const heil = sv => { const m = lies(localStorage, MERK); stufe = m && !!m.frei === !!sv?.frei ? m.n : 0; if (!sv || !stufe) return sv; const o = { ...sv };
-    if (stufe > 2) { const r = lies(localStorage, (sv.frei ? 'cooper.frei.v1' : 'buegellift.v1') + '.morgen'); if (r && r.day <= sv.day) return { ...r, jetzt: undefined }; }
+    if (stufe > 2) { const r = lies(localStorage, (sv.frei ? 'cooper.frei.v1' : 'buegellift.v1') + '.morgen'); if (r && r.day <= sv.day && sv.day - r.day <= 1 /* älter: gehört zu einem anderen Berg oder ist überholt */) return { ...r, jetzt: undefined }; }
     if (stufe > 1) { delete o.jetzt; if (o.phase !== 'abend') o.phase = 'morgen'; return o; } if (o.jetzt) o.jetzt = { ...o.jetzt, gaeste: [] }; return o; };
   const b0 = G.begin; G.begin = sv => { try { return b0(heil(sv)); } catch (e) { console.error(e); setTimeout(() => { throw e; }); neustart('Kurzer Unterbruch. Das Spiel startet gleich neu, dein Spielstand ist da.', e); } };
 
