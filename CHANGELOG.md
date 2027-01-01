@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.5 – 1.01.2027
+
+- Ski: Schanzen und Rampen werfen dich jetzt von selbst, höher und weiter als die Piste. Leertaste (Knopf Sprung) halten gibt noch mehr. Auch auf der Piste springst du höher und weiter
+- Ski: Tricks sind einfacher. In der Luft einmal A oder D = Drehung, einmal W oder S = Salto, Q halten = Grab (am Handy Stick und Knopf Trick). Der Trick dreht sich von selbst fertig
+- Ski: Wer mit W anschiebt und springt, macht keinen ungewollten Salto mehr. Bei kleinen Sprüngen bleiben die Beine fast gestreckt. Stürze in der Luft sind seltener
+
 ## 24.4 – 01.01.2027
 
 - Neu: Teambesprechung am Morgen. Sobald du Angestellte hast, wartet dein Team jeden Morgen vor der Zentrale. Geh hin und drück E, dann schwärmen alle aus (kurzer Clip). Ohne Besprechung geht das Team um 09:00 von selbst los und arbeitet an dem Tag langsamer
