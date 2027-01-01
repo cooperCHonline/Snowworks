@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.3 – 01.01.2027
+
+- Koop-Menü am Computer: Alle Texte sind deutlich grösser und wachsen mit dem Bildschirm mit. Auf Handy und Tablet bleibt es, wie es war
+
 ## 23.2 – 1.01.2027
 
 - Koop, Rückfrage beim Verlassen: Text in der Mitte, oben das Bild vom Event, darunter wer noch im Event ist
