@@ -2,10 +2,10 @@
 // Alle Bilder stehen in img/laden.webp (2048 x 2816): oben Wand A (Ski, Schuhe), Mitte Wand B (Kleider, Helme), unten Puppen mit Durchsicht, Schatten, Holz, Weiss
 {
   G.ladenRaum = [-9.2, 1.2, 64.2, 72]; /* kein Schnee im Laden, siehe snow.js leer() */
-  const PI = Math.PI, DK = 0x1b2026, EI = 0xb87a3c, BW = 2048, BH = 2816, L = G.geo; let zu, durch, glas, ort;
+  const PI = Math.PI, DK = 0x1b2026, EI = 0xb87a3c, BW = 2048, BH = 2816, L = G.geo; let zu, durch, glas, ort, lager;
   const A = [0, 0, 2048, 1146], B = [0, 1154, 2048, 1150], SCHUHE = [1032, 190, 1000, 950], KLEID = [4, 1360, 1010, 940], HOLZ = [1206, 2310, 836, 460], LICHT = [1210, 2794, 6, 6], SCHATTEN = [820, 2400, 320, 320], BRILLE = [1034, 1690, 640, 128], REGAL = [1034, 1326, 966, 330], PUPPE = [[4, 186], [202, 175], [389, 184], [585, 182]];
-  const stoff = () => { if (zu) return; const map = new THREE.Texture(), hell = s => { s.uniforms.uNight = G.U.uNight; s.fragmentShader = 'uniform float uNight;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(1., 1.12, uNight);'); }; map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = G.mini ? 2 : 8;
-    const i = new Image(); i.onload = () => { map.image = i; map.needsUpdate = true; zu.visible = durch.visible = true; }; i.src = `img/laden${G.mini ? '_m' : ''}.webp`;
+  const stoff = haus => { if (zu) return void lager.auch(haus); const map = new THREE.Texture(), hell = s => { s.uniforms.uNight = G.U.uNight; s.fragmentShader = 'uniform float uNight;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(1., 1.12, uNight);'); }; map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = G.mini ? 2 : 8;
+    const i = new Image(); i.onload = () => { map.image = i; map.needsUpdate = true; zu.visible = durch.visible = true; }; lager = G.bildSpaeter(() => { i.src = `img/laden${G.mini ? '_m' : ''}.webp`; }).auch(haus);
     zu = G.share(new THREE.MeshBasicMaterial({ map, vertexColors: true, visible: false }), hell); durch = G.share(new THREE.MeshBasicMaterial({ map, vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, visible: false }), hell);
     glas = G.share(new THREE.MeshStandardMaterial({ color: 0x9fb6c4, roughness: .04, metalness: .1, transparent: true, opacity: .10, depthWrite: false, side: THREE.DoubleSide })); };
   // Bilderbogen: Vierecke mit Ausschnitt [x, y, b, h] in Pixeln. Ecken: unten links, unten rechts, oben rechts, oben links
@@ -15,7 +15,7 @@
 
   // w, d: Aussenmass, H: Dachhöhe, x0, x1: Glasfront, z: Vorderseite. T: Baukasten des Hauses
   G.sportladen = (g, { B: M, H, w, d, x1, tx }) => {
-    stoff(); const Q = bogen(), D = bogen(), z = d / 2, l = -w / 2 + .20, r = w / 2 - .20, hi = -z + .30, vo = z - .14, F = .32, m = 0, WH = 2.98;
+    stoff(g); const Q = bogen(), D = bogen(), z = d / 2, l = -w / 2 + .20, r = w / 2 - .20, hi = -z + .30, vo = z - .14, F = .32, m = 0, WH = 2.98;
     // Rückwand und Seiten mit Ware, darüber Holz bis unters Dach
     Q.wand((l + m) / 2, F, hi, m - l, WH, 0, A).wand((m + r) / 2, F, hi, r - m, WH, 0, B);
     const dt = vo - hi, za = vo - 2.35, zb = hi + 5.25; Q.wand(l, F, (vo + za) / 2, vo - za, WH, PI / 2, SCHUHE).wand(l, F, (za + hi) / 2, za - hi, WH, PI / 2, B); Q.wand(r, F, (hi + zb) / 2, zb - hi, WH, -PI / 2, A).wand(r, F, (zb + vo) / 2, vo - zb, WH, -PI / 2, KLEID);

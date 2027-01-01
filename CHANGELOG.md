@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.3 – 01.01.2027
+
+- Schnellerer Start: Die Bilder für Stube, Werkstatt, Sportladen, Käserei, Fondue-Gondel und Schaltschrank werden nicht mehr vor der Titelseite geladen, sondern erst beim Spielstart. Bis zur Titelseite sind das am PC rund 3,5 MB und am Handy rund 1,3 MB weniger. Im Spiel sieht alles gleich aus.
+
 ## 19.2 – 01.01.2027
 
 - iPhone-App: Der Knopf «Anmelden» steht frei unter der Uhrzeile, das Titelbild reicht bis ganz unten

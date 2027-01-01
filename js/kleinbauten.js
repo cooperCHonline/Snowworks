@@ -3,8 +3,8 @@
 {
   G.geraeumt = [[-20.8, -13.4, 66.2, 72.8], [-47.6, -40.4, 65.0, 72.8]]; /* freigeschaufelte Plätze: Käsehüsli und Fondue-Gondel (snow.js, leer) */
   const L = G.geo, PI = Math.PI, SN = 0xf3f6fc, DK = 0x1c2025, LA = 0x6a4528, HE = 0xb87a3c, RO = 0xb3201a, WH = 0xf4efe4, BW = 2048, BH = 2560; const T = G.hausT;
-  const HELL = [6, 2314, 988, 228], DUNKEL = [1016, 2314, 888, 228], WEISS = [1960, 2330, 30, 30]; let mat, glas;
-  const stoff = () => { if (mat) return; const map = new THREE.Texture(); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = G.mini ? 2 : 8; mat = G.share(new THREE.MeshBasicMaterial({ map, vertexColors: true, visible: false }), s => { s.uniforms.uNight = G.U.uNight; s.fragmentShader = 'uniform float uNight;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(1.05, 1.25, uNight);'); }); const i = new Image(); i.onload = () => { map.image = i; map.needsUpdate = true; mat.visible = true; }; i.src = `img/klein${G.mini ? '_m' : ''}.webp`;
+  const HELL = [6, 2314, 988, 228], DUNKEL = [1016, 2314, 888, 228], WEISS = [1960, 2330, 30, 30]; let mat, glas, lager;
+  const stoff = haus => { if (mat) return void lager.auch(haus); const map = new THREE.Texture(); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = G.mini ? 2 : 8; mat = G.share(new THREE.MeshBasicMaterial({ map, vertexColors: true, visible: false }), s => { s.uniforms.uNight = G.U.uNight; s.fragmentShader = 'uniform float uNight;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(1.05, 1.25, uNight);'); }); const i = new Image(); i.onload = () => { map.image = i; map.needsUpdate = true; mat.visible = true; }; lager = G.bildSpaeter(() => { i.src = `img/klein${G.mini ? '_m' : ''}.webp`; }).auch(haus);
     glas = G.share(new THREE.MeshStandardMaterial({ color: 0x9fb6c4, roughness: .04, metalness: .1, transparent: true, opacity: .08, depthWrite: false, side: THREE.DoubleSide })); };
   const bogen = () => { const P = [], U = [], C = [], I = [], o = { v(e, q, c = 1, c2 = c) { const n = P.length / 3, u = q[0] / BW, t = 1 - (q[1] + q[3]) / BH, a = q[2] / BW, b = q[3] / BH; for (const p of e) P.push(...p); U.push(u, t, u + a, t, u + a, t + b, u, t + b); for (const f of [c, c, c2, c2]) C.push(...(Array.isArray(f) ? f : [f, f, f])); I.push(n, n + 1, n + 2, n, n + 2, n + 3); return o; },
     birne(x, y, z, r, f) { const g = L.ball(r, r * 1.2, r, 7, 5), p = g.attributes.position, n = P.length / 3; for (let i = 0; i < p.count; i++) { P.push(p.getX(i) + x, p.getY(i) + y, p.getZ(i) + z); U.push(1975 / BW, 1 - 2345 / BH); C.push(...f); } for (const k of g.index.array) I.push(n + k); return o; },
@@ -22,7 +22,7 @@
 
   // ---------- Käsehüsli
   G.haus.kaese = ({ seed = 17 } = {}) => {
-    stoff(); const { mk, dach, fertig, lampe, kamin, wehe, tuer } = T, g = new THREE.Group(), o = mk(), { B, S } = o, Q = bogen(), r = G.rng(seed), w = 5.0, d = 4.2, z = d / 2, F = .55, h = 3.05, H = x => h + 1.75 - Math.abs(x) * 1.75 / (w / 2), X0 = -w / 2 + .32, X1 = .98, Y0 = F + .62, Y1 = F + 2.30;
+    stoff(() => g); const { mk, dach, fertig, lampe, kamin, wehe, tuer } = T, g = new THREE.Group(), o = mk(), { B, S } = o, Q = bogen(), r = G.rng(seed), w = 5.0, d = 4.2, z = d / 2, F = .55, h = 3.05, H = x => h + 1.75 - Math.abs(x) * 1.75 / (w / 2), X0 = -w / 2 + .32, X1 = .98, Y0 = F + .62, Y1 = F + 2.30;
     felsteine(B, w + .16, d + .16, F, r);
     // Blockwände aus dunkler Lärche mit Eckverband, vorne ausgeschnitten für das Schaufenster
     const n = 10, bh = (h - F) / n, c = () => new THREE.Color(G.pick([0x6b4427, 0x5d3a21, 0x774d2d, 0x64401f], r)).multiplyScalar(.9 + r() * .25); B.use('holz');
@@ -48,7 +48,7 @@
 
   // ---------- Fondue-Gondel: rote Kabine zwischen zwei Pfosten auf einem Podest, davor Feuerschale mit Bänken
   G.haus.fondue = ({ seed = 5 } = {}) => {
-    stoff(); const { mk, fertig, lampe } = T, g = new THREE.Group(), o = mk(), { B, S } = o, Q = bogen(), r = G.rng(seed), P0 = .55, w = 2.5, d = 2.1, u = P0 + .28, y0 = u + .92, y1 = y0 + 1.24, X = w / 2 - .17;
+    stoff(() => g); const { mk, fertig, lampe } = T, g = new THREE.Group(), o = mk(), { B, S } = o, Q = bogen(), r = G.rng(seed), P0 = .55, w = 2.5, d = 2.1, u = P0 + .28, y0 = u + .92, y1 = y0 + 1.24, X = w / 2 - .17;
     // Podest mit Dielen und Stufen
     B.use('holz').box(0x4a3020, 4.7, P0 + .5, 3.9, 0, (P0 - .5) / 2 - .06, 0); for (let i = 0; i < 24; i++) B.rbox(new THREE.Color(0xa06c3c).multiplyScalar(.82 + r() * .3), 4.9, .055, .158, 0, P0, -1.93 + i * .168, .008); for (let k = 0; k < 2; k++) B.rbox(0x96653a, 1.6, .07, .34, 0, P0 - .20 - k * .19, 2.18 + k * .30, .01).rbox(0x4a3020, 1.5, .16, .05, 0, P0 - .31 - k * .19, 2.10 + k * .30, .005);
     // Pfosten, Balken, Tragseil mit Rolle
