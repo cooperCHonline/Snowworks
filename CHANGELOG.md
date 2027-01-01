@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.6 – 1.01.2027
+
+- Freispiel: Tageszeit entfernt, Start immer am Morgen um 09:00
+
 ## 21.5 – 1.01.2027
 
 - Freispiel: zuerst die Frage, erst nach der Wahl laden Berg und Anflug
