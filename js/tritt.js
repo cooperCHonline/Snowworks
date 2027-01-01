@@ -1,0 +1,11 @@
+// Fester Tritt: Der gezeichnete Belag von Platz und Wegen liegt ein paar Zentimeter über dem gerechneten Boden. Ohne Ausgleich stecken Schuhe und Ski darin.
+// Die Höhe des Belags wird einmal in ein Raster von 50 cm gelegt (aus den Dreiecken der Wege, siehe dorf.js) und beim Zeichnen der Leute benutzt (people.js)
+{
+  const X0 = -110, Z0 = -40, C = .5, W = 440, H = 300; let R = null, n = 0;
+  const bauen = L => { R = new Float32Array(W * H).fill(-99); const v = [0, 1, 2].map(() => new THREE.Vector3()); for (const m of L) { m.updateWorldMatrix(true, false); const P = m.geometry.attributes.position, I = m.geometry.index, k = I ? I.count : P.count; for (let t = 0; t < k; t += 3) { v.forEach((q, j) => q.fromBufferAttribute(P, I ? I.getX(t + j) : t + j).applyMatrix4(m.matrixWorld)); const [a, b, c] = v, d = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z); if (Math.abs(d) < 1e-9) continue;
+      const i0 = Math.max(0, Math.floor((Math.min(a.x, b.x, c.x) - X0) / C)), i1 = Math.min(W - 1, Math.ceil((Math.max(a.x, b.x, c.x) - X0) / C)), j0 = Math.max(0, Math.floor((Math.min(a.z, b.z, c.z) - Z0) / C)), j1 = Math.min(H - 1, Math.ceil((Math.max(a.z, b.z, c.z) - Z0) / C));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = X0 + i * C, z = Z0 + j * C, u = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / d, w = ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / d, e = 1 - u - w; if (u < -.001 || w < -.001 || e < -.001) continue; const y = u * a.y + w * b.y + e * c.y; if (y > R[j * W + i]) R[j * W + i] = y; } } } };
+  G.aufWeg = (x, z) => { const y = G.surf(x, z); return G.tritt(x, z, y) > y + .015; }; // fester, geräumter Boden
+  // Höhe y so anheben, dass man auf dem Belag steht. Wer höher ist (Terrasse, Lift), bleibt, wo er ist
+  G.tritt = (x, z, y) => { const L = G.wegNetze; if (!L?.length) return y; if (!R || n !== L.length) { n = L.length; bauen(L); } const u = (x - X0) / C, w = (z - Z0) / C; if (u < 0 || w < 0 || u >= W - 1 || w >= H - 1) return y; const i = u | 0, j = w | 0, f = u - i, g = w - j, k = j * W + i, q = (a) => { const d = R[a] - y; return d > 0 && d < .2 ? d : 0; }; return y + (q(k) * (1 - f) + q(k + 1) * f) * (1 - g) + (q(k + W) * (1 - f) + q(k + W + 1) * f) * g; };
+}

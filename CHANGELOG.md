@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 20.8 – 01.01.2027
+
+- Gäste ziehen ihre Ski richtig an und aus: hinlegen, ein Fuss nach dem anderen in die Bindung, kurz stampfen. Snowboarder schnallen sich an. Kindern hilft jemand aus der Familie mit Jacke, Helm und Ski. Ausserdem stecken auf dem Platz keine Schuhe und Ski mehr im Boden
+
 ## 20.7 – 1.01.2027
 
 - Samichlaus, Schmutzli und Esel sind neu je ein fertiges 3D-Modell mit eigener Textur, nicht mehr aus aufgesetzten Teilen gebaut
