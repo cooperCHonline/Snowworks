@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.6 – 01.01.2027
+
+- Titelbild ohne Satz unter dem Namen, und das iPhone vergrössert Texte im Spiel nicht mehr von selbst
+
 ## 19.5 – 01.01.2027
 
 - Die 3D-Technik und die Schrift liegen jetzt im Spiel selbst und kommen nicht mehr von jsDelivr und Google Fonts. Das Spiel startet so auch in Netzen, die diese Dienste sperren, und diese Dienste sehen beim Laden keine Adressen der Spieler mehr. Am Aussehen ändert sich nichts.
