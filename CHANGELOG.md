@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.0 – 01.01.2027
+
+- Koop, behoben: Nach einem Sprung (aufs Fahrzeug steigen, an den Start gesetzt werden, aussteigen) blieb die Figur eines Mitspielers für immer neben dem richtigen Ort stehen. Darum fehlte zum Beispiel der Fahrer auf dem Töff. Der Fehler steckte im Ausgleich gegen das Ruckeln aus Version 22.6.
+
 ## 22.9 – 1.01.2027
 
 - Koop: Rückfrage vor dem Verlassen eines laufenden Events (Achtung: Du kannst danach nicht mehr zurückkehren)
