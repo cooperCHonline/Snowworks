@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.4 – 01.01.2027
+
+- Koop: Vor jedem Event erklärt ein Fenster, was zu tun ist. Alle klicken «Weiter», dann startet es bei allen gleichzeitig
+- Koop Funpark: Statt «Bereit» geht man in der Hütte ins Bett. Schlafen alle, wird es Nacht. Ein Wegpunkt «Schlafen» zeigt zur Hütte
+- Koop Funpark: Das Event-Fenster (Taste J) öffnete sich wegen eines Fehlers nicht mehr. Behoben
+- Koop Rettungstag: Verletzte sind rot auf der Karte, beim Abliefern gibt es einen Ton und «Gerettet! +x Punkte», der Clip bei der Übergabe läuft wieder
+- Koop: Der Rettungstag steht in der Auswahl an zweiter Stelle
+
 ## 23.3 – 01.01.2027
 
 - Koop-Menü am Computer: Alle Texte sind deutlich grösser und wachsen mit dem Bildschirm mit. Auf Handy und Tablet bleibt es, wie es war
