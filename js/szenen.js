@@ -43,6 +43,9 @@
       case 'lachen': { const e = Math.abs(Math.sin(t * 8)); q.c[0] += -.10 + .05 * e; q.h[1] -= .012 * e; q.hd = [-.24 + .05 * e, (z.w || 0) * .6, .05]; arme(q, [-.35, 0, -.2, -1.1], [-.55, 0, .2, -1.3]); break; }
       case 'trinken': { const m = Math.max(0, Math.sin(t * .8 + n * 9)) ** 4; z.m = m; q.a[0] = [-.15, 0, -.13, -.35]; q.hand = [null, [.15 - m * .05, 1.13 + m * .30, .29 - m * .09]]; q.hd = [-.02 - .16 * m, (z.w || 0) * (1 - m), 0]; break; }
       case 'suchen': { const w = Math.sin(t * 1.3 + n * 5); q.c[0] += .36; q.hd = [.30, .65 * w, 0]; q.c[1] += .22 * w; if (Math.sin(t * .7) > 0) arme(q, [-.2, 0, -.2, -.4], [-1.9, 0, .15, -2.2]); break; } // Hand an der Stirn
+      case 'rutschen': { const w = t * 15, b = .5 * k; q.c[0] += -.30 * k; q.c[2] += .16 * Math.sin(w * .7) * k; q.h[1] -= .06 * k; q.h[2] -= .08 * k; q.hr[0] -= .12 * k; q.hd[0] += .25 * k; arme(q, [-1.2 + Math.sin(w) * .9, 0, -1.15, -.3], [-1.2 + Math.sin(w + 2.2) * .9, 0, 1.15, -.3], k); q.f[0][2] += .22 * b; q.f[1][2] -= .05 * b; break; }
+      case 'sitzen': { q.h = zu(q.h, [0, .20, -.22], k); q.hr = zu(q.hr, [-.25, 0, 0], k); q.c = zu(q.c, [-.05 + .05 * s1, 0, 0], k); q.hd = zu(q.hd, [.12, .3 * s1, 0], k); for (let i = 0; i < 2; i++) q.f[i] = zu(q.f[i], [(i ? 1 : -1) * .17, .12, .52, (i ? .2 : -.2), -.5, 0], k); arme(q, [.55, 0, -.45, -.15], [.55, 0, .45, -.15], k); break; }
+      case 'abklopfen': { const w = Math.sin(t * 13) * .07; q.c[0] += .28; q.c[1] += .18 * s1; q.hd[0] += .22; q.hand = [[-.24, .86 + w, .06], [.24, .86 - w, .06]]; break; }
       case 'gefunden': arme(q, [-.3, 0, -.2, -.6], [-2.8 + .12 * s2, 0, .3, -.15]); q.hd = [-.15, 0, 0]; break;
     } };
   const lerp3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
@@ -89,7 +92,10 @@
         if (g.da && q === 'kneten' && D.ball.count < 8) setz(D.ball, vorn(g, 0, 1.10, .32), 0, 0, 0); if (g.da && q === 'foto' && D.handy.count < 8) setz(D.handy, vorn(g, 0, g.spiel.tief ? 1.25 : 1.57, .40), 0, g.yaw, PI / 2); if (g.da && q === 'handy' && D.handy.count < 8) setz(D.handy, vorn(g, .02, 1.22, .34), -.9, g.yaw, 0);
         if (g.da && q === 'trinken' && D.becher.count < 12) { const m = g.spiel.m ?? 0; setz(D.becher, vorn(g, .12 - m * .05, 1.17 + m * .30, .36 - m * .10), -m * .9, g.yaw, 0); } if (q === 'gefunden' && D.schuh.count < 4) setz(D.schuh, vorn(g, .36, 2.0, .12), PI / 2, g.yaw, 0); }
       if (s.art === 'suchen' && !s.hat && D.schuh.count < 4) setz(D.schuh, [s.h[0], G.surf(...s.h) + .03, s.h[1]], 0, s.yaw, 0); }
+    for (const l of [...liegt]) { if (zeit() > l.bis || !l.g.rutsch) { liegt.splice(liegt.indexOf(l), 1); continue; } const br = l.g.look.brett; for (let i = 0; i < (br ? 1 : 2); i++) { (o3.col ||= new THREE.Color()).set(SKI[(l.g.look.ski ?? l.g.id) % 8]); D.ski.setColorAt(D.ski.count, o3.col); const x = l.x + i * .16, z = l.z + i * .05; setz(D.ski, [x, G.surf(x, z) + .03, z], PI / 2, l.a + i * .22, 0, l.g.size || 1); if (br) { o3.scale.set(3, .92, 1); o3.updateMatrix(); D.ski.setMatrixAt(D.ski.count - 1, o3.matrix); } } }
     for (const k of ['ball', 'ski', 'handy', 'becher', 'schuh']) { D[k].visible = D[k].count > 0; if (D[k].count) { D[k].instanceMatrix.needsUpdate = true; if (D[k].instanceColor) D[k].instanceColor.needsUpdate = true; } } };
+  // Ski kurz auf den Boden legen, wenn jemand ausrutscht
+  const liegt = [], ablegen = (g, sek) => { dinge(); liegt.push({ g, x: g.pos.x + Math.cos(g.yaw) * .75, z: g.pos.z - Math.sin(g.yaw) * .75, a: g.yaw + .5, bis: zeit() + sek }); };
   const u0 = G.updateGuests; G.updateGuests = dt => { u0(dt); if (S.length || D?.mann.length) tick(dt); bild(dt); };
-  G.szenen = { S, dinge };
+  G.szenen = { S, dinge, ablegen };
 }
