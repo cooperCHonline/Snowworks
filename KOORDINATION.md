@@ -10,7 +10,7 @@ Versionsnummer: immer die nächste freie nach `js/version.js` auf GitHub. Kommt 
 |---|---|---|---|
 | Koop-Chat | Koop-Modus: Menü, Vorraum, Events, Verbindung, gemeinsame Pisten und Bauten, Wettbewerb | `js/koop.js` (ganz). Kleine Haken in `js/konto.js` (`G.besuch`, `G.kontoName`) und `js/notfall.js` (`G.besuch`) | 21.1, 21.4, 21.7, 21.8 |
 | Koop-Chat | Konto, Ladebild, Notfall, Service Worker, eigene Schrift und 3D-Technik | `js/konto.js`, `js/warmlauf.js`, `js/notfall.js`, `js/schnell.js`, `sw.js`, `js/flach.js` | 18.7 bis 20.0 |
-| Chat «Snoworks Games I» | Freispiel-Start, Leben auf dem Platz, Saison, Gestaltung der Fenster | `js/freispiel.js`, `js/saison.js`, `css/bau.css`, `js/start.js`, Bilder | 20.1 bis 21.0, 21.2, 21.3, 21.5, 21.6 |
+| Chat «Snoworks Games I» | Freispiel-Start, Leben auf dem Platz, Saison, Gestaltung der Fenster, Bilder der Koop-Events | `js/freispiel.js`, `js/saison.js`, `css/bau.css`, `js/start.js`, Bilder (auch `img/koop/`), Ordner `uebergabe/` | 20.1 bis 21.0, 21.2, 21.3, 21.5, 21.6, 22.1 |
 | Chat «Snowworks Titelbild Animation» | Titelbild | `js/titelbild.js`, `css/titelbild.css` | 19.6, 19.7 |
 
 ## Zwischenstand (01.01.2027, 18:35)
@@ -20,7 +20,8 @@ Online ist Version 21.9. Darin steckt alles, was die Chats bis jetzt hochgeladen
 - **Koop-Chat, online:** Koop-Menü mit Vorraum (21.4, 21.8, 21.9), gemeinsam bauen und Wettbewerb mit Rangliste (21.7), gemeinsame Pisten (21.8).
 - **Koop-Chat, in Arbeit, noch nicht online:** gemeinsame Flotte (jedes Fahrzeug gibt es einmal). Danach: kleiner Textchat am PC.
 - **«Snoworks Games I», online:** Freispiel-Start mit Frage zuerst (21.5), Start um 09:00 (21.6), Saison und Leute (21.2, 21.3).
-- **«Snoworks Games I», in Arbeit, noch nicht online (soweit bekannt):** Aussehen des Koop-Menüs hochkant, neue Bilder für die Event-Karten. Bitte die Bilder nach `img/koop/` legen und `js/koop.js` nicht ändern.
+- **«Snoworks Games I», online seit 22.1:** vier Bilder für die Event-Karten in `img/koop/` (park, rennen, schnee, rettung). Im Koop-Menü Code-Feld und Knopf auffälliger und die Meldung gross und rot, nur Gestaltung am Ende von `css/bau.css` auf `.kv input[name=code]`, `.kv button[data-kp=hin]`, `.kv .kf`. `G.freiStart(sv)` ohne zweiten Wert: im Koop und beim Besuch kein Fenster, keine Begrüssung. `js/koop.js` ist nicht verändert.
+- **«Snoworks Games I», Übergabe an den Koop-Chat (1.1.2027, Videos von Cooper aus dem Test zu dritt):** Ursache und ausgerechneter Vorschlag für die ruckelnden Mitspieler und für den Mitspieler, der im Lift neben dem Sessel schwebt. Siehe `uebergabe/LIES_MICH.md` mit Patch und Rechentest. Bitte übernehmen oder verwerfen, ich baue es nicht selber ein.
 - **«Snowworks Titelbild Animation»:** nichts offen. Der dort besprochene Textchat wird vom Koop-Chat gebaut.
 
 Jeder Chat trägt hier selber nach, was er gerade baut, bevor er anfängt.
