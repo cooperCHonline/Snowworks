@@ -41,3 +41,4 @@ Jeder Chat trägt hier selber nach, was er gerade baut, bevor er anfängt.
 - `G.freiStart(sv)` ohne zweiten Wert startet den Koop-Berg. Bitte dieses Verhalten lassen: kein Fenster, kein Öffnen um 9 Uhr.
 - Im Event gilt `G.koopEv` (und `G.besuch`). Dann: nichts speichern, keine Gäste, keine Angestellten, Phase bleibt `morgen`, die Uhr kommt aus `koop.js`.
 - Geplante Koop-Events: Funpark-Wettbewerb (läuft), Skirennen, Es hat geschneit, Rettungstag. Offen: gemeinsame Fahrzeuge, Verwehungen, kleiner Textchat am PC.
+- **Koop-Chat, auf Auftrag von Cooper (1.1.2027, 22:10):** Teambesprechung am Morgen, neue Datei `js/besprechung.js` (gehört dem Koop-Chat). Hängt sich nur von aussen ein: `G.teamLeute`, `G.gipfelAktion`, `ui.list`, `G.aufgabenOrte`, `G.auftraege.pins`, `G.openDay`, `G.personalTick`, `G.sim`. In `js/personal.js` nur eine Zeile: `G.TEAMLOOK = LOOK`.

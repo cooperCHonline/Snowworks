@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 24.4 – 01.01.2027
+
+- Neu: Teambesprechung am Morgen. Sobald du Angestellte hast, wartet dein Team jeden Morgen vor der Zentrale. Geh hin und drück E, dann schwärmen alle aus (kurzer Clip). Ohne Besprechung geht das Team um 09:00 von selbst los und arbeitet an dem Tag langsamer
+
 ## 24.3 – 01.01.2027
 
 - Der Film am Feierabend ist neu: ruhiger, in der Abenddämmerung und mit weichen Übergängen. Nach dem Öffnen um 09:00 stehst du an der Tür der Zentrale und schaust hinaus.
