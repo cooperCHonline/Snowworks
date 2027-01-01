@@ -27,7 +27,7 @@
     }
     geh(x, z, dt, sp) { this.direkt = true; const a = this.walk(x, z, dt, sp); this.direkt = false; return a; } // gerade aus, zwischen den Seilen und aus der Station (liftgassen.js)
     face(x, z, dt) { this.yaw += G.angDiff(this.yaw, Math.atan2(x - this.pos.x, z - this.pos.z)) * Math.min(1, dt * 5); }
-    say(v, art = 'spass') { const g = this.g; g.mood += v / g.n; const w = g.warum ||= {}; w[art] = (w[art] || 0) + v / g.n; const m = G.meinung[art] ||= [0, 0]; m[0] += v; m[1]++; if (Math.abs(v) > .03) this.gef = { v, art, t: G.U.uTime.value }; }
+    say(v, art = 'spass') { const g = this.g; g.mood += v / g.n; const w = g.warum ||= {}; w[art] = (w[art] || 0) + v / g.n; const m = G.meinung[art] ||= [0, 0]; m[0] += v; m[1]++; }
     choose() { // nächste Abfahrt, Kiosk oder nach Hause
       const open = G.lifts.filter(l => G.liftOpen && G.liftOffen(l) && !G.liftDefs[l.i].mitte); /* nur Lifte mit fertiger Piste */ this.wait = 0;
       if (this.runs <= 0 || !open.length || G.phase !== 'betrieb') return this.leave();

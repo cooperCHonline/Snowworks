@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.9 – 01.01.2027
+
+- Keine Smileys mehr über den Köpfen der Leute. Wie zufrieden die Gäste waren, siehst du am Feierabend
+
 ## 19.8 – 01.01.2027
 
 - Weniger Stocken am Anfang: Nach «Weiterspielen» und im Freispiel erscheint kurz das Ladebild «Berg wird vorbereitet» mit Balken (höchstens 10 Sekunden). Dahinter lädt das Spiel die ganze Umgebung in den Grafikchip, statt wie bisher häppchenweise in den ersten Sekunden beim Spielen. Der Anflug beginnt erst danach. Bei einer neuen Karriere passiert dasselbe leise hinter dem Intro-Film.
