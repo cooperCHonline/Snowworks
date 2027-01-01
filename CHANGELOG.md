@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 23.5 – 01.01.2027
+
+- Koop: Das Erklärfenster vor jedem Event zeigt jetzt das Bild vom Event neben dem Text
+
 ## 23.4 – 01.01.2027
 
 - Koop: Vor jedem Event erklärt ein Fenster, was zu tun ist. Alle klicken «Weiter», dann startet es bei allen gleichzeitig
