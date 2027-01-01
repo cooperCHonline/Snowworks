@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.3 – 2.01.2027
+
+- Koop, Schlafen ohne Knöpfe (Funpark und Es hat geschneit): In der Hütte ans Bett, und du schläfst sofort. Die Seite zeigt, wer schläft und wer noch wach ist. Liegen alle im Bett, geht es weiter
+
 ## 25.2 – 1.01.2027
 
 - Koop-Event Es hat geschneit ganz neu: freies Pistenbauen im Team, kein Wettbewerb. Alle Pisten und Pfosten sind weg, ihr baut den Berg an einem ganzen Tag (7 bis 17 Uhr) neu auf. Ziel: Jeder Lift hat mindestens eine eigene Piste, erst dann geht ihr schlafen
