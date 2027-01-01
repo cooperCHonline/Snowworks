@@ -2,6 +2,26 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 21.9 – 01.01.2027
+
+- Koop-Menü: vierte Karte «Rettungstag» (folgt), die Events stehen jetzt in zwei Reihen.
+- Eigene Bilder für die Event-Karten lassen sich nach `img/koop/` legen und werden von selbst verwendet.
+- Neu im Repository: `KOORDINATION.md`. Dort steht, welcher Chat für welche Dateien zuständig ist.
+
+## 21.8 – 01.01.2027
+
+- Koop: Gespurte Pisten sind jetzt gemeinsam. Was einer mit dem Pistenfahrzeug spurt, räumt, fräst oder mit den Ski zerfährt, sehen alle nach einem Augenblick, auch Liftspuren.
+- Behoben: Bei den Mitspielern kam die Schneekarte des Gastgebers nicht an. Sie standen auf einem Berg ohne präparierte Pisten. Jetzt starten alle mit denselben Pisten.
+- Koop-Menü kompakter: ein einziges Fenster. Links der Vorraum (Code eingeben oder Code, Spieler und «Bereit»), rechts die Events.
+- Noch nicht gemeinsam: die Fahrzeuge (jeder hat noch eigene) und Verwehungen.
+
+## 21.7 – 01.01.2027
+
+- Koop, Funpark-Wettbewerb: Funpark-Module, Pfosten, Tafeln, Wegweiser und Netze baut ihr jetzt gemeinsam. Was einer setzt, versetzt oder wegnimmt, sehen alle sofort. Geht eine Meldung verloren, gleicht sich der Stand nach ein paar Sekunden von selbst an.
+- Koop, Tag 2: Der Wettbewerb läuft. Einer nach dem anderen, drei Runden reihum, die Reihenfolge wird ausgelost. Wer dran ist, startet auf Ski oberhalb vom Park und hat 100 Sekunden für einen Trick. Die anderen stehen zu Beginn neben dem Park und schauen zu.
+- Am Schluss die Rangliste mit allen Versuchen: Es zählt der beste Trick, bei Gleichstand die Summe.
+- Noch nicht gemeinsam: gespurte Pisten und die Fahrzeuge.
+
 ## 21.6 – 1.01.2027
 
 - Freispiel: Tageszeit entfernt, Start immer am Morgen um 09:00
