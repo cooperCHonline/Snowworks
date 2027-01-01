@@ -3,7 +3,7 @@
 #tb>div{position:absolute;opacity:0;transition:opacity .5s}#tb.da>div{opacity:1}#tb>div>*{position:absolute;display:block;will-change:transform;user-select:none;-webkit-user-drag:none}
 #load{background:linear-gradient(#0b234866,#0b2348b3)}#load h1{text-shadow:0 2px 26px #0b2348a6}#load p{color:#fff;text-shadow:0 1px 8px #0b2348}#load div{background:#ffffff47}
 #title{background:radial-gradient(95% 105% at 0 88%,#0b2348d9,#0b234899 38%,transparent 72%)}#title h1{font-size:clamp(50px,min(10.6vw,19vh),150px);text-shadow:0 2px 26px #0b234873}#title header p{max-width:27em;color:#fff;text-shadow:0 1px 10px #0b2348cc}#title nav small{color:#e6eef7}
-@media(orientation:portrait){#title{background:linear-gradient(#0c1d3859,transparent 34%,transparent 60%,#0c1d38e0 84%);justify-content:space-between;padding-top:calc(max(clamp(14px,3vw,32px),env(safe-area-inset-top)) + 56px);padding-bottom:max(38px,calc(env(safe-area-inset-bottom) + 24px))}#title h1{font-size:min(19.5vw,150px)}}
+@media(orientation:portrait){#title{background:linear-gradient(#0c1d3859,transparent 34%,transparent 60%,#0c1d38e0 84%);justify-content:space-between;padding-top:calc(max(clamp(14px,3vw,32px),var(--oben,env(safe-area-inset-top))) + 56px);padding-bottom:max(38px,calc(env(safe-area-inset-bottom) + 24px))}#title h1{font-size:min(19.5vw,150px)}}
 /* Zusatz unter dem Knopf statt daneben, sonst läuft er in den Bully */
 @media(min-height:521px){#title nav button{flex-direction:column;gap:2px!important}#title nav{gap:8px!important}}
 @media(orientation:portrait){#title nav button,#title nav button.main{font-size:clamp(23px,6.4vw,36px);padding-block:5px}#title nav small{font-size:15px}}

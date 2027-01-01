@@ -23,13 +23,19 @@
   // Spielstand vom Morgen als Reserve
   let tag = -1; const s0 = G.save; G.save = () => { const o = s0(); if (o && o.phase === 'morgen' && (!o.jetzt || o.jetzt.ph === 'morgen') && tag !== o.day && G.title === false) { tag = o.day; const k = key() + '.morgen', alt = lies(localStorage, k); if (!alt || alt.day !== o.day) setz(localStorage, k, o); } return o; };
 
+  // Liegt der Spielstand nach dem Speichern wirklich auf dem Gerät? Ist der Speicher des Browsers voll oder gesperrt, merkt man es sonst erst, wenn alles weg ist.
+  // Auch das Konto lädt nur hoch, was auf dem Gerät liegt. Die Warnung bleibt 18 Sekunden und kommt alle 3 Minuten wieder, bis es wieder klappt
+  { let gewarnt = 0, zettel = null; const sag = (t, c, ms) => { const e = document.createElement('p'); e.textContent = t; e.className = c; e.setAttribute('role', 'alert'); $('toasts')?.prepend(e); setTimeout(() => e.remove(), ms); return e; };
+    const s1 = G.save; G.save = () => { const o = s1(); if (!o || aus || G.title !== false || G.fast) return o; let da = false; try { da = !!localStorage.getItem(key())?.includes('"zeit":' + o.zeit); } catch { }
+      if (da) { if (gewarnt) { gewarnt = 0; zettel?.remove(); sag('Gut: Dein Spielstand wird wieder gespeichert.', 'good', 8000); } } else if (!gewarnt || Date.now() - gewarnt > 18e4) { gewarnt = Date.now(); zettel = sag('Achtung: Dein Spielstand kann gerade nicht gespeichert werden. Der Speicher des Browsers ist voll oder gesperrt, zum Beispiel im privaten Modus.', 'bad', 18000); } return o; }; }
+
   // Weiterspielen nach einem Fehler
   const heil = sv => { const m = lies(localStorage, MERK); stufe = m && !!m.frei === !!sv?.frei ? m.n : 0; if (!sv || !stufe) return sv; const o = { ...sv };
-    if (stufe > 2) { const r = lies(localStorage, (sv.frei ? 'cooper.frei.v1' : 'buegellift.v1') + '.morgen'); if (r && r.day <= sv.day) return { ...r, jetzt: undefined }; }
+    if (stufe > 2) { const r = lies(localStorage, (sv.frei ? 'cooper.frei.v1' : 'buegellift.v1') + '.morgen'); if (r && r.day <= sv.day && sv.day - r.day <= 1 /* älter: gehört zu einem anderen Berg oder ist überholt */) return { ...r, jetzt: undefined }; }
     if (stufe > 1) { delete o.jetzt; if (o.phase !== 'abend') o.phase = 'morgen'; return o; } if (o.jetzt) o.jetzt = { ...o.jetzt, gaeste: [] }; return o; };
   const b0 = G.begin; G.begin = sv => { try { return b0(heil(sv)); } catch (e) { console.error(e); setTimeout(() => { throw e; }); neustart('Kurzer Unterbruch. Das Spiel startet gleich neu, dein Spielstand ist da.', e); } };
 
   // Hinweis im Titelmenü nach dem Neustart
   const st0 = G.ui.start; G.ui.start = sv => { st0(sv); const m = lies(localStorage, MERK); if (!m?.neu) return; setz(localStorage, MERK, { ...m, neu: 0 }); const d = document.createElement('div'); d.id = 'notf'; d.setAttribute('role', 'status'); d.innerHTML = '<b>Das Spiel hat neu gestartet</b><span>Es gab einen Fehler. Dein Spielstand ist da, du kannst weiterspielen.</span>'; $('title').append(d); setTimeout(() => d.remove(), 20000); };
-  const c = document.createElement('style'); c.textContent = '#notf{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:5;max-width:min(340px,calc(100vw - 36px));box-sizing:border-box;padding:12px 16px;background:#0b1728e6;border-left:5px solid #ffc933;color:#dfe8f3;text-align:left;pointer-events:none}#notf b{display:block;font:700 20px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;color:#fff;margin-bottom:4px}#notf span{font:500 14px/1.35 Barlow,Arial,sans-serif}'; document.head.append(c);
+  const c = document.createElement('style'); c.textContent = '#notf{position:absolute;top:max(18px,var(--oben,env(safe-area-inset-top)));right:max(18px,env(safe-area-inset-right));z-index:5;max-width:min(340px,calc(100vw - 36px));box-sizing:border-box;padding:12px 16px;background:#0b1728e6;border-left:5px solid #ffc933;color:#dfe8f3;text-align:left;pointer-events:none}#notf b{display:block;font:700 20px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;color:#fff;margin-bottom:4px}#notf span{font:500 14px/1.35 Barlow,Arial,sans-serif}'; document.head.append(c);
 }

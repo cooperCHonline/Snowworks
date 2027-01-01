@@ -2,6 +2,18 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 19.0 – 01.01.2027
+
+- Neu warnt das Spiel, wenn der Spielstand nicht gespeichert werden kann, weil der Speicher des Browsers voll oder gesperrt ist (zum Beispiel im privaten Modus). Vorher merkte man das erst, wenn der Fortschritt weg war. Die Meldung kommt alle drei Minuten wieder, bis das Speichern wieder klappt.
+
+## 18.9 – 01.01.2027
+
+- iPhone-App auf dem Home-Bildschirm: kein heller Streifen und kein Springen mehr unten, Titel und Knöpfe oben stehen frei unter der Uhrzeile
+
+## 18.8 – 01.01.2027
+
+- Speicherplätze: Ein seltener, aber ernster Fehler ist behoben. Nach einem Platzwechsel konnte das Spiel nach mehreren Abstürzen den Berg vom anderen Platz laden und den aktuellen Platz damit überschreiben. Die Notfall-Reserve vom Morgen gehört jetzt immer zum richtigen Berg und wird beim Platzwechsel, beim Löschen, bei einer neuen Karriere und beim Übernehmen des Online-Stands verworfen.
+
 ## 18.7 – 01.01.2027
 
 - Anmeldung: Wenn der Server ein Problem hat (zum Beispiel beim Verschicken der Mail für «Passwort vergessen»), steht das jetzt klar da. Vorher hiess es fälschlich «Prüf die Verbindung».
