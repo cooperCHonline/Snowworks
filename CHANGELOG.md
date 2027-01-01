@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.1 – 01.01.2027
+
+- Teambesprechung: ganz neuer Clip in drei Szenen, ruhig geschnitten wie am Feierabend. Das Team steht im Kreis und hört dir zu, dann klatschen sich alle ab und jubeln, am Schluss gehen und fahren sie los und du winkst
+
 ## 25.0 – 01.01.2027
 
 - Hütte: Neben dem Brennholz stand ein unsichtbares Hindernis mitten auf dem Weg. Jetzt stösst man erst am Brennholz, an den Pfosten und am Scheitstock an
