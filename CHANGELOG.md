@@ -2,6 +2,11 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.9 – 2.01.2027
+
+- Teambesprechung: Der Clip ist neu geschnitten. Nach der Ansprache starten die Motoren, und das ganze Team fährt mit Töffs und Pistenfahrzeugen dicht an der Kamera vorbei den Hang hinauf. Kein Abklatschen und kein Winken mehr
+- Teambesprechung: Am Schluss fährt die Kamera zu dir und der Tag beginnt direkt, ohne Schnitt
+
 ## 26.8 – 02.01.2027
 
 - Cooper ist jetzt selber im Spiel: auf der Titelseite und auf den neuen Ladebildern.
