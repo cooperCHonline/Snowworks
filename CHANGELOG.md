@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.2 – 02.01.2027
+
+- Mehrspieler am Handy im Hochformat: Die Events stehen untereinander, alle Titel sind ganz zu sehen.
+
 ## 26.1 – 02.01.2027
 
 - «Koop» heisst jetzt «Mehrspieler»: mit Freunden am Berg.
