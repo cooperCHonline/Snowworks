@@ -2,6 +2,26 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.7 – 02.01.2027
+
+- Gäste stellen die Ski vor sich auf den Boden, wenn sie stehen bleiben, zum Beispiel an der Kasse
+- Auf dem Lift schauen sie zur Person daneben, nicken beim Reden, schauen hinunter und winken dir manchmal zu
+- Gute Fahrer streifen in der Kurve mit der Hand den Schnee, kleine Kinder fahren mit den Händen auf den Knien
+- Zum Vergleichen: Mit ?ohneart am Ende der Adresse sind alle neuen Eigenarten der Gäste aus
+
+## 25.6 – 02.01.2027
+
+- Gäste am Parkplatz: Wer mit dem Auto kommt, streckt sich nach der Fahrt und nimmt die Ski heraus. Beim Heimgehen werden die Ski wieder eingeladen
+- Nach dem Anziehen der Ski richten manche noch die Brille, schieben die Ski hin und her oder stampfen, andere fahren sofort los
+- Unterwegs bleibt ab und zu jemand stehen: Brille richten, aufs Handy schauen, zum Berg zeigen. Eltern warten, wenn das Kind zurückbleibt, und holen danach wieder auf
+
+## 25.5 – 02.01.2027
+
+- Gäste auf der Piste: Nach einem harmlosen Sturz setzen sie sich auf und stehen dann auf, statt plötzlich wieder zu fahren
+- Snowboarder setzen sich am Pistenrand in den Schnee, das Brett quer vor sich
+- Wer vorne fährt, schaut zurück zur Familie. Nach einem Sprung wird gejubelt, Kinder machen das Flugzeug, und wer nah an dir vorbeifährt, winkt manchmal
+- In der Liftschlange und bei einer Pause am Pistenrand schauen sich Leute einer Gruppe an und nicken
+
 ## 25.4 – 02.01.2027
 
 - Gäste tragen ihre Ski nicht mehr alle gleich: auf der rechten oder linken Schulter, senkrecht in der Hand, unter dem Arm, in jeder Hand einen, Kinder drücken sie an den Bauch
