@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.9 – 2.01.2027
+
+- Zentrale im Baumenü unter Bauten: drei Stufen und als viertes die Ambulanz, alles auf einer Seite
+
 ## 25.8 – 2.01.2027
 
 - Neue Zentrale mit drei Ausbaustufen: einfacher Bau mit Schaltschrank und Bett (gratis), digitaler Leitstand (CHF 6000), Endausbau mit Büros im zweiten Stock, Sanitätsaufnahme, Personalraum und Unterstand für die Ambulanz (CHF 20000)
