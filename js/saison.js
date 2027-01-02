@@ -96,7 +96,7 @@
   const MOD = { samichlaus: { h: 2.16 }, schmutzli: { h: 1.86, hell: .3 }, esel: { h: 1.52 } }, modell = (k, dann) => G.modell(k, dann, MOD[k]); // Lader: modelle.js
 
   // ---------- Wer heute wo steht: [x, z]. Blick zum Platz, wer näher als 9 m kommt, wird angeschaut
-  const ORT = { samichlaus: [-4.0, 45.0], schmutzli: [-5.9, 45.8], anna: [-1.4, 46.3], hotelier: [-4.2, 45.1], praesidentin: [-3.0, 42.6], skilehrerin: [-5.3, 42.4], bauer: [-7.6, 42.7] }, BLICK = -1.98, ESEL = [-8.2, 46.5, -2.25];
+  const ORT = { samichlaus: [-4.0, 45.0], schmutzli: [-5.9, 45.8], anna: [-1.4, 46.3], hotelier: [-4.2, 45.1], praesidentin: [-3.0, 42.6], skilehrerin: [-5.3, 42.4], bauer: [-6.1, 43.4] }, BLICK = -1.98, ESEL = [-8.2, 46.5, -2.25];
   const LOOK = { anna: () => G.uniform(0xb3261f, 0xf4f1ea, 0x22262e, 0xb3261f, 16, 5), hotelier: () => G.uniform(0x2f4a38, 0x2f4a38, 0x2a2d33, 0x7a1f1c, 0, 6), praesidentin: () => G.uniform(0x26324f, 0x26324f, 0x2a2d33, 0x8a1f2a, 16, 6), skilehrerin: () => G.uniform(0xc62f28, 0xc62f28, 0x1d2430, 0xf4f4f2, 16 + 2, 2), bauer: () => G.uniform(0x5a4a32, 0x5a4a32, 0x3a3f46, 0x47573a, 2, 13) };
   let F = null; // { tag, leute: [{ k, fig, teil }], esel }
   const weg = () => { if (!F) return; for (const q of F.leute) if (q.teil) G.scene.remove(q.teil); if (F.esel) G.scene.remove(F.esel); F = null; };
@@ -124,7 +124,7 @@
   { const f0 = G.frame; G.frame = dt => { if (R) { const p = R.q.fig.pos, dx = p.x - P.pos.x, dz = p.z - P.pos.z, d = Math.hypot(dx, dz); if (!F || d > 6.5 || ui.open || G.paused || G.phase !== 'betrieb') schluss(); else if (!G.freeze) { const k = Math.min(1, dt * 5); P.yaw += G.angDiff(P.yaw, Math.atan2(dx, dz)) * k; P.pitch += (.02 - P.pitch) * k; /* Kamera geht dabei in die Augen: arbeit() in kamera.js */ } } feuer(dt); f0(dt); }; }
 
   // ---------- Adventsschmuck: Lichter am Tannenbaum (3, 47), jede Woche etwas mehr. Ein Netz für alle Birnen, eines für den Schein in der Dämmerung
-  const BAUM = [3, 47, 8.1, 1.45], KLEIN = [-14, 45, 5.7, 1.05], pakete = () => an() && heute() >= 24 && heute() <= 26; let SM = null, sz = -1;
+  const BAUM = [3, 47, 8.1, 1.45], KLEIN = [-23.5, 47, 5.7, 1.05], pakete = () => an() && heute() >= 24 && heute() <= 26; let SM = null, sz = -1;
   const schmuckWeg = () => { if (!SM) return; G.scene.remove(SM.g); SM.g.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose?.(); }); SM = null; };
   const schmuckBau = (s, fas) => { schmuckWeg(); if (!s && !fas) return; const g = new THREE.Group(), Q = [], C = [], D = [], WARM = [1, .8, .42], ROTL = [1, .2, .12], birne = (x, y, z, c = WARM) => { Q.push(x, y, z); C.push(...c); };
     const kegel = ([bx, bz, h, r], n, rund, bunt) => { const y0 = G.height(bx, bz); for (let i = 0; i < n; i++) { const t = i / (n - 1), y = 1.15 + t * (h - 1.8), rr = r * (1 - (y - 1) / (h - 1)) + .07, a = t * rund * PI * 2 + (i % 3) * .21; birne(bx + Math.cos(a) * rr, y0 + y + (i % 2) * .07, bz + Math.sin(a) * rr, bunt && i % 5 === 2 ? ROTL : WARM); } return y0; };

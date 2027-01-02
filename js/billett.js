@@ -5,7 +5,7 @@
 {
   const ui = G.ui, $ = id => document.getElementById(id), clamp = G.clamp, ALT = [15, 20, 30, 45]; // ALT: feste Preise bis Version 9.8, nur noch für alte Spielstände
   const LIFT = [{ seil: 15, teller: 17, buegel: 18 }, { teller: 6, buegel: 7 }, { sessel2: 11, sessel4: 15 }, { gondel: 18 }];
-  const EXTRA = [['park', 'Funpark', 2], ['teppich', 'Kinderland', 1], ['schule', 'Kinderskischule', 1], ['licht', 'Flutlicht', 1], ['kanonen', 'Schneekanonen', 2], ['apres', 'Schirmbar', 1], ['kasse3', 'Kassenhalle', 1], ['kasse4', 'Neue Talstation', 2], ['lodge', 'Bergrestaurant', 3], ['gipfel', 'Gipfelkiosk', 1], ['beiz', 'Gipfelbeiz', 3]];
+  const EXTRA = [['park', 'Funpark', 2], ['teppich', 'Kinderland', 1], ['schule', 'Kinderskischule', 1], ['licht', 'Flutlicht', 1], ['kanonen', 'Schneekanonen', 2], ['apres', 'Schirmbar', 1], ['kasse3', 'Kassenhalle', 1], ['kasse4', 'Neue Talstation', 2], ['lodge', 'Bergrestaurant', 3], ['gipfel', 'Gipfelkiosk', 1], ['beiz', 'Gipfelbeiz', 3], ['zentrale2', 'Digitaler Leitstand', 2], ['zentrale3', 'Sanität und Büros', 3]];
   G.billett = 15; G.pisTage = []; G.preisNein = 0; G.preisStand = null; G.kopf = 1; G.sicht = 0;
   // Offene Pisten. Drei Tage zählt der beste Wert, damit eine verschneite Nacht den Preis nicht gleich verdirbt
   const offen = () => G.segs.filter(s => G.lifts[s.lift]?.owned && !G.zu.p[s.nr] && !G.zu.l[s.lift]).length, pisten = () => Math.max(1, offen(), ...G.pisTage);
