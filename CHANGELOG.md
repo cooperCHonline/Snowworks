@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.8 – 02.01.2027
+
+- Cooper ist jetzt selber im Spiel: auf der Titelseite und auf den neuen Ladebildern.
+
 ## 26.7 – 2.01.2027
 
 - Mehrspieler, Rettungstag: Jetzt rund 40 Gäste auf den Pisten statt 10
