@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 25.8 – 2.01.2027
+
+- Neue Zentrale mit drei Ausbaustufen: einfacher Bau mit Schaltschrank und Bett (gratis), digitaler Leitstand (CHF 6000), Endausbau mit Büros im zweiten Stock, Sanitätsaufnahme, Personalraum und Unterstand für die Ambulanz (CHF 20000)
+- Ab Stufe 2 bedienst du Lifte und Pisten am Bildschirm: Pistenplan, alle Lifte auf einen Blick und Kameras vom Berg
+- Die Ambulanz gibt es neu erst mit Stufe 3. Die Ausbaustufen machen die Tageskarte mehr wert, mit Stufe 3 gibt es mehr Trinkgeld beim Retten. Freispiel und Koop haben immer Stufe 3
+
 ## 25.7 – 02.01.2027
 
 - Gäste stellen die Ski vor sich auf den Boden, wenn sie stehen bleiben, zum Beispiel an der Kasse
