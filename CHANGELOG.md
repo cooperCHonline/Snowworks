@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.1 – 02.01.2027
+
+- «Koop» heisst jetzt «Mehrspieler»: mit Freunden am Berg.
+
 ## 26.0 – 2.01.2027
 
 - Zentrale Stufe 1: Ecke mit richtigem 3D-Modell, Schrank mit offener Schublade, Kaffeemaschine, Tassen, Thermosflasche, Funkgerät, Ordner, Seil und Verbandskasten
