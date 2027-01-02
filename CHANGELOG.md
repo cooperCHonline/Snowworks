@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.7 – 2.01.2027
+
+- Mehrspieler, Rettungstag: Jetzt rund 40 Gäste auf den Pisten statt 10
+
 ## 26.6 – 2.01.2027
 
 - Mehrspieler, Rettungstag: Auch hier fahren jetzt Gäste auf den Pisten, aber nur wenige, damit genug Platz bleibt
