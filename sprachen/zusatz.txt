@@ -1,0 +1,49 @@
+# Deutsche Texte, die das Werkzeug im Code nicht findet, weil sie erst im Spiel entstehen. § = eingesetzter Wert. Die Übersetzung steht in <sprache>.json
+ab CHF §
+heute
+halten
+(halten)
+W halten, S
+Fahrzeuge
+Bauten
+3D-Technik wird geladen
+Mo
+Di
+Mi
+Do
+Fr
+Sa
+So
+§. Januar
+§. Februar
+§. März
+§. April
+§. Mai
+§. Juni
+§. Juli
+§. August
+§. September
+§. Oktober
+§. November
+§. Dezember
+zeigen
+NOT-AUS
+Bügellift oben
+SEILLIFT
+TELLERLIFT
+BÜGELLIFT
+kW
+CODE
+zum Gipfel
+Gondel bis zum Gipfel
+am Seillift
+am Tellerlift
+am Bügellift
+am Tellerlift oben
+am Bügellift oben
+Tellerlift oben
+SEILLIFT §
+TELLERLIFT §
+BÜGELLIFT §
+§ Auf der Strecke § Am Einstieg §
+Pommes, Raclette, Rösti, Crêpe, Magronen
