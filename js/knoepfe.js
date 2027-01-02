@@ -50,7 +50,7 @@
 
   // ---------- Feste Plätze. Was gerade nicht geht, bleibt blass stehen, damit nichts verrutscht
   const t0 = ui.tools, geist = (id, an) => { const e = $(id); e.classList.toggle('geist', an); if (an) { e.hidden = false; e.setAttribute('aria-disabled', 'true'); e.setAttribute('aria-pressed', 'false'); } else e.removeAttribute('aria-disabled'); }, heisst = (id, t) => { const e = $(id); e.setAttribute('aria-label', t); e.title = touch ? '' : t; };
-  ui.tools = () => { t0.call(ui); const P = G.player, v = P.veh[P.mode], T = !!G.rett.tow, kt = v?.drag ? v.kit : -1, z = v?.hitch, K = $('tKit'); if (v) b.dataset.fz = P.mode; else delete b.dataset.fz;
+  ui.tools = () => { t0.call(ui); const P = G.player, v = P.veh[P.mode], T = !!G.rett.tow, kt = v?.drag ? v.kit : -1, z = v?.hitch, K = $('tKit'); if (v) b.dataset.fz = v.solo ? 'toeff' : P.mode; else delete b.dataset.fz;
     K.style.setProperty('--akz', K.style.color || ''); K.style.color = K.style.borderColor = ''; geist('tBlade', !!z && $('tBlade').hidden); tat(); if (!v) { heisst('tSki', P.mode === 'ski' ? 'Ski ausziehen' : 'Ski anziehen'); return; }
     if (z) { const n = T ? 'rettung' : KIT[kt] || 'ab'; sym('tKit', n); heisst('tKit', n === 'ab' ? 'Ohne Anhänger. Wechseln' : `Anhänger wechseln, jetzt ${$('tKitT').textContent}`); heisst('tPut', 'Inventar öffnen'); }
     if (P.mode === 'cat') { sym('tKit', v.breit ? 'breit' : 'schmal'); heisst('tKit', `Pflugbreite, jetzt ${$('tKitT').textContent}`); text($('tKitT'), $('tKitT').textContent.replace(' ', '\n')); }
