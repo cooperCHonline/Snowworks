@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.5 – 02.01.2027
+
+- Englisch: Auch der neue Skitag im Mehrspieler ist übersetzt
+
 ## 26.4 – 02.01.2027
 
 - Neu: Das Spiel gibt es auf Deutsch und Englisch. Die Auswahl «DE | EN» ist auf der Startseite direkt unter «Anmelden» und wirkt sofort
