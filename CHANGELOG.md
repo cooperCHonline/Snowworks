@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.6 – 2.01.2027
+
+- Mehrspieler, Rettungstag: Auch hier fahren jetzt Gäste auf den Pisten, aber nur wenige, damit genug Platz bleibt
+
 ## 26.5 – 02.01.2027
 
 - Englisch: Auch der neue Skitag im Mehrspieler ist übersetzt
