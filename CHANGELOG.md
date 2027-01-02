@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.0 – 2.01.2027
+
+- Zentrale Stufe 1: Ecke mit richtigem 3D-Modell, Schrank mit offener Schublade, Kaffeemaschine, Tassen, Thermosflasche, Funkgerät, Ordner, Seil und Verbandskasten
+
 ## 25.9 – 2.01.2027
 
 - Zentrale im Baumenü unter Bauten: drei Stufen und als viertes die Ambulanz, alles auf einer Seite
