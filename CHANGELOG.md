@@ -2,6 +2,10 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 27.2 – 02.01.2027
+
+- Titelseite: Die Tiefe bewegt sich von selbst, ohne Frage und ohne Knopf. Cooper ist 10 % kleiner.
+
 ## 27.1 – 02.01.2027
 
 - iPhone: Titelseite braucht viel weniger Grafikspeicher und gibt ihn beim Spielstart sofort frei. Stürzt die Grafik ab, steht jetzt die Meldung da statt nur Schwarz.

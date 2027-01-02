@@ -14,11 +14,11 @@
 
 /* Cooper im Vordergrund, siehe js/titelbild.js. Die Beine liegen unter dem Bildrand */
 #tvorn{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:1400px;opacity:0;transition:opacity .6s}#tvorn.da{opacity:1}
-#tvorn img{--h:min(111vh,70vw);position:absolute;left:calc(56.5% - var(--h)*.215);bottom:calc(var(--h)*-.44);height:var(--h);width:auto;transform-origin:50% 60%;will-change:transform;filter:drop-shadow(-16px 10px 18px #0a1a3d80)}
+#tvorn img{--h:min(100vh,63vw);position:absolute;left:calc(56.5% - var(--h)*.215);bottom:calc(var(--h)*-.44);height:var(--h);width:auto;transform-origin:50% 60%;will-change:transform;filter:drop-shadow(-16px 10px 18px #0a1a3d80)}
 #tvorn p{position:absolute;inset:0;margin:0;max-width:none!important;will-change:transform}#tvorn i{position:absolute;top:-6vh;width:var(--g);height:var(--g);border-radius:50%;background:radial-gradient(#fff 15%,#ffffff80 45%,#fff0 70%);opacity:.75;animation:tflocke var(--d) linear var(--w) infinite}
 #tvorn i:nth-child(1){left:8%;--g:1.5vh;--d:13s;--w:-3s}#tvorn i:nth-child(2){left:31%;--g:2.3vh;--d:10s;--w:-7s}#tvorn i:nth-child(3){left:47%;--g:1.2vh;--d:15s;--w:-11s}#tvorn i:nth-child(4){left:59%;--g:2.7vh;--d:9s;--w:-2s}#tvorn i:nth-child(5){left:72%;--g:1.6vh;--d:12s;--w:-5s}#tvorn i:nth-child(6){left:86%;--g:2.1vh;--d:11s;--w:-9s}#tvorn i:nth-child(7){left:96%;--g:1.3vh;--d:14s;--w:-1s}
 @keyframes tflocke{to{transform:translate3d(-9vw,114vh,0)}}@media(prefers-reduced-motion:reduce){#tvorn i{display:none}}
-@media(orientation:portrait){#tvorn img{--h:min(66vh,141vw);left:calc(77% - var(--h)*.215);bottom:calc(var(--h)*-.37)}
+@media(orientation:portrait){#tvorn img{--h:min(59.4vh,127vw);left:calc(77% - var(--h)*.215);bottom:calc(var(--h)*-.37)}
 /* Text links neben der Figur, statt über ihr */
 #title nav>button small{max-width:42vw;white-space:normal;text-align:left;line-height:1.25}#title nav .neben{flex-wrap:wrap;row-gap:0!important}#title nav .neben button{text-shadow:0 1px 6px #0b1e3a}}
 @media(orientation:landscape) and (max-height:520px){#title nav>button small{max-width:33vw;white-space:normal;text-align:left;line-height:1.2}#tvorn img{left:calc(60% - var(--h)*.215)}}
