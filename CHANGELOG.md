@@ -2,6 +2,12 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.3 – 2.01.2027
+
+- Neues Koop-Event «Ein Tag im Skigebiet» ersetzt das Skirennen: frei Ski fahren auf dem offenen Berg mit Gästen und Liften, keine Aufgaben. Ein Tag dauert 25 Minuten, danach beginnt der nächste Skitag von selbst
+- Im Skitag: Rennpiste bei der Sesselbahn, die Zeit läuft von selbst ab dem Starttor. Dazu ein fertiger Funpark am ersten Schlepplift, der beste Trick wird gezählt
+- Im Skitag: Unten beim Skilift stehen drei Töffs ohne Anhänger. Andere Fahrzeuge gibt es nicht
+
 ## 26.2 – 02.01.2027
 
 - Mehrspieler am Handy im Hochformat: Die Events stehen untereinander, alle Titel sind ganz zu sehen.
