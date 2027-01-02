@@ -2,6 +2,15 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 26.5 – 02.01.2027
+
+- Englisch: Auch der neue Skitag im Mehrspieler ist übersetzt
+
+## 26.4 – 02.01.2027
+
+- Neu: Das Spiel gibt es auf Deutsch und Englisch. Die Auswahl «DE | EN» ist auf der Startseite direkt unter «Anmelden» und wirkt sofort
+- Übersetzt sind Menüs, Aufgaben, Meldungen, Bauen, Saison und Mehrspieler. Namen an Gebäuden, Schilder und Bilder bleiben deutsch
+
 ## 26.3 – 2.01.2027
 
 - Neues Koop-Event «Ein Tag im Skigebiet» ersetzt das Skirennen: frei Ski fahren auf dem offenen Berg mit Gästen und Liften, keine Aufgaben. Ein Tag dauert 25 Minuten, danach beginnt der nächste Skitag von selbst
