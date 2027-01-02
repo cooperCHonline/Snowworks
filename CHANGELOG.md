@@ -2,6 +2,14 @@
 
 Die Nummer steht im Spiel auf dem Titelbild unten rechts und im Spielmenü (Esc).
 
+## 27.1 – 02.01.2027
+
+- iPhone: Titelseite braucht viel weniger Grafikspeicher und gibt ihn beim Spielstart sofort frei. Stürzt die Grafik ab, steht jetzt die Meldung da statt nur Schwarz.
+
+## 27.0 – 02.01.2027
+
+- Die Titelseite hat jetzt starke Tiefe: Himmel, Berg, Piste und Cooper bewegen sich gegeneinander, am PC mit der Maus und am Handy durch Schwenken.
+
 ## 26.9 – 2.01.2027
 
 - Teambesprechung: Der Clip ist neu geschnitten. Nach der Ansprache starten die Motoren, und das ganze Team fährt mit Töffs und Pistenfahrzeugen dicht an der Kamera vorbei den Hang hinauf. Kein Abklatschen und kein Winken mehr
